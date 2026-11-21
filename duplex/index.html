@@ -123,6 +123,19 @@
   .disk-fig.real .num { color: var(--coral); }
   .disk-arrow { font-size: 22px; color: var(--gray); }
   .disk .foot { font-size: 12px; color: var(--gray); margin-top: 12px; }
+  .faq { margin-top: 22px; border-top: 1px solid var(--hairline); }
+  .faq details { border-bottom: 1px solid var(--hairline); }
+  .faq summary {
+    cursor: pointer; padding: 14px 0; font-size: 15px; font-weight: 600;
+    list-style: none; display: flex; justify-content: space-between; gap: 16px;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--coral); font-weight: 400; font-size: 20px; line-height: 1; }
+  .faq details[open] summary::after { content: "\2212"; }
+  .faq summary:hover { color: var(--coral); }
+  .faq p { font-size: 14px; color: var(--gray); padding: 0 0 16px; max-width: 70ch; }
+  .faq code { font-family: var(--mono); font-size: 12px; }
+  .faq strong { color: var(--ink); font-weight: 600; }
   @media (max-width: 560px) {
     .disk-compare { grid-template-columns: 1fr; gap: 14px; }
     .disk-arrow { transform: rotate(90deg); justify-self: center; }
@@ -261,6 +274,31 @@ brew install --cask duplex</pre>
     </div>
     <p class="foot">Measured on a Claude instance, November 2026: 623.9 MB shared with the
     original, 2.4 MB unique. Exact numbers vary by app and version.</p>
+
+    <div class="faq">
+      <details>
+        <summary>What happens when I delete an instance?</summary>
+        <p>Duplex asks which you mean. <strong>Delete Wrapper Only</strong> removes the app
+        but leaves its profile in <code>~/Library/Application Support/Duplex/</code>, so you
+        can recreate the instance later and still be signed in. <strong>Delete Wrapper and
+        Data</strong> takes the profile too. Both go to the Trash rather than being erased,
+        so a misclick is recoverable.</p>
+      </details>
+      <details>
+        <summary>What happens when the original app updates?</summary>
+        <p>The instance checks the original's version every time you launch it. If it has
+        changed, the instance rebuilds itself before starting, so the app opening your
+        profile is always the same version as the original. The app's own migration then
+        runs exactly as it would normally — Duplex never touches the profile itself.</p>
+      </details>
+      <details>
+        <summary>What if I downgrade the original app?</summary>
+        <p>This is the rough edge. The instance will rebuild to the older version, and an
+        older build may refuse a profile that a newer one already migrated forward. If you
+        need to roll an app back, delete the instance's data first, or expect to sign in
+        again. A guard for this is on the list.</p>
+      </details>
+    </div>
   </section>
 
   <section class="guides" id="guides">
