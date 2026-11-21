@@ -286,17 +286,20 @@ brew install --cask duplex</pre>
       </details>
       <details>
         <summary>What happens when the original app updates?</summary>
-        <p>The instance checks the original's version every time you launch it. If it has
-        changed, the instance rebuilds itself before starting, so the app opening your
+        <p>The instance checks the original's version every time you launch it. If the
+        original is newer, the instance rebuilds itself before starting, so the app opening your
         profile is always the same version as the original. The app's own migration then
         runs exactly as it would normally — Duplex never touches the profile itself.</p>
       </details>
       <details>
         <summary>What if I downgrade the original app?</summary>
-        <p>This is the rough edge. The instance will rebuild to the older version, and an
-        older build may refuse a profile that a newer one already migrated forward. If you
-        need to roll an app back, delete the instance's data first, or expect to sign in
-        again. A guard for this is on the list.</p>
+        <p>Duplex compares version numbers rather than just checking whether they differ,
+        so it can tell a rollback from an update, and it will not rebuild an instance
+        backwards. If the original app is older than the version the instance was made from,
+        the instance says so when you launch it and offers to open the copy it already has —
+        the newer app, with your profile untouched — instead of handing your data to an older
+        build that may not read it. If you do mean to stay on the older version, delete the
+        instance's data and sign in again.</p>
       </details>
     </div>
   </section>
