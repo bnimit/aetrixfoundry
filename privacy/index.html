@@ -32,13 +32,13 @@
 <div class="wrap">
   <header>
     <a class="home" href="/">Aetrix Foundry</a>
-    <nav><a href="/duplex">Duplex</a><a href="https://www.orlo.email">Orlo</a><a href="/terms">Terms</a><a href="mailto:dev@aetrixfoundry.com">Contact</a></nav>
+    <nav><a href="/duplex">Duplex</a><a href="/threadprint/">Threadprint</a><a href="https://www.orlo.email">Orlo</a><a href="/terms">Terms</a><a href="mailto:dev@aetrixfoundry.com">Contact</a></nav>
   </header>
 
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated 3 November 2026</p>
+  <p class="updated">Last updated 4 December 2026</p>
 
-  <p class="lead">Aetrix Foundry is an independent Mac software studio run by Nimit Bhandari. This policy covers every app the studio publishes and every website it runs. The short version: our apps keep your data on your Mac, none of them contain analytics or tracking, and we never receive a copy of what you work on.</p>
+  <p class="lead">Aetrix Foundry is an independent software studio run by Nimit Bhandari. This policy covers every app the studio publishes and every website it runs. The short version: our apps keep your data on your own device, none of them contain analytics or tracking, and we never receive a copy of what you work on.</p>
 
   <h2>What is true of everything we make</h2>
   <p>These apply to every Aetrix Foundry app, including ones released after the date above:</p>
@@ -46,7 +46,7 @@
     <li>No analytics, telemetry, advertising, or third-party tracking, of any kind.</li>
     <li>No account with us. There is nothing to sign up for in order to use our software.</li>
     <li>No AI. Our apps contain no assistant, summariser, or suggestion engine, and they do not send what you write or store to a model.</li>
-    <li>Your content stays on your Mac, or travels only to services you connected yourself. We never receive a copy, and could not read it if we wanted to.</li>
+    <li>Your content stays on your device, or travels only to services you connected yourself. We never receive a copy, and could not read it if we wanted to.</li>
     <li>Network requests are limited to the specific purposes named in each app's section below, such as checking whether an update exists or confirming a license is still valid.</li>
   </ul>
   <p>Every app gets its own section below. If something we release later needs to do more than this list allows, that app's section will say so plainly and the date above will change.</p>
@@ -67,17 +67,29 @@
   <p>Orlo is a mail client, so it handles your mail, but it never sends it to us. Orlo has no server of its own: your mail lives in your provider's mailbox and in a SQLite file on your Mac, and account passwords are kept in the macOS Keychain.</p>
   <p>Because a mail client touches more than the commitments above need to describe, Orlo keeps its own detailed privacy policy at <a href="https://www.orlo.email/privacy">orlo.email/privacy</a>. Everything in this policy applies to it as well.</p>
 
+  <h2>Threadprint</h2>
+  <p>Threadprint turns an Instagram data export into a PDF of one conversation. It runs in your web browser at aetrixfoundry.com/threadprint/app, and your export is read on your own computer. The page that holds your conversation makes no network connections at all; it is built so that it cannot. Nothing about your conversations, the people in them, or your export is sent to us or to anyone else.</p>
+  <p><strong>Unlocking.</strong> Exporting a conversation needs a license key, which you enter on a separate page, aetrixfoundry.com/unlock. That page sends the license provider (Dodo Payments) two things:</p>
+  <ul>
+    <li>your license key, and</li>
+    <li>a random label for the activation, so the unlock can be moved to another computer.</li>
+  </ul>
+  <p>When you move an unlock to another computer, it also sends the identifier of the earlier activation. Nothing about the conversation is ever sent.</p>
+  <p><strong>What your browser keeps.</strong> To remember what you have unlocked, your browser stores, for aetrixfoundry.com only: each license key you used, its activation identifier, and a number that identifies the unlocked conversation, taken from the export's folder name. While you are unlocking a conversation, it also keeps that conversation's name for up to an hour so the unlock page can show it. All of this stays in your browser and is never sent to us. Clearing this site's data in your browser removes it.</p>
+  <p>Apart from the unlock page above, Threadprint makes no network requests.</p>
+
   <h2>Purchases</h2>
   <p>Payments for our apps are processed by Dodo Payments, which acts as the merchant of record. They collect the billing information needed to complete your purchase, under their own privacy policy. Aetrix Foundry receives limited order information, such as your email address and license key, in order to deliver your license and provide support. We do not receive or store your full payment card details.</p>
 
   <h2>This website</h2>
-  <p><strong>aetrixfoundry.com</strong> is a static site hosted on GitHub Pages. It sets no cookies, stores nothing in your browser, and runs no analytics or tracking scripts. Its home page shows a Product Hunt badge, which is an image served by Product Hunt, so loading that page reveals your IP address to them. Standard server logs may be kept by the host for security and reliability.</p>
+  <p><strong>aetrixfoundry.com</strong> is a static site hosted on GitHub Pages. It sets no cookies and runs no analytics or tracking scripts. Apart from the Threadprint unlocks described in its section above, it stores nothing in your browser. Its home page shows a Product Hunt badge, which is an image served by Product Hunt, so loading that page reveals your IP address to them. Standard server logs may be kept by the host for security and reliability.</p>
   <p>Sites for individual apps, such as <a href="https://www.orlo.email">orlo.email</a>, are described by that app's own privacy policy. The commitments at the top of this page apply to them too.</p>
 
   <h2>Your choices</h2>
   <ul>
     <li>Turn off Duplex's daily update check in the Duplex menu.</li>
     <li>Deactivate a license from inside the app at any time, which removes that activation from the license provider.</li>
+    <li>Remove Threadprint's stored unlocks by clearing this site's data in your browser. Keep your unlock code first if you want to unlock that conversation again.</li>
     <li>Ask us what information we hold about you, or request its deletion, by emailing <a href="mailto:dev@aetrixfoundry.com">dev@aetrixfoundry.com</a>.</li>
   </ul>
 
