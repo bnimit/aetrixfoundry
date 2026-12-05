@@ -1,0 +1,21 @@
+{
+  "name": "aetrixfoundry",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "build:live": "DODO_ENV=live npm run build && node scripts/check-live.mjs",
+    "check:live": "node scripts/check-live.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "serve:site": "node scripts/serve-site.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "jsdom": "^31.0.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

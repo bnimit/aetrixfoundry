@@ -1,0 +1,85 @@
+/* The unlock page wears the landing page's clothes: same face, tokens and navy button. */
+@font-face {
+  font-family: 'Google Sans';
+  src: url('./fonts/GoogleSans-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Google Sans';
+  src: url('./fonts/GoogleSans-latin-ext.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --ink: #0c1014;
+  --ink-2: #454b57;
+  --muted: #5d6372;
+  --line: #e4e5ec;
+  --navy: #0e1733;
+  --navy-2: #1b2a55;
+  --ok: #0f6b3c;
+  --ok-bg: #eaf7ef;
+  --warn: #8a4b00;
+  --warn-bg: #fff4e0;
+  --focus: #6c4cf6;
+  --font: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px;
+  background: radial-gradient(120% 80% at 50% 0%, #f3efff, #f6f6fa 60%);
+  color: var(--ink); font: 400 16px/1.55 var(--font); -webkit-font-smoothing: antialiased;
+}
+::selection { background: #e5dcff; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+a { color: #4f33d9; text-underline-offset: 0.2em; }
+p { margin: 0; text-wrap: pretty; }
+
+.card {
+  width: min(520px, 100%); padding: 32px;
+  background: #fff; border: 1px solid #fff; border-radius: 22px;
+  box-shadow: 0 30px 60px -30px rgb(32 22 92 / 0.35), 0 4px 14px -6px rgb(32 22 92 / 0.12);
+}
+header { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1.15rem; }
+h1 { margin: 22px 0 14px; font-size: 1.75rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
+main { display: grid; gap: 16px; }
+.what { color: var(--ink-2); }
+.muted, .fine { color: var(--muted); font-size: 0.92rem; }
+
+.form { display: grid; gap: 8px; }
+.form label { font-weight: 500; font-size: 0.95rem; }
+.row { display: flex; gap: 10px; }
+.input {
+  flex: 1; min-width: 0; height: 48px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 12px; background: #fafafc;
+  font: 500 1rem/1 ui-monospace, 'SF Mono', Menlo, monospace; color: var(--ink);
+}
+.input:focus { outline: 2px solid var(--focus); outline-offset: 1px; background: #fff; }
+.btn {
+  height: 48px; padding: 0 22px; border: 0; border-radius: 999px; cursor: pointer;
+  background: linear-gradient(180deg, var(--navy-2), var(--navy)); color: #fff; font: 500 1rem var(--font);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 10px 22px -10px rgb(14 23 51 / 0.55);
+}
+.btn:disabled { opacity: 0.6; cursor: progress; }
+.btn-quiet { height: 36px; padding: 0 14px; background: #fff; color: var(--navy); border: 1px solid var(--line); box-shadow: none; }
+
+.note { display: grid; gap: 8px; padding: 14px 16px; border-radius: 14px; background: #f6f6fa; }
+.note.ok { background: var(--ok-bg); color: var(--ok); }
+.note.warn { background: var(--warn-bg); color: var(--warn); }
+.note.ok b { color: var(--ok); font-weight: 600; }
+.code { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+output {
+  flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; background: #fff; color: var(--ink);
+  font: 500 0.95rem/1.3 ui-monospace, 'SF Mono', Menlo, monospace; overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .card { padding: 24px 20px; }
+  .row { flex-direction: column; }
+  .btn { width: 100%; }
+}
