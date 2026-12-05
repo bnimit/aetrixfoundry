@@ -251,6 +251,44 @@ h1 .soft { color: var(--soft); }
 .foot-in p:nth-child(2) { max-width: 44em; }
 .foot a { color: var(--ink-2); }
 
+/* ---------- Guides ---------- */
+.foot-guides { padding-bottom: 28px; margin-bottom: 28px; border-bottom: 1px solid var(--line); }
+.foot-title { font-weight: 600; color: var(--ink); }
+.foot-guides ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 32px; margin: 14px 0 0; padding: 0; }
+.foot-guides a { color: var(--ink-2); text-decoration: none; }
+.foot-guides a:hover { color: var(--ink); text-decoration: underline; }
+.foot-guides [aria-current] { color: var(--ink); font-weight: 500; }
+
+.guide { padding: clamp(40px, 6vw, 72px) 0 clamp(64px, 8vw, 104px); }
+.guide-in { width: min(760px, 100% - 32px); }
+.crumbs { color: #5d6372; font-size: 0.92rem; }
+.crumbs a { color: var(--ink-2); }
+.guide h1 { margin-top: 18px; font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.05; letter-spacing: -0.035em; }
+.guide .lede { margin-top: 20px; max-width: none; }
+.guide h2 { margin: 56px 0 14px; font-size: clamp(1.5rem, 2.4vw, 1.9rem); line-height: 1.15; letter-spacing: -0.025em; }
+.guide p { color: var(--ink-2); }
+.guide p + p { margin-top: 14px; }
+.guide b { color: var(--ink); font-weight: 600; }
+.guide-shot { margin-top: 36px; }
+.guide-shot figcaption { padding: 10px 8px 2px; color: #5d6372; font-size: 0.85rem; }
+.guide-shot.clip img { width: 100%; max-height: 520px; object-fit: cover; object-position: top; -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent); mask-image: linear-gradient(180deg, #000 82%, transparent); }
+.guide-steps { counter-reset: gs; list-style: none; display: grid; gap: 14px; margin: 18px 0 0; padding: 0; }
+.guide-steps li { counter-increment: gs; position: relative; padding-left: 44px; color: var(--ink-2); }
+.guide-steps li::before {
+  content: counter(gs);
+  position: absolute; left: 0; top: 0.05em;
+  display: grid; place-items: center; width: 28px; height: 28px;
+  border-radius: 9px; background: var(--own); color: #fff; font-size: 0.88rem; font-weight: 600;
+}
+.guide-know { display: grid; gap: 12px; margin: 18px 0 0; padding-left: 1.1em; color: var(--ink-2); }
+.guide-cta { margin-top: 56px; padding: 28px; border-radius: var(--radius); background: var(--ground-2); }
+.guide-cta h2 { margin-top: 0; }
+.guide-cta .actions { margin-top: 20px; }
+.faq { margin: 8px 0 0; }
+.faq dt { margin-top: 22px; font-weight: 600; }
+.faq dd { margin: 6px 0 0; color: var(--ink-2); }
+.more { display: grid; gap: 8px; margin: 8px 0 0; padding-left: 1.1em; }
+
 /* ---------- Smaller screens ---------- */
 @media (max-width: 980px) {
   .nav nav { display: none; }
