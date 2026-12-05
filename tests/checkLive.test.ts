@@ -30,6 +30,10 @@ describe('checkLive', () => {
     expect(() => checkLive(page(csp(LIVE), 'fetch("https://test.dodopayments.com")'))).toThrow(/test\.dodopayments\.com/);
   });
 
+  it('refuses a live page whose script names no payment host at all', () => {
+    expect(() => checkLive(page(csp(LIVE), 'console.log(1)'))).toThrow(/calls https:\/\/live\.dodopayments\.com/);
+  });
+
   it('refuses a page with no policy at all, and a build that is missing', () => {
     expect(() => checkLive(page('<title>x</title>'))).toThrow(/Content-Security-Policy/);
     expect(() => checkLive(join(tmpdir(), 'no-such-unlock-build'))).toThrow(/missing/);

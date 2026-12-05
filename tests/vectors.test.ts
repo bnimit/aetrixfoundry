@@ -2,6 +2,7 @@
 // written by scripts/make-vectors.mjs). That page reimplements the rule; these tests and their twin there fail whichever
 // side drifts. No chat parser is needed anywhere: the vectors hold sketches, not chats.
 import { describe, expect, it } from 'vitest';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { MIN_SHARED, SKETCH_SIZE, THRESHOLD, mergeSketches, sameChat, type Sketch } from '../unlock-src/sketch';
 
@@ -12,12 +13,28 @@ interface Vectors {
   merge: { name: string; a: string; b: string; merged: string }[];
   chain: { start: string; steps: { fresh: string; same: boolean; merged: string }[] };
 }
-const v: Vectors = JSON.parse(readFileSync('test-vectors/sketch.json', 'utf8'));
+// CROSS-REPO COUPLING. This is the SHA-256 of test-vectors/sketch.json, and the same literal is pinned in the other
+// repository's tests/vectors.test.ts (annexure <-> aetrixfoundry). Nothing else connects the two copies and neither repo has CI,
+// so a regenerated file in one repo would otherwise leave both suites green while the rules diverge. If you change this
+// constant you MUST change it in the other repo too, and copy the file across byte for byte.
+const VECTORS_SHA256 = '8e4914f60633514c110fee13aea381d3119c5fc0c7fba31b7449d22721e2877c';
+
+const bytes = readFileSync('test-vectors/sketch.json');
+const v: Vectors = JSON.parse(bytes.toString('utf8'));
 const s = (name: string): Sketch => {
   const found = v.sketches[name];
   if (!found) throw new Error(`vector names a sketch that is not in the file: ${name}`);
   return found;
 };
+
+it('is the file both repositories pin, byte for byte', () => {
+  expect(createHash('sha256').update(bytes).digest('hex')).toBe(VECTORS_SHA256);
+});
+
+it('has something to check in every section, so an emptied section cannot pass vacuously', () => {
+  expect(v.merge.length).toBeGreaterThanOrEqual(3);
+  expect(v.chain.steps.length).toBeGreaterThanOrEqual(8);
+});
 
 it('was written for the constants this rule uses', () => {
   expect(v.rule).toEqual({ sketchSize: SKETCH_SIZE, minShared: MIN_SHARED, threshold: THRESHOLD });

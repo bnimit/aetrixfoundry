@@ -28,11 +28,16 @@ export function checkLive(dir = 'unlock') {
   const assets = join(dir, 'assets');
   const scripts = existsSync(assets) ? readdirSync(assets).filter((f) => f.endsWith('.js')) : [];
   if (!scripts.length) throw new Error(`Live unlock page: ${assets} holds no script.`);
+  let namesLive = false;
   for (const f of scripts) {
-    if (readFileSync(join(assets, f), 'utf8').includes(TEST_HOST)) {
+    const js = readFileSync(join(assets, f), 'utf8');
+    if (js.includes(TEST_HOST)) {
       throw new Error(`Live unlock page: ${join(assets, f)} calls ${TEST_HOST}. Rebuild it with \`npm run build:live\` (DODO_ENV=live).`);
     }
+    if (js.includes(LIVE_HOST)) namesLive = true;
   }
+  // A bundle that names no payment host would fail every activation; a real live build carries the host as a plain literal.
+  if (!namesLive) throw new Error(`Live unlock page: no script in ${assets} calls ${LIVE_HOST}.`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

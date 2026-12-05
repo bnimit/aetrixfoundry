@@ -281,9 +281,16 @@ describe('the shared storage contract', () => {
     expect(stored()[0]).toEqual(other);
   });
 
-  it('starts a fresh array when nothing, or something that is not an array, is stored', async () => {
-    localStorage.setItem(UNLOCKS_KEY, '{"not":"an array"}');
-    await runUnlock('KEY-1', annexure(), deps(okFetch()));
-    expect(stored()).toHaveLength(1);
+  // The writer replaces a value it cannot understand with a fresh array holding only the new unlock. That loses whatever
+  // the other value was, so it is pinned here rather than inferred: nothing else can be done with a value no one can parse.
+  it.each([
+    ['nothing stored', null],
+    ['unparseable JSON', '{not json'],
+    ['an object that is not an array', '{"not":"an array"}'],
+    ['a bare string', '"text"'],
+  ])('starts a fresh array of one entry when the stored value is %s', async (_name, value) => {
+    if (value !== null) localStorage.setItem(UNLOCKS_KEY, value);
+    expect(await runUnlock('KEY-1', annexure(), deps(okFetch()))).toEqual({ kind: 'unlocked', code: 'KEY-1.lki_9' });
+    expect(stored()).toEqual([{ product: 'annexure', sketch: sketch(12), key: 'KEY-1', instance: 'lki_9', at: 42 }]);
   });
 });
