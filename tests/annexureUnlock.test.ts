@@ -1,5 +1,6 @@
 // The unlock page for both products: the product registry, the Annexure flow, and the promise that writing one
 // product's unlock never disturbs the other's.
+import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { PRODUCTS } from '../unlock-src/products';
 import { runUnlock } from '../unlock-src/flow';
@@ -44,6 +45,63 @@ async function submit(root: HTMLElement, text: string) {
 const stored = (): unknown[] => JSON.parse(localStorage.getItem(UNLOCKS_KEY) ?? '[]');
 
 beforeEach(() => localStorage.clear());
+
+/**
+ * One page, two products, two nouns. Annexure's unit is a "chat", WhatsApp's own word; Threadprint's is a
+ * "conversation", Instagram's. Every note the reader is shown has to take the noun from the pending request, and the
+ * static markup — served before any script runs, and to both — has to carry neither.
+ */
+describe('the noun the shared page shows', () => {
+  it('comes from the registry, one word per product', () => {
+    expect(PRODUCTS.threadprint.unit).toBe('conversation');
+    expect(PRODUCTS.annexure.unit).toBe('chat');
+  });
+
+  it('is absent from the static markup, which is served to both products and before any script', () => {
+    const markup = readFileSync('unlock-src/index.html', 'utf8');
+    expect(markup).toContain('<title>Unlock · Aetrix Foundry</title>');
+    expect(markup).toContain('<h1>Unlock</h1>');
+    // Only the comment that explains why may mention either word.
+    const withoutComments = markup.replace(/<!--[\s\S]*?-->/g, '');
+    expect(withoutComments).not.toMatch(/conversation|\bchat\b/i);
+  });
+
+  it('follows the request on the pack note and the fine print: a chat for Annexure', async () => {
+    writeRequest(localStorage, annexure());
+    const used = fakeFetch({ '/licenses/activate': [422, {}] });
+    const root = mountPage('#r=ra', used);
+    expect(root.textContent).toContain('Your chat stays in the other tab and never leaves your computer.');
+    await submit(root, 'KEY-1');
+    expect(root.textContent).toContain('This key has already unlocked a chat.');
+    expect(root.textContent).toContain('A pack key unlocks up to 5 chats.');
+    expect(root.textContent).not.toContain('conversation');
+  });
+
+  it('follows the request on the pack note and the fine print: a conversation for Threadprint', async () => {
+    writeRequest(localStorage, threadprint());
+    const used = fakeFetch({ '/licenses/activate': [422, {}] });
+    const root = mountPage('#r=rt', used);
+    expect(root.textContent).toContain('Your conversation stays in the other tab and never leaves your computer.');
+    await submit(root, 'KEY-1');
+    // Threadprint has a five-pack of its own, so the sentence stays; only its noun moves.
+    expect(root.textContent).toContain('This key has already unlocked a conversation.');
+    expect(root.textContent).toContain('A pack key unlocks up to 5 conversations.');
+    expect(root.textContent).not.toContain('chat');
+  });
+
+  it('says "chat" when a chat is too short to recognise again', () => {
+    writeRequest(localStorage, annexure({ sketch: sketch(3) }));
+    const root = mountPage('#r=ra');
+    expect(root.textContent).toContain('This chat is too short to unlock. Annexure recognises a chat again by what it contains');
+    expect(root.textContent).not.toContain('conversation');
+  });
+
+  it('names both words when there is no request, because it cannot know whose page it is', () => {
+    const root = mountPage('');
+    expect(root.textContent).toContain('Open this page from the Unlock button in Threadprint or Annexure.');
+    expect(root.textContent).toContain('It tells this page which conversation or chat to unlock.');
+  });
+});
 
 describe('the product registry', () => {
   it('names each product', () => {
@@ -98,7 +156,10 @@ describe('unlocking an Annexure chat', () => {
     addUnlock(localStorage, { product: 'annexure', sketch: sketch(12), key: 'K', instance: 'lki_1', at: 1 });
     const f = okFetch();
     const root = mountPage('#r=ra', f);
-    expect(root.textContent).toContain('This conversation is already unlocked in this browser.');
+    // "chat", not "conversation": this page serves both products and WhatsApp's own word is "chat". The sibling test
+    // below pins Threadprint's noun on the same message, so neither can be changed to a word that fits only one.
+    expect(root.textContent).toContain('This chat is already unlocked in this browser.');
+    expect(root.textContent).not.toContain('conversation');
     expect(root.querySelector('form')).toBeNull();
     expect(await runUnlock('KEY-1', annexure(), deps(f))).toEqual({ kind: 'already' });
     expect(f.calls).toEqual([]);
@@ -109,7 +170,9 @@ describe('unlocking an Annexure chat', () => {
     addUnlock(localStorage, { product: 'threadprint', conversation: '1029', key: 'K', instance: 'lki_1', at: 1 });
     const f = okFetch();
     const root = mountPage('#r=rt', f);
+    // Threadprint keeps "conversation": Instagram's word, and the noun its paying customers have always been shown.
     expect(root.textContent).toContain('This conversation is already unlocked in this browser.');
+    expect(root.textContent).not.toContain('chat');
     expect(await runUnlock('KEY-1', threadprint(), deps(f))).toEqual({ kind: 'already' });
     expect(f.calls).toEqual([]);
   });

@@ -32,11 +32,11 @@
 <div class="wrap">
   <header>
     <a class="home" href="/">Aetrix Foundry</a>
-    <nav><a href="/duplex">Duplex</a><a href="/threadprint/">Threadprint</a><a href="https://www.orlo.email">Orlo</a><a href="/terms">Terms</a><a href="mailto:dev@aetrixfoundry.com">Contact</a></nav>
+    <nav><a href="/duplex">Duplex</a><a href="/threadprint/">Threadprint</a><a href="/annexure/">Annexure</a><a href="https://www.orlo.email">Orlo</a><a href="/terms">Terms</a><a href="mailto:dev@aetrixfoundry.com">Contact</a></nav>
   </header>
 
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated 4 December 2026</p>
+  <p class="updated">Last updated 5 December 2026</p>
 
   <p class="lead">Aetrix Foundry is an independent software studio run by Nimit Bhandari. This policy covers every app the studio publishes and every website it runs. The short version: our apps keep your data on your own device, none of them contain analytics or tracking, and we never receive a copy of what you work on.</p>
 
@@ -80,12 +80,27 @@
   <p><strong>Other people in your conversations.</strong> Conversations contain information about other people. Because Threadprint processes it only on your device and we never receive it, we are not a controller or processor of that information; you decide what to do with it.</p>
   <p>Apart from loading the page itself from this site and the unlock page above, Threadprint makes no network requests. Its Buy links open Dodo Payments' checkout, which is their page, covered by their privacy policy.</p>
 
+  <h2>Annexure</h2>
+  <p>Annexure turns a WhatsApp chat export into a PDF of one chat. It runs in your web browser at aetrixfoundry.com/annexure/app, and your export is read on your own computer. Nothing about your chats, the people in them, or your export is sent to us or to anyone else.</p>
+  <p><strong>What the page may talk to.</strong> The page that holds your chat talks to nothing but this site. Its content security policy names no host but this one, and it may connect only here: the page loads its own code, fonts and text-shaping module from aetrixfoundry.com, and its offline cache holds those same files so it still works without a connection. That is a weaker statement than Threadprint's above, and deliberately so — Annexure's page does make requests, they only ever go to this site, and your chat is never what one is about.</p>
+  <p><strong>Unlocking.</strong> Exporting a chat needs a license key, which you enter on a separate page, aetrixfoundry.com/unlock. That page sends the license provider (Dodo Payments) two things:</p>
+  <ul>
+    <li>your license key, and</li>
+    <li>a label for the activation — the word annexure and eight random characters — so the unlock can be moved to another computer.</li>
+  </ul>
+  <p>When you move an unlock to another computer, it also sends the identifier of the earlier activation. Nothing about the chat is ever sent.</p>
+  <p><strong>What your browser keeps.</strong> An unlock has to be remembered, or every chat you paid for would be locked again on your next visit. When you unlock a chat, your browser keeps a small record of it, for aetrixfoundry.com only: your license key, the identifier of its activation, the date, and the chat's fingerprint. While you are unlocking a chat, it also keeps a note of which chat that is — the export's file name, and the same fingerprint — for up to an hour, so that the unlock page can show you what you are about to unlock. All of this stays in your browser and is never sent to us. Clearing this site's data in your browser removes it, together with any Threadprint unlock, which is kept in the same place.</p>
+  <p><strong>What the fingerprint is.</strong> The fingerprint is up to 512 short codes. Each one is made by putting a single message's timestamp and its text through a one-way hash and keeping the first few characters. None of it is readable: there is no name in it, no phone number, no date you could read, and no message text. It is what lets a chat stay unlocked when you come back, and lets a later export of the same chat — with a contact renamed, or newer messages in it — be recognised as the chat you paid for, without us ever being asked. The codes cannot be read as text and are of no use away from your own chat. We will not tell you they are irreversible, because they are not: a very short message, such as "ok", could be guessed by someone who already held the codes. Nobody does hold them, since they never leave your browser, but treat the record as private to this browser all the same.</p>
+  <p>This storage is needed for the unlock you asked for, and it is not used for tracking.</p>
+  <p><strong>Other people in your chats.</strong> A WhatsApp export contains other people's messages, and an export of a group chat often contains their phone numbers as well. Annexure reads all of it on your device and we never receive any of it, so we are not a controller or processor of that information; you decide what to do with it, and it is for you to have the right to do so.</p>
+  <p>Apart from loading its own files from this site, and the unlock page above, Annexure sends nothing anywhere. Its Buy links open Dodo Payments' checkout, which is their page, covered by their privacy policy. Annexure is not affiliated with, endorsed by or connected to WhatsApp or Meta.</p>
+
   <h2>Purchases</h2>
   <p>Payments for our apps are processed by Dodo Payments, which acts as the merchant of record. They collect the billing information needed to complete your purchase, under their own privacy policy. Aetrix Foundry receives limited order information, such as your email address and license key, in order to deliver your license and provide support. We do not receive or store your full payment card details.</p>
 
   <h2>Order and license records</h2>
   <p><strong>Who is responsible.</strong> Aetrix Foundry (Nimit Bhandari, a sole proprietor in India) is responsible for the order and license records described here. Contact: <a href="mailto:dev@aetrixfoundry.com">dev@aetrixfoundry.com</a>.</p>
-  <p><strong>What we hold.</strong> Through Dodo Payments: your name, email address and billing country; the products you bought and when; your license keys; and, for each activation, when it happened and its label (for Duplex, your Mac's name; for Threadprint, a random label).</p>
+  <p><strong>What we hold.</strong> Through Dodo Payments: your name, email address and billing country; the products you bought and when; your license keys; and, for each activation, when it happened and its label (for Duplex, your Mac's name; for Threadprint and Annexure, the product's name followed by eight random characters, such as annexure-7k2m9x4p, which says nothing about you, your computer, or the conversation or chat being unlocked).</p>
   <p><strong>Why, and on what basis.</strong> To deliver and support what you bought, handle refunds and license moves, and keep the tax and accounting records the law requires. The legal basis is the contract with you and our legal obligations.</p>
   <p><strong>How long.</strong> For as long as needed to support your purchase and handle refunds, and afterwards for as long as tax and accounting law requires. Then we delete it or ask Dodo Payments to.</p>
   <p><strong>Who else processes it.</strong> Dodo Payments, which handles payment and license keys, and GitHub, which hosts this website and may keep standard server logs. Both may process data outside your country, including outside India and the European Union. We disclose records to others only when the law requires it.</p>
@@ -93,14 +108,14 @@
   <p><strong>Grievances.</strong> Questions or complaints about how we handle personal data go to Nimit Bhandari at <a href="mailto:dev@aetrixfoundry.com">dev@aetrixfoundry.com</a>.</p>
 
   <h2>This website</h2>
-  <p><strong>aetrixfoundry.com</strong> is a static site hosted on GitHub Pages. It sets no cookies and runs no analytics or tracking scripts. Apart from the Threadprint unlocks described in its section above, it stores nothing in your browser. Its home page shows a Product Hunt badge, which is an image served by Product Hunt, so loading that page reveals your IP address to them. Standard server logs may be kept by the host for security and reliability.</p>
+  <p><strong>aetrixfoundry.com</strong> is a static site hosted on GitHub Pages. It sets no cookies and runs no analytics or tracking scripts. The only thing it writes to your browser is the record of a Threadprint or Annexure unlock, described in those two sections above. Its home page shows a Product Hunt badge, which is an image served by Product Hunt, so loading that page reveals your IP address to them. Standard server logs may be kept by the host for security and reliability.</p>
   <p>Sites for individual apps, such as <a href="https://www.orlo.email">orlo.email</a>, are described by that app's own privacy policy. The commitments at the top of this page apply to them too.</p>
 
   <h2>Your choices</h2>
   <ul>
     <li>Turn off Duplex's daily update check in the Duplex menu.</li>
     <li>Deactivate a license from inside the app at any time, which removes that activation from the license provider.</li>
-    <li>Remove Threadprint's stored unlocks by clearing this site's data in your browser. Keep your unlock code first if you want to unlock that conversation again.</li>
+    <li>Save each unlock code before you clear this site's data in your browser, which is how you remove the stored Threadprint and Annexure unlocks. An unlock code belongs to one conversation or chat, not to you, so three unlocks mean three different codes, and each product shows a code only while that conversation or chat is open. Pasting a whole code into the unlock page is what moves an unlock back; the license key on its own does not move anything, it activates afresh, which strands the old activation and spends one of a five-pack's five.</li>
     <li>Ask us what information we hold about you, or request its deletion, by emailing <a href="mailto:dev@aetrixfoundry.com">dev@aetrixfoundry.com</a>.</li>
   </ul>
 

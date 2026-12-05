@@ -53,6 +53,12 @@ const hasLicence = (u: Record<string, unknown>) => typeof u.key === 'string' && 
 export interface ProductDef {
   /** As shown to the customer. */
   name: string;
+  /**
+   * The noun for the thing one unlock covers, as that product's own customers would say it: Instagram's word is
+   * "conversation", WhatsApp's is "chat". Display only — `conversation` below is a stored field name and a different
+   * thing entirely. Pluralised by adding "s", which both of these allow.
+   */
+  unit: string;
   /** Whether a stored value is a well-formed entry of this product. Anything else is left alone, never rebuilt. */
   isEntry(v: unknown): v is Unlock;
   /** Whether a stored request's product-specific field is well-formed. */
@@ -65,6 +71,7 @@ export interface ProductDef {
 
 const threadprint: ProductDef = {
   name: 'Threadprint',
+  unit: 'conversation',
   isEntry: (v): v is ThreadprintUnlock => isRecord(v) && v.product === 'threadprint' && typeof v.conversation === 'string' && hasLicence(v),
   isRequest: (v) => typeof v.conversation === 'string',
   // String equality, exactly as it has always been.
@@ -74,6 +81,7 @@ const threadprint: ProductDef = {
 
 const annexure: ProductDef = {
   name: 'Annexure',
+  unit: 'chat',
   isEntry: (v): v is AnnexureUnlock => isRecord(v) && v.product === 'annexure' && isStrings(v.sketch) && hasLicence(v),
   isRequest: (v) => isStrings(v.sketch),
   matches: (entry, who) => entry.product === 'annexure' && who.product === 'annexure' && sameChat(entry.sketch, who.sketch),
