@@ -70,7 +70,7 @@ describe('the noun the shared page shows', () => {
     writeRequest(localStorage, annexure());
     const used = fakeFetch({ '/licenses/activate': [422, {}] });
     const root = mountPage('#r=ra', used);
-    expect(root.textContent).toContain('Your chat stays in the other tab and never leaves your computer.');
+    expect(root.textContent).toContain('Nothing about your chat is sent — it stays in the other tab and never leaves your computer.');
     await submit(root, 'KEY-1');
     expect(root.textContent).toContain('This key has already unlocked a chat.');
     expect(root.textContent).toContain('A pack key unlocks up to 5 chats.');
@@ -81,7 +81,7 @@ describe('the noun the shared page shows', () => {
     writeRequest(localStorage, threadprint());
     const used = fakeFetch({ '/licenses/activate': [422, {}] });
     const root = mountPage('#r=rt', used);
-    expect(root.textContent).toContain('Your conversation stays in the other tab and never leaves your computer.');
+    expect(root.textContent).toContain('Nothing about your conversation is sent — it stays in the other tab and never leaves your computer.');
     await submit(root, 'KEY-1');
     // Threadprint has a five-pack of its own, so the sentence stays; only its noun moves.
     expect(root.textContent).toContain('This key has already unlocked a conversation.');
@@ -98,7 +98,7 @@ describe('the noun the shared page shows', () => {
 
   it('names both words when there is no request, because it cannot know whose page it is', () => {
     const root = mountPage('');
-    expect(root.textContent).toContain('Open this page from the Unlock button in Threadprint or Annexure.');
+    expect(root.textContent).toContain('Open this page from “I have a key” in Threadprint or Annexure.');
     expect(root.textContent).toContain('It tells this page which conversation or chat to unlock.');
   });
 });
@@ -291,7 +291,7 @@ describe('copy that names a product', () => {
     writeRequest(localStorage, annexure());
     for (const hash of ['', '#r=stale']) {
       const text = mountPage(hash).textContent!;
-      expect(text).toContain('Open this page from the Unlock button in Threadprint or Annexure.');
+      expect(text).toContain('Open this page from “I have a key” in Threadprint or Annexure.');
     }
     localStorage.clear();
     writeRequest(localStorage, threadprint());

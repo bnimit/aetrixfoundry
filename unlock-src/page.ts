@@ -51,11 +51,15 @@ function message(o: UnlockOutcome, p: ProductDef): HTMLElement {
 /**
  * The two notices shown before any product is known. Neither may use a product's noun, because the page cannot tell
  * whose it is; `no-request` names both products' own words rather than inventing a third.
+ *
+ * "I have a key" is the button, in both products, that writes the request this page reads and then opens this page:
+ * Threadprint's src/ui/unlockDialog.ts and Annexure's src/ui/Unlock.tsx. There is no control called "Unlock" in
+ * either, which is what this said until 2026-12-05 — it sent the reader looking for something that is not there.
  */
 function notice(kind: ProductlessOutcome['kind']): HTMLElement {
   return kind === 'no-storage'
     ? h('div', { class: 'note warn' }, h('p', {}, 'This browser won’t let us remember the unlock (private browsing or blocked site data). Open the app in a normal window and try again.'))
-    : h('div', { class: 'note' }, h('p', {}, 'Open this page from the Unlock button in Threadprint or Annexure.'), h('p', {}, 'It tells this page which conversation or chat to unlock. Nothing about it is sent anywhere.'));
+    : h('div', { class: 'note' }, h('p', {}, 'Open this page from “I have a key” in Threadprint or Annexure.'), h('p', {}, 'It tells this page which conversation or chat to unlock. Nothing about it is sent anywhere.'));
 }
 
 /** Renders the unlock page into #unlock. */
@@ -98,6 +102,11 @@ export function start(doc: Document, deps: PageDeps): void {
     what,
     form,
     status,
-    h('p', { class: 'fine' }, `This page sends Dodo Payments only your licence key. Your ${product.unit} stays in the other tab and never leaves your computer.`),
+    // What this page actually sends, as flow.ts sends it: the key, a random label for the activation
+    // (`${req.product}-<8 characters>`), and on a move the earlier activation's id. It said "only your licence key"
+    // until 2026-12-05, which was false on the one page where the claim is load-bearing, and contradicted the privacy
+    // policy, which has described the label since Annexure shipped. Nothing personal is in the label; the sentence was
+    // wrong, not the behaviour.
+    h('p', { class: 'fine' }, `This page sends Dodo Payments your licence key and a random label for the activation, so that the unlock can be moved to another computer later; moving one also sends the id of the earlier activation. Nothing about your ${product.unit} is sent — it stays in the other tab and never leaves your computer.`),
   );
 }

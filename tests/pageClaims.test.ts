@@ -314,6 +314,110 @@ describe('what the shipped pages say about storage', () => {
   });
 
   /**
+   * What the pages claim the unlock page SENDS.
+   *
+   * `unlock-src/flow.ts` sends Dodo Payments three things: the licence key, a random label for the activation
+   * (`<product>-<8 characters>`), and, when an unlock is moved, the earlier activation's id. Until 2026-12-05 the
+   * unlock page's own fine print said it sends "only your licence key" — false, on the page where the claim is most
+   * load-bearing, since it is read with a key in hand — and `threadprint/index.html` said the same, while
+   * `privacy/index.html` had described the label correctly ever since Annexure shipped. One claim, three places:
+   * fixing the instance in front of you is what leaves the others standing, which is the whole reason this exists.
+   *
+   * So this pins no wording. It holds the premise from the code, then looks for the SHAPE of the old claim anywhere a
+   * reader can meet it: a restriction ("only", "nothing but", "just") between a verb for sending and the licence key.
+   * The unlock page's own copy is in TypeScript, not in a .html file, so its literals are read as well — that is where
+   * the claim shipped, and the page scan alone would have gone on missing it.
+   *
+   * Not read: `unlock/`, the built page. It still carries the old sentence in its bundle until it is rebuilt, and a
+   * test that failed on committed build output would be failing for something no edit here can fix.
+   */
+  describe('what the pages claim is sent to the payment provider', () => {
+    const SEND = String.raw`(?:sends?|sending|sent|transmits?|transmitted|shares?|shared|passes|passed|gives?)`;
+    const ONLY = String.raw`(?:only|nothing but|nothing else but|just|solely|no more than|and nothing else)`;
+    const KEY = String.raw`licen[cs]e key`;
+    const CLAIMS: RegExp[] = [
+      // "sends Dodo Payments only your licence key", "passes just the licence key"
+      new RegExp(String.raw`\b${SEND}\b[^.!?\n]{0,60}\b${ONLY}\b[^.!?\n]{0,40}${KEY}`, 'i'),
+      // "only your licence key is sent", "the licence key and nothing else is sent"
+      new RegExp(String.raw`\b${ONLY}\b[^.!?\n]{0,30}${KEY}\b[^.!?\n]{0,40}\b(?:is|are|gets?|was|were)\s+(?:ever\s+)?(?:${SEND})`, 'i'),
+      // "sends your licence key and nothing else", and the same in the passive ("the key and nothing else is sent")
+      new RegExp(String.raw`\b${SEND}\b[^.!?\n]{0,40}${KEY}\b[^.!?\n]{0,20}\band nothing else\b`, 'i'),
+      new RegExp(String.raw`${KEY}\b[^.!?\n]{0,20}\band nothing else\b[^.!?\n]{0,20}\b(?:is|are|gets?|was|were)\s+(?:ever\s+)?(?:${SEND})`, 'i'),
+    ];
+    const overclaims = (text: string) => sentencesOf(text).filter((s) => CLAIMS.some((re) => re.test(s)));
+
+    /** The copy in a TypeScript page: string and template literals, long enough to be a sentence rather than a key. */
+    const copyOf = (code: string) => {
+      const stripped = code.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/(^|[^:"'`\\])\/\/.*$/gm, '$1');
+      return [...stripped.matchAll(/"([^"\n]{12,})"|'([^'\n]{12,})'|`([^`]{12,})`/g)]
+        .map((m) => (m[1] ?? m[2] ?? m[3] ?? '').replace(/\$\{[^}]*\}/g, ' ').replace(/\s+/g, ' ').trim())
+        .join('\n');
+    };
+
+    it('holds its premise: the page really sends a label and, on a move, the earlier activation', () => {
+      const flow = readFileSync('unlock-src/flow.ts', 'utf8');
+      expect(flow).toContain('license_key_instance_id: oldInstance');
+      expect(flow).toMatch(/name: `\$\{req\.product\}-\$\{randomId\(8\)\}`/);
+    });
+
+    it('flags the claim in the shapes it was shipped in, and leaves the honest sentences alone', () => {
+      const FALSE = [
+        'This page sends Dodo Payments only your licence key.', // the unlock page, as shipped
+        'Unlocking happens on a separate page that sends Dodo only your licence key.', // threadprint/index.html, as shipped
+        'Only your license key is ever sent.',
+        'It sends nothing but your licence key.',
+        'The page transmits just your licence key.',
+        'We send no more than your licence key to the provider.',
+        'It sends your licence key and nothing else.',
+        'The licence key and nothing else is transmitted.',
+      ];
+      expect(FALSE.filter((s) => overclaims(s).length === 0), 'these claims slipped past').toEqual([]);
+      const TRUE = [
+        'This page sends Dodo Payments your licence key and a random label for the activation.',
+        'It sends Dodo your licence key and a random label for this browser, and nothing about the chat.',
+        'When you move an unlock to another computer, it also sends the identifier of the earlier activation.',
+        'Nothing about the conversation is ever sent.',
+        'Your licence key arrives by email.',
+        'The license key on its own does not move anything, it activates afresh.',
+        'We hold only order and license records from Dodo Payments, such as your email address and your license key.',
+        'That page sends the license provider (Dodo Payments) two things:',
+        'Nothing else is transmitted.',
+      ];
+      expect(TRUE.filter((s) => overclaims(s).length > 0), 'these true sentences were flagged').toEqual([]);
+    });
+
+    const sources = [...shipped, 'unlock-src/page.ts'];
+    test.each(sources)('%s does not say the unlock page sends only the licence key', (file) => {
+      const text = file.endsWith('.ts') ? copyOf(readFileSync(file, 'utf8')) : textOfPage(file);
+      expect(text.trim().length, file).toBeGreaterThan(40); // a scan of nothing proves nothing
+      expect(overclaims(text), file).toEqual([]);
+    });
+  });
+
+  /**
+   * Only Duplex can deactivate a licence from inside the app: `Sources/Duplex/LicenseSheet.swift` has a "Deactivate
+   * This Mac" button that calls the provider's deactivate endpoint. Annexure's application source contains the word
+   * nowhere, and Threadprint's unlock is released by pasting an unlock code into the unlock page, not by a control of
+   * its own. This page said "Deactivate a license from inside the app at any time" with no product named, directly
+   * after a Duplex-only item, and two items below one that says only we can reset a spent single-chat key.
+   *
+   * So any sentence offering that control has to say whose it is. Checked by looking for the claim rather than by
+   * pinning the sentence, and required to find at least one, so deleting the item does not quietly pass.
+   */
+  it('names the product whenever it offers to deactivate a licence from inside an app', () => {
+    let found = 0;
+    for (const file of shipped) {
+      for (const s of sentencesOf(textOfPage(file))) {
+        if (!/\bdeactivat\w*\b[^.!?\n]{0,60}\b(?:licen[cs]e|activation)\b|\bdeactivate\b[^.!?\n]{0,30}\b(?:your|this)\s+Mac\b/i.test(s)) continue;
+        if (!/\bfrom inside\b|\bin the app\b|\bin-app\b|\bat any time\b/i.test(s)) continue;
+        found++;
+        expect(s, `${file}: this offers an in-app deactivation without saying which app has it`).toMatch(/Duplex/);
+      }
+    }
+    expect(found, 'the privacy page still offers Duplex users this choice').toBeGreaterThan(0);
+  });
+
+  /**
    * One sentence this detector flags is not a defect, and the owner has decided it stays. Do not "fix" it, and do not
    * raise it again: it is recorded here rather than hidden by a looser pattern, so the entry is an exact list — a NEW
    * false claim on that page still fails, and so does removing this one without deleting the entry.

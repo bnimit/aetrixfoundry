@@ -67,10 +67,10 @@ describe('an abandoned request', () => {
 });
 
 describe('unlock page', () => {
-  it('asks to start from the product’s own Unlock button when the request id is missing or stale', () => {
-    expect(mountPage('').textContent).toContain('Open this page from the Unlock button in Threadprint or Annexure.');
+  it('asks to start from the product’s own “I have a key” button when the request id is missing or stale', () => {
+    expect(mountPage('').textContent).toContain('Open this page from “I have a key” in Threadprint or Annexure.');
     writeRequest(localStorage, { id: 'aaa', product: 'threadprint', conversation: '1', title: 'Jordan Lee', at: 1 });
-    expect(mountPage('#r=bbb').textContent).toContain('Open this page from the Unlock button in Threadprint or Annexure.');
+    expect(mountPage('#r=bbb').textContent).toContain('Open this page from “I have a key” in Threadprint or Annexure.');
   });
 
   it('says the unlock cannot be saved when storage is unavailable', () =>
