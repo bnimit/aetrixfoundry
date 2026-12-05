@@ -314,13 +314,18 @@ describe('what the shipped pages say about storage', () => {
   });
 
   /**
-   * One claim this detector found on its first run is older than Annexure and belongs to another product's page, so
-   * fixing it was not this change's to make. It is recorded here rather than hidden by a looser pattern: the entry is
-   * an exact list, so a NEW false claim on that page fails, and so does removing this one without deleting the entry.
+   * One sentence this detector flags is not a defect, and the owner has decided it stays. Do not "fix" it, and do not
+   * raise it again: it is recorded here rather than hidden by a looser pattern, so the entry is an exact list — a NEW
+   * false claim on that page still fails, and so does removing this one without deleting the entry.
    *
-   * `threadprint/index.html` heads a card "No account, nothing stored" and then, in the card's own body, says what is
-   * stored: "This browser keeps only which conversations you've unlocked and, for up to an hour while you unlock one,
-   * its name." The heading was already false before Annexure existed, for Threadprint's own unlocks.
+   * `threadprint/index.html` heads a card "No account, nothing stored". Both of the claims under it are true: there is
+   * no account, and the conversation itself is never stored. What the heading compresses is the next sentence, which
+   * says plainly what the browser does keep — "only which conversations you've unlocked and, for up to an hour while
+   * you unlock one, its name". So the heading is a summary qualified one line below it, not a false claim.
+   *
+   * It matches only because of this file's shape rule: a universal negation next to a keeping verb with no named
+   * object. The detector cannot read the body that qualifies the heading, which is the blind spot in the header above
+   * working in the other direction — it over-reports as well as under-reports. Weighed and kept on 2026-12-05.
    */
   const KNOWN_AND_NOT_OURS: Record<string, string[]> = {
     'threadprint/index.html': ['No account, nothing stored'],
