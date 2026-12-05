@@ -1,7 +1,7 @@
 import { PRODUCTS, type ProductDef } from './products';
-import { isUnlocked, readRequest } from './unlocks';
+import { clearStaleRequest, isUnlocked, readRequest } from './unlocks';
 import { h } from './dom';
-import { runUnlock, type Outcome } from './flow';
+import { runUnlock, type ProductlessOutcome, type UnlockOutcome } from './flow';
 
 const SUPPORT = 'dev@aetrixfoundry.com';
 
@@ -17,13 +17,14 @@ export interface PageDeps {
 const support = () => h('a', { href: `mailto:${SUPPORT}` }, SUPPORT);
 
 /**
- * `p` is the product being unlocked, when the page knows which that is (it does once a request has been read). Both its
- * name and its noun for one unlock come from it: Threadprint sells a "conversation", Annexure a "chat", and this page
- * serves both, so no message below may hardcode either word.
+ * Every message that names the product, or its noun for one unlock. `p` is REQUIRED: Threadprint sells a
+ * "conversation" and Annexure a "chat", this page serves both, and a forgotten argument used to fall back to an empty
+ * string and render "This  is already unlocked in this browser" — which is how the `already` message spent a while
+ * showing Annexure's customers Threadprint's word. The two outcomes that genuinely have no product go to `notice`.
  */
-function message(o: Outcome, p?: ProductDef): HTMLElement {
-  const product = p?.name ?? '';
-  const unit = p?.unit ?? '';
+function message(o: UnlockOutcome, p: ProductDef): HTMLElement {
+  const product = p.name;
+  const unit = p.unit;
   switch (o.kind) {
     case 'unlocked': {
       const code = h('output', {}, o.code);
@@ -44,22 +45,31 @@ function message(o: Outcome, p?: ProductDef): HTMLElement {
       return h('div', { class: 'note warn' }, h('p', {}, 'Couldn’t reach the payment service. Check your connection and try again.'));
     case 'too-short':
       return h('div', { class: 'note warn' }, h('p', {}, `This ${unit} is too short to unlock. ${product} recognises a ${unit} again by what it contains, and there isn’t enough here for that to work, so an unlock could never be found again. Your key hasn’t been used. Questions? Write to `, support(), '.'));
-    case 'no-storage':
-      return h('div', { class: 'note warn' }, h('p', {}, 'This browser won’t let us remember the unlock (private browsing or blocked site data). Open the app in a normal window and try again.'));
-    case 'no-request':
-      // The one case with no product to ask: there is no pending request, so the page cannot know whose noun to use and
-      // names both products' own words rather than inventing a third.
-      return h('div', { class: 'note' }, h('p', {}, 'Open this page from the Unlock button in Threadprint or Annexure.'), h('p', {}, 'It tells this page which conversation or chat to unlock. Nothing about it is sent anywhere.'));
   }
+}
+
+/**
+ * The two notices shown before any product is known. Neither may use a product's noun, because the page cannot tell
+ * whose it is; `no-request` names both products' own words rather than inventing a third.
+ */
+function notice(kind: ProductlessOutcome['kind']): HTMLElement {
+  return kind === 'no-storage'
+    ? h('div', { class: 'note warn' }, h('p', {}, 'This browser won’t let us remember the unlock (private browsing or blocked site data). Open the app in a normal window and try again.'))
+    : h('div', { class: 'note' }, h('p', {}, 'Open this page from the Unlock button in Threadprint or Annexure.'), h('p', {}, 'It tells this page which conversation or chat to unlock. Nothing about it is sent anywhere.'));
 }
 
 /** Renders the unlock page into #unlock. */
 export function start(doc: Document, deps: PageDeps): void {
   const root = doc.getElementById('unlock')!;
   const id = new URLSearchParams(deps.hash.replace(/^#/, '')).get('r') ?? '';
-  if (!deps.storage) return void root.replaceChildren(message({ kind: 'no-storage' }));
+  if (!deps.storage) return void root.replaceChildren(notice('no-storage'));
+  // Before anything else is read: an abandoned request holds a person's name, and for Annexure the chat's sketch, and
+  // nothing else in either product ever deleted it. This is in `start`, not in main.ts, so it is covered by the page's
+  // own tests and so a second entry point cannot forget it. A live request is untouched — only an unreadable or
+  // expired one goes — so a flow running in another tab is safe.
+  clearStaleRequest(deps.storage, deps.now());
   const req = id ? readRequest(deps.storage, id, deps.now()) : null;
-  if (!req) return void root.replaceChildren(message({ kind: 'no-request' }));
+  if (!req) return void root.replaceChildren(notice('no-request'));
   const product = PRODUCTS[req.product];
   const brand = doc.querySelector('header span');
   if (brand) brand.textContent = product.name;

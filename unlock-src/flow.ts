@@ -4,15 +4,22 @@
 import { PRODUCTS } from './products';
 import { addUnlock, clearRequest, isUnlocked, randomId, removeUnlock, type Unlock, type UnlockRequest } from './unlocks';
 
-export type Outcome =
-  | { kind: 'no-request' }
-  | { kind: 'no-storage' }
+/**
+ * The two outcomes the page reaches before it knows which product is asking, so neither may be rendered with a
+ * product's own noun. `runUnlock` never returns either: by the time it is called, a request has been read.
+ */
+export type ProductlessOutcome = { kind: 'no-request' } | { kind: 'no-storage' };
+
+/** What an unlock attempt itself can come to. Every one of these is rendered with the product that asked. */
+export type UnlockOutcome =
   | { kind: 'already' }
   | { kind: 'too-short' }
   | { kind: 'unlocked'; code: string }
   | { kind: 'limit' }
   | { kind: 'invalid' }
   | { kind: 'network' };
+
+export type Outcome = ProductlessOutcome | UnlockOutcome;
 
 export interface Deps {
   storage: Storage;
@@ -35,7 +42,7 @@ async function post(deps: Deps, path: string, body: Record<string, string>): Pro
 /**
  * Unlocks the requested conversation with a licence key, or moves an unlock here with an unlock code ("<key>.<instance>").
  */
-export async function runUnlock(input: string, req: UnlockRequest, deps: Deps): Promise<Outcome> {
+export async function runUnlock(input: string, req: UnlockRequest, deps: Deps): Promise<UnlockOutcome> {
   if (isUnlocked(deps.storage, req)) return { kind: 'already' };
   // An unlock that could never be recognised again would spend an activation and leave the key bound to nothing.
   if (!PRODUCTS[req.product].usable(req)) return { kind: 'too-short' };

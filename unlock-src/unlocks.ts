@@ -74,7 +74,18 @@ export function writeRequest(storage: Storage, r: UnlockRequest): void {
   storage.setItem(REQUEST_KEY, JSON.stringify(r));
 }
 
-/** A request names a conversation (its title), so it is honoured, and kept, for an hour at most. */
+/**
+ * A request names a conversation or chat (its title), so it is honoured for an hour at most.
+ *
+ * It is also KEPT for an hour at most, but only because `clearStaleRequest` is called on the unlock page's load path
+ * and at Annexure's startup. Nothing about `readRequest` deletes anything: it declines to honour a stale record and
+ * leaves it where it is. An earlier version of this comment claimed the record was "kept for an hour at most" while
+ * `clearStaleRequest` had no caller outside the tests, so an abandoned request — a person's name, and Annexure's whole
+ * sketch of the chat — survived indefinitely.
+ *
+ * Annexure's `src/core/request.ts` holds its own copy of this value, because that repository cannot import this one.
+ * A test in each repository pins it and names the other.
+ */
 export const REQUEST_TTL_MS = 60 * 60 * 1000;
 
 export function readRequest(storage: Storage | null, id: string, now = Date.now()): UnlockRequest | null {

@@ -1,6 +1,6 @@
 import { beforeEach, describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { addUnlock, writeRequest } from '../unlock-src/unlocks';
+import { REQUEST_KEY, REQUEST_TTL_MS, addUnlock, writeRequest } from '../unlock-src/unlocks';
 import { unlockCsp } from '../unlock-src/csp';
 import { start } from '../unlock-src/page';
 
@@ -24,6 +24,46 @@ describe('unlock page policy', () => {
   });
   it('is injected into the page by its build', () =>
     expect(readFileSync('vite.config.ts', 'utf8')).toMatch(/unlockCsp\(/));
+});
+
+/**
+ * An abandoned request is the most sensitive thing either product writes: `title` is the export's or conversation's
+ * name, usually a real person's, and Annexure's carries the chat's whole sketch. `clearRequest` runs only after a
+ * successful unlock, and `readRequest` merely declines to HONOUR a stale record — it does not delete it. So until this
+ * was wired up, a customer who clicked "I have a key" and walked away left both behind indefinitely. The function
+ * existed for exactly this and nothing in shipped code called it.
+ */
+describe('an abandoned request', () => {
+  const mountAt = (now: number) => {
+    document.body.innerHTML = '<main id="unlock"></main>';
+    start(document, { hash: '', storage: localStorage, fetch: okFetch, host: HOST, now: () => now });
+  };
+  const request = (at: number) =>
+    writeRequest(localStorage, { id: 'abandoned', product: 'threadprint', conversation: '1029', title: 'Jordan Lee', at });
+
+  it('is deleted when the unlock page is opened after its hour is up', () => {
+    request(1);
+    mountAt(1 + REQUEST_TTL_MS + 1);
+    expect(localStorage.getItem(REQUEST_KEY)).toBeNull();
+  });
+
+  it('is left exactly as it is while still live, so a flow running in another tab is not disturbed', () => {
+    request(1);
+    mountAt(1 + REQUEST_TTL_MS);
+    expect(JSON.parse(localStorage.getItem(REQUEST_KEY)!)).toMatchObject({ id: 'abandoned', title: 'Jordan Lee' });
+  });
+
+  it('is deleted when it cannot be read at all, since it can never be honoured either', () => {
+    localStorage.setItem(REQUEST_KEY, '{not json');
+    mountAt(1);
+    expect(localStorage.getItem(REQUEST_KEY)).toBeNull();
+  });
+
+  it('keeps its hour in step with Annexure’s own copy of the constant', () => {
+    // Annexure's src/core/request.ts holds the same value and names this test. One record, two writers: if the two
+    // disagree, one of them honours a request the other has already deleted.
+    expect(REQUEST_TTL_MS).toBe(60 * 60 * 1000);
+  });
 });
 
 describe('unlock page', () => {

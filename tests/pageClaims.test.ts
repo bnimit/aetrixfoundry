@@ -16,9 +16,29 @@
 // Carried across deliberately: the TRUE-control set (a detector with no control set drifts into flagging everything),
 // and the fix for a bug that version had — an earlier shape wrote `\b(?:never|not|n't|…)`, and `\b` before `n't`
 // matches nothing inside "doesn't", so every contraction slipped through. Contractions are in the FALSE set below.
+//
+// ---- THE BLIND SPOT, which matters more than anything this file catches -------------------------------------------
+//
+// This detector assumes that a claim which NAMES ITS OBJECT is true. That assumption is what makes it usable — without
+// it, every honest sentence on these pages gets flagged — and it is also a hole you could drive a lorry through.
+// Every FALSE claim about the thing that actually IS stored passes here by design:
+//
+//     "Annexure never stores your unlock in this browser."     (names its object; false)
+//     "The fingerprints are never kept in this browser."       (names its object; false)
+//     "The only thing it writes to your browser is an unlock."  (positive voice; false — see below)
+//
+// That third one is not hypothetical. The first fix to the sentence this file was written for replaced a false
+// universal negation with a false POSITIVE list: it said the site writes only a Threadprint or Annexure unlock, when it
+// also writes `aetrix.unlockRequest.v1` — written when a customer clicks "I have a key", bought or not — and caches
+// Annexure's whole bundle in Cache Storage behind a service worker. A green run here said nothing about it, because a
+// positive scoped claim is not a shape this file hunts. It was caught by a person reading the page.
+//
+// So: a green suite here means no page makes a sweeping claim that nothing is kept. It does NOT mean the pages describe
+// storage correctly. Only reading them against the code does that.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, test } from 'vitest';
+import { MIN_SKETCH } from '../unlock-src/sketch';
 import { REQUEST_KEY, UNLOCKS_KEY } from '../unlock-src/unlocks';
 
 /** Every .html file this repository serves, found by looking rather than by being told, so a page added later is covered. */
@@ -66,47 +86,86 @@ const sentencesOf = (text: string) =>
     .filter(Boolean);
 
 const KEEP_VERB =
-  String.raw`(?:stor(?:e|es|ed|ing|age)|sav(?:e|es|ed|ing)|kept|keep(?:s|ing)?|writ(?:e|es|ten|ing)|wrote|cach(?:e|es|ed|ing)|persist\w*|remember\w*|retain\w*|recorded|recording|logged|held)`;
+  String.raw`(?:stor(?:e|es|ed|ing|age)|sav(?:e|es|ed|ing)|kept|keep(?:s|ing)?|writ(?:e|es|ten|ing)|wrote|cach(?:e|es|ed|ing)|persist\w*|remember\w*|retain\w*|recorded|recording|logged|held|plac(?:e|es|ed|ing)|put(?:s|ting)?|commit(?:s|ted|ting)?|preserv\w*|stash\w*)`;
+/** The same verbs in the forms a negator takes: "does not store", "isn't storing", "won't keep". */
+const KEEP_VERB_AFTER_NOT =
+  String.raw`(?:stor(?:e|es|ing)|sav(?:e|es|ing)|keep(?:s|ing)?|writ(?:e|es|ing)|cach(?:e|es|ing)|remember(?:s|ing)?|retain(?:s|ing)?|record(?:s|ing)?|log(?:s|ging)?|persist(?:s|ing)?|plac(?:e|es|ing)|put(?:s|ting)?|commit(?:s|ting)?|preserv(?:e|es|ing))`;
+/** And as participles, for "is never kept", "not one byte is written". */
+const KEPT =
+  String.raw`(?:stored|saved|kept|written|cached|remembered|retained|recorded|logged|persisted|placed|put|committed|preserved)`;
+/** Every negator, contractions included. There is no word boundary inside "doesn't", so "n't" stands on its own. */
+const NOT = String.raw`(?:\b(?:never|not|no longer|will not|neither)|n't)`;
 // Not here: "records" and "holds", which are as often about a page or a document ("nothing that records where it came
 // from", "the page that holds your conversation"). "holds nothing" is caught by its own shape below.
 // "no cookie" and "nothing is uploaded" are deliberately NOT here: the first is still true, and neither is a claim about keeping.
 //
 // A claim that names what it is about is a true claim, and these pages are full of them: "we keep no copy of them",
 // "no copy of the chat is cached". So a copy, a record or a history only counts when it is scoped to nothing named.
-const SCOPED = String.raw`of\s+(?:them|it|those|these|(?:the|your|this|that|any|our)\s+(?:chats?|exports?|imports?|messages?|conversations?|photographs?|downloads?|pdfs?|files?|documents?))`;
-const NOTHING = String.raw`(?:nothing|none|nowhere|no data|no information|no trace|no storage|no local storage|no browser storage|no (?:copy|copies|records?|history)(?!\s+${SCOPED}))`;
+const THING = String.raw`(?:chats?|exports?|imports?|messages?|conversations?|photographs?|downloads?|pdfs?|files?|documents?)`;
+// Deliberately NO pronouns here. "we keep no record of them" scopes nothing by itself — see `onlyPronounScoped` below,
+// which is how the one real sentence that needs them ("your download, your conversations or your PDFs … no copy of
+// them") passes without "of them" becoming a blanket exemption.
+const SCOPED = String.raw`of\s+(?:the|your|this|that|any|our)\s+${THING}`;
+const NOTHING = String.raw`(?:nothing|none|nowhere|no data|no information|no trace|no state|no storage|no local storage|no browser storage|no (?:copy|copies|records?|history)(?!\s+${SCOPED}))`;
 // The objects that leave a keeping claim universal. A named object ("your full payment card details", "the export")
 // scopes the claim and is left alone; none of these scope anything.
-const ANY_OBJECT = String.raw`(?:anything|any\b|a thing|a trace|anywhere|(?:your |the |all )?(?:data|information)\b)`;
-const WHERE = String.raw`(?:to|in|into|on)\s+(?:your|the)\s+(?:browser|local\s?storage|session\s?storage|device|computer|machine|disk|hard drive)`;
+const ANY_OBJECT = String.raw`(?:anything|any\b|a thing|a trace|anywhere|(?:your |the |all )?(?:data|information|state)\b)`;
+// The article is optional, so "writes to local storage" and "written to disk" are seen; the possessive form too.
+const WHERE = String.raw`(?:to|in|into|on)\s+(?:(?:your|the)\s+)?(?:browser(?:'s)?\s+storage|browser|local\s?storage|session\s?storage|device|computer|machine|disk|hard drive)`;
+/**
+ * `NOTHING` standing as the subject of some verb other than a keeping one, which makes it a claim about that verb and
+ * not about storage: "our apps keep your data on your own device, none of them contain analytics or tracking". Without
+ * this, any sentence pairing a "keep" with an unrelated "none" is flagged.
+ */
+const AS_SUBJECT = String.raw`(?:\s+of\s+(?:them|it|us|these|those|(?:our|the)\s+\w+))?\s+(?:contains?|includes?|runs?|uses?|needs?|sends?|has|have|had|does|do|requires?|carr(?:y|ies)|shows?|sets?|asks?|reads?|touches?)\b`;
+/** "nothing to sign up for" is about effort, not storage. Only these verbs make it that idiom. */
+const AS_EFFORT = String.raw`\s+to\s+(?:sign|set|install|configure|download|pay|do|learn|read|choose)\b`;
 const SHAPES: RegExp[] = [
-  // "Nothing is kept", "nothing about it is stored", "stored nowhere".
-  // `(?!\s+to\s+)` is a clause guard: "there is nothing to sign up for, and your conversation is never stored" is two
-  // claims, the first about accounts and the second scoped to the conversation, and neither is the claim being hunted.
-  new RegExp(String.raw`\b${NOTHING}(?!\s+to\s+)\b[^.!?\n]{0,80}\b${KEEP_VERB}\b`, 'i'),
-  // "keeps nothing between visits", "kept absolutely nothing". The gap is short on purpose: the universal negation has
-  // to be this verb's own object. "our apps keep your data on your own device, none of them contain analytics" puts a
-  // "none" within a sentence of a "keep" and claims nothing at all about storage.
-  new RegExp(String.raw`\b${KEEP_VERB}\b[^.!?\n]{0,12}\b${NOTHING}\b`, 'i'),
-  // "does not store anything", "never saves any data", "does not write to your browser".
-  // A negated keep verb over an object that scopes nothing. There is no word boundary inside "doesn't", so the negator
-  // is "n't" on its own, not \bn't: the first version of this shape could never match a contraction.
-  new RegExp(String.raw`(?:\b(?:never|not|no longer|will not)|n't)\s+(?:\w+\s+){0,2}?(?:store|save|keep|write|cache|remember|retain|record|log|persist)s?\s+(?:${ANY_OBJECT}|${WHERE})`, 'i'),
+  // "Nothing is kept", "nothing about it is stored", "stored nowhere", "no state is kept".
+  new RegExp(String.raw`\b${NOTHING}(?!${AS_EFFORT})\b[^.!?\n]{0,80}\b${KEEP_VERB}\b`, 'i'),
+  // "keeps nothing between visits", "stores, apart from a few preferences, nothing at all", "keeps in your browser no
+  // record of what you unlocked". The gap stays wide: the sentence this file exists to repair put its qualifier before
+  // the verb, and the same sentence with the qualifier moved inside the clause is the same claim.
+  new RegExp(String.raw`\b${KEEP_VERB}\b[^.!?\n]{0,40}\b${NOTHING}\b(?!${AS_SUBJECT})`, 'i'),
+  // "does not store anything", "never saves any data", "isn't storing anything", "does not write to your browser",
+  // "neither product stores anything". A negated keep verb over an object that scopes nothing.
+  new RegExp(String.raw`${NOT}\s+(?:\w+\s+){0,2}?${KEEP_VERB_AFTER_NOT}\s+(?:${ANY_OBJECT}|${WHERE})`, 'i'),
   // The same with a participle and a universal object ("is never kept anywhere", "not stored any data").
-  /(?:\b(?:never|not|no longer)|n't)\s+(?:\w+\s+){0,2}?(?:stored|saved|kept|written|cached|remembered|retained|recorded|logged|persisted)\s+(?:anything|any\b|a thing|your data|your information|data\b|information\b|a trace|anywhere)/i,
+  new RegExp(String.raw`${NOT}\s+(?:\w+\s+){0,2}?${KEPT}\s+(?:anything|any\b|a thing|your data|your information|data\b|information\b|a trace|anywhere|${WHERE})`, 'i'),
+  // "Not one byte is written to your browser", "no single record is kept".
+  new RegExp(String.raw`\b(?:not|no)\s+(?:one|a single)\s+\w+\s+(?:is|are|was|were|gets?)\s+(?:ever\s+)?${KEEP_VERB}\b`, 'i'),
   // "keeps no files", "stores no personal data": a keep verb straight onto "no", unless the "no" is scoped.
-  new RegExp(String.raw`\b(?:stores?|keeps?|saves?|retains?|caches?|writes?)\s+(?:absolutely\s+)?no\b(?![^.!?]{0,25}\b${SCOPED})`, 'i'),
+  new RegExp(String.raw`\b(?:stores?|keeps?|saves?|retains?|caches?|writes?|places?|puts?)\s+(?:absolutely\s+)?no\b(?![^.!?]{0,25}\b${SCOPED})`, 'i'),
   /\bzero\s+(?:data|storage|retention|persistence|logs?|cookies?)\b/i,
   // "your data is not stored", "everything is never saved": a universal subject, where "the chat is never stored" names one
   new RegExp(String.raw`\b(?:anything|everything|any data|your data|all data|your information|all information)\b[^.!?\n]{0,40}\b(?:is|are|gets?|stays?)\s+(?:never|not)\s+${KEEP_VERB}\b`, 'i'),
   // The idioms for the same claim. "leaves no trace" is about the browser here; WhatsApp's view-once media leaves no trace in an export, and that is true.
-  /\bleaves? no trace\b[^.!?\n]{0,30}\b(?:browser|device|computer|machine|tab)\b|\b(?:holds?|retains?|keeps?)\s+(?:absolutely\s+)?nothing\b|\b(?:leaves?|left)\s+nothing\b|\bnothing\s+(?:is\s+)?(?:left\s+)?(?:behind|remains?)\b|\bstateless\b|\bephemeral\b|\bforgets? everything\b|\bnowhere for\b/i,
-  /\b(?:does not|doesn't|do not|don't|never)\s+use\s+(?:your\s+)?(?:browser|local)\s+storage\b/i,
-  /\bwithout\s+(?:storing|saving|keeping|writing|caching)\b/i,
+  /\bleaves? no trace\b[^.!?\n]{0,30}\b(?:browser|device|computer|machine|tab)\b|\b(?:holds?|retains?|keeps?)\s+(?:absolutely\s+)?nothing\b|\b(?:leaves?|left)\s+nothing\b|\bnothing\s+(?:is\s+)?(?:left\s+)?(?:behind|remains?)\b|\bnothing\s+surviv\w+|\bstateless\b|\bephemeral\b|\bforgets? everything\b|\bnowhere for\b/i,
+  /\b(?:does not|doesn't|do not|don't|never|will not|won't)\s+use\s+(?:(?:your|the)\s+)?(?:browser(?:'s)?|local|session)\s+storage\b/i,
+  /\bwithout\s+(?:storing|saving|keeping|writing|caching|placing|committing)\b/i,
   /\b(?:stays?|lives?|exists?)\s+(?:only\s+)?(?:entirely\s+)?in\s+(?:the|your)\s+(?:browser\s+)?(?:tab|memory)\b/i,
 ];
 
-const falseStorageClaims = (text: string) => sentencesOf(text).filter((s) => SHAPES.some((re) => re.test(s)));
+/**
+ * Whether a flagged sentence was flagged only because a pronoun scoped its claim, with the antecedent right there in
+ * the same sentence. The live terms pages depend on this: "We never receive your download, your conversations or your
+ * PDFs, and keep no copy of them, so we cannot produce them to anyone" is true, and "this browser keeps no copy of
+ * them", with nothing named before it, is not.
+ *
+ * Tested by substitution rather than by exemption: the pronoun is replaced with a named object, and the sentence is run
+ * again. If it comes back clean the pronoun was the only reason it matched; if something else in it is still a claim,
+ * the sentence stays flagged. So "of them" can never excuse a second claim riding along in the same sentence.
+ */
+const NAMED_THING = new RegExp(String.raw`\b${THING}\b`, 'i');
+function onlyPronounScoped(sentence: string): boolean {
+  const m = /\bof\s+(?:them|it|those|these)\b/i.exec(sentence);
+  if (!m || !NAMED_THING.test(sentence.slice(0, m.index))) return false;
+  const named = `${sentence.slice(0, m.index)}of the chat${sentence.slice(m.index + m[0].length)}`;
+  return !SHAPES.some((re) => re.test(named));
+}
+
+const falseStorageClaims = (text: string) =>
+  sentencesOf(text).filter((s) => SHAPES.some((re) => re.test(s)) && !onlyPronounScoped(s));
 
 /** Every page the site serves, plus the source of the one page that is built. */
 const shipped = htmlUnder('.');
@@ -175,8 +234,37 @@ describe('what the shipped pages say about storage', () => {
       'It keeps nothing between visits.',
       'Your unlock is stored nowhere.',
       'Nothing about it is stored.',
+      // The shipped-and-false sentence this file exists to repair, with its qualifier moved inside the clause. A gap
+      // narrow enough to miss these would miss the whole family the task was about.
+      'The site stores, apart from a few preferences, nothing at all.',
+      'This site keeps in your browser no record of what you unlocked.',
+      'It keeps, between visits, nothing at all.',
+      'It stores only what you type and nothing else.',
+      // "nothing to <do something>" is an idiom about effort, not storage, but only for those verbs.
+      'There is no data to store in your browser.',
+      'There is nothing to save on your computer.',
+      // A pronoun scopes nothing on its own: these name no antecedent, so they are claims about everything.
+      'We keep no record of them.',
+      'This browser keeps no copy of them.',
+      // Progressive, which the contraction shape could not see
+      "Annexure isn't storing anything.",
+      "We aren't keeping any data.",
+      // Verbs for keeping that were missing
+      'Nothing is placed in your browser.',
+      'Nothing is put on your computer.',
+      'Nothing is committed to your browser.',
+      'No state is kept.',
+      'Nothing survives a reload.',
+      'Not one byte is written to your browser.',
+      // A negator that was missing
+      'Neither product stores anything in your browser.',
+      // A place named without an article, and the possessive
+      'Annexure never writes to local storage.',
+      'Nothing is written to disk.',
+      "Annexure does not use your browser's storage.",
     ];
-    for (const sentence of FALSE) expect(falseStorageClaims(sentence), sentence).not.toEqual([]);
+    // Collected rather than asserted one by one, so a run reports every gap at once instead of only the first.
+    expect(FALSE.filter((s) => falseStorageClaims(s).length === 0), 'these claims slipped past the detector').toEqual([]);
 
     const TRUE = [
       'The chat itself is never stored.',
@@ -212,7 +300,17 @@ describe('what the shipped pages say about storage', () => {
       // "none" here is about analytics, a sentence away from a "keep" that is about the device.
       'The short version: our apps keep your data on your own device, none of them contain analytics or tracking, and we never receive a copy of what you work on.',
     ];
-    for (const sentence of TRUE) expect(falseStorageClaims(sentence), sentence).toEqual([]);
+    expect(TRUE.filter((s) => falseStorageClaims(s).length > 0), 'these true sentences were flagged').toEqual([]);
+  });
+
+  /**
+   * The terms name the shortest chat that can be unlocked, in words. A number written into prose drifts away from the
+   * constant it describes, so this reads the constant and requires the page to agree with it.
+   */
+  it('states the shortest unlockable chat as the code defines it, not as a number someone typed', () => {
+    const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+    expect(MIN_SKETCH).toBe(9);
+    expect(textOfPage('terms/index.html')).toContain(`fewer than ${words[MIN_SKETCH]} messages`);
   });
 
   /**
