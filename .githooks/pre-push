@@ -1,0 +1,20 @@
+#!/bin/sh
+# Runs the suite before a push, because a push onto main IS the deploy here: GitHub Pages serves this repository as it
+# stands, so whatever is wrong in the tree is live a minute later. There is no build step between the two and no CI
+# behind them, which is why `tests/checkLive.test.ts` — the guard that the committed `unlock/` is still what
+# `unlock-src/` builds — had nothing to trigger it until this file existed.
+#
+# Enable it once per clone:
+#
+#     git config core.hooksPath .githooks
+#
+# A clone that has not run that line has no hook at all. Git installs nothing by itself and cannot be made to from
+# inside the repository, and `git push --no-verify` skips the hook for anyone who has. So this helps whoever has set it
+# up and is not a guarantee about what reaches the remote: it is a reminder with teeth, not a gate.
+set -e
+
+echo "pre-push: npm test"
+npm test
+
+echo "pre-push: npm run typecheck"
+npm run typecheck
