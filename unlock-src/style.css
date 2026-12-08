@@ -1,4 +1,18 @@
-/* The unlock page wears the landing page's clothes: same face, tokens and navy button. */
+/* The unlock page's clothes.
+ *
+ * This file used to begin "the unlock page wears the landing page's clothes" — written when there was one landing
+ * page. Threadprint's violet family sat in `:root`, so it was what every visitor got: Annexure's buyers left a
+ * green-and-paper lander and arrived at a lavender card, under the word "Annexure", beside a violet speech-bubble
+ * mark. The words on this page have been governed since Annexure arrived (see `products.ts`, and the noun rule in
+ * `tests/annexureUnlock.test.ts`); the colours were not, and drifted the way an ungoverned thing does.
+ *
+ * So: no hue belongs to the page. `:root` dresses it for the STUDIO, which is honest, because until `theme.js` or
+ * `page.ts` has read the pending request the page genuinely does not know whose it is — and two of its states never
+ * find out. Each product's hues live in its own `[data-product]` block, taken from that product's own landing page.
+ * `tests/unlockTheme.test.ts` pins all of it, including that `:root` holds neither product's signature hue.
+ *
+ * Adding a product is adding a block here and a row in `products.ts`.
+ */
 @font-face {
   font-family: 'Google Sans';
   src: url('./fonts/GoogleSans-latin.woff2') format('woff2');
@@ -14,36 +28,90 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF;
 }
 
+/* The studio's own, from the tokens on aetrixfoundry.com: cream, warm ink, hairline. Worn before a product is known,
+ * and by the two states that never learn one. `--shadow` and `--btn-shadow` are bare rgb channels, so the alpha can
+ * differ per use. The status colours are deliberately NOT themed: green means done and amber means attention in
+ * anyone's clothes, and a product tinting them would cost more than it bought. */
 :root {
-  --ink: #0c1014;
-  --ink-2: #454b57;
-  --muted: #5d6372;
-  --line: #e4e5ec;
-  --navy: #0e1733;
-  --navy-2: #1b2a55;
+  --ink: #141310;
+  --ink-2: #3c3933;
+  --muted: #6b675e;
+  --line: #d8d4c9;
+  --ground: #efece5;
+  --ground-2: #e6e2d8;
+  --surface: #f3f1ea;
+  --field: #faf9f5;
+  --btn: #141310;
+  --btn-2: #2a2722;
+  --focus: #141310;
+  --link: #141310;
+  --select: #d8d4c9;
+  --shadow: 20 19 16;
+  --btn-shadow: 20 19 16;
   --ok: #0f6b3c;
   --ok-bg: #eaf7ef;
   --warn: #8a4b00;
   --warn-bg: #fff4e0;
-  --focus: #6c4cf6;
   --font: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   color-scheme: light;
 }
+
+/* Threadprint, from threadprint/style.css: --navy, --navy-2, --indigo, and the violet ground. Every value here is
+ * what `:root` held before this file was split, which is the promise that Threadprint's customers see no change. */
+[data-product="threadprint"] {
+  --ink: #0c1014;
+  --ink-2: #454b57;
+  --muted: #5d6372;
+  --line: #e4e5ec;
+  --ground: #f3efff;
+  --ground-2: #f6f6fa;
+  --surface: #f6f6fa;
+  --field: #fafafc;
+  --btn: #0e1733;
+  --btn-2: #1b2a55;
+  --focus: #6c4cf6;
+  --link: #4f33d9;
+  --select: #e5dcff;
+  --shadow: 32 22 92;
+  --btn-shadow: 14 23 51;
+}
+
+/* Annexure, from annexure/style.css: --deep and --deep-2 for the button, --mark-deep for the focus ring and links,
+ * --card and --band for the ground, --rule for the hairlines. `--select` is the lime accent (--mark #c3e86a) at the
+ * same pale strength Threadprint's selection is a pale indigo. */
+[data-product="annexure"] {
+  --ink: #171d1a;
+  --ink-2: #3d4441;
+  --muted: #5a615d;
+  --line: #dcdbd4;
+  --ground: #f3f3f0;
+  --ground-2: #e9e8e3;
+  --surface: #f3f3f0;
+  --field: #fafaf8;
+  --btn: #15241e;
+  --btn-2: #1b2f28;
+  --focus: #24470f;
+  --link: #24470f;
+  --select: #e8f6c6;
+  --shadow: 27 47 40;
+  --btn-shadow: 27 47 40;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 body {
   margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px;
-  background: radial-gradient(120% 80% at 50% 0%, #f3efff, #f6f6fa 60%);
+  background: radial-gradient(120% 80% at 50% 0%, var(--ground), var(--ground-2) 60%);
   color: var(--ink); font: 400 16px/1.55 var(--font); -webkit-font-smoothing: antialiased;
 }
-::selection { background: #e5dcff; }
+::selection { background: var(--select); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
-a { color: #4f33d9; text-underline-offset: 0.2em; }
+a { color: var(--link); text-underline-offset: 0.2em; }
 p { margin: 0; text-wrap: pretty; }
 
 .card {
   width: min(520px, 100%); padding: 32px;
   background: #fff; border: 1px solid #fff; border-radius: 22px;
-  box-shadow: 0 30px 60px -30px rgb(32 22 92 / 0.35), 0 4px 14px -6px rgb(32 22 92 / 0.12);
+  box-shadow: 0 30px 60px -30px rgb(var(--shadow) / 0.35), 0 4px 14px -6px rgb(var(--shadow) / 0.12);
 }
 header { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1.15rem; }
 h1 { margin: 22px 0 14px; font-size: 1.75rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
@@ -56,19 +124,19 @@ main { display: grid; gap: 16px; }
 .row { display: flex; gap: 10px; }
 .input {
   flex: 1; min-width: 0; height: 48px; padding: 0 14px;
-  border: 1px solid var(--line); border-radius: 12px; background: #fafafc;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--field);
   font: 500 1rem/1 ui-monospace, 'SF Mono', Menlo, monospace; color: var(--ink);
 }
 .input:focus { outline: 2px solid var(--focus); outline-offset: 1px; background: #fff; }
 .btn {
   height: 48px; padding: 0 22px; border: 0; border-radius: 999px; cursor: pointer;
-  background: linear-gradient(180deg, var(--navy-2), var(--navy)); color: #fff; font: 500 1rem var(--font);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 10px 22px -10px rgb(14 23 51 / 0.55);
+  background: linear-gradient(180deg, var(--btn-2), var(--btn)); color: #fff; font: 500 1rem var(--font);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 10px 22px -10px rgb(var(--btn-shadow) / 0.55);
 }
 .btn:disabled { opacity: 0.6; cursor: progress; }
-.btn-quiet { height: 36px; padding: 0 14px; background: #fff; color: var(--navy); border: 1px solid var(--line); box-shadow: none; }
+.btn-quiet { height: 36px; padding: 0 14px; background: #fff; color: var(--btn); border: 1px solid var(--line); box-shadow: none; }
 
-.note { display: grid; gap: 8px; padding: 14px 16px; border-radius: 14px; background: #f6f6fa; }
+.note { display: grid; gap: 8px; padding: 14px 16px; border-radius: 14px; background: var(--surface); }
 .note.ok { background: var(--ok-bg); color: var(--ok); }
 .note.warn { background: var(--warn-bg); color: var(--warn); }
 .note.ok b { color: var(--ok); font-weight: 600; }
