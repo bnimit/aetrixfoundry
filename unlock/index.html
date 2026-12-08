@@ -10,9 +10,13 @@
        "conversation" (wrong for Annexure) nor "chat" (wrong for Threadprint). The product and what is being unlocked
        are filled in by page.ts, from the pending request, as soon as it runs. -->
   <title>Unlock · Aetrix Foundry</title>
+  <!-- Blocking, and before the stylesheet whose `[data-product]` blocks it decides between, so the page paints in the
+       right product's colours on the FIRST frame instead of changing clothes in front of the visitor. A hint only: it
+       reads, never writes, and `page.ts` sets the same attribute again from the validated request. -->
+  <script src="./theme.js"></script>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="./assets/index-MxRConcR.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BBJkR4jY.css">
+  <script type="module" crossorigin src="./assets/index-SYaQQmeQ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DwDePiQc.css">
 </head>
 <body>
   <div class="card">

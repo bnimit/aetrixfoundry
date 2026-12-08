@@ -1,5 +1,23 @@
-<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a334fa"/><stop offset=".5" stop-color="#6c4cf6"/><stop offset="1" stop-color="#0b6be0"/></linearGradient></defs>
-<rect x="2" y="3" width="20" height="13" rx="6.5" fill="#e6e6ea"/>
-<rect x="10" y="12" width="20" height="13" rx="6.5" fill="url(#g)"/>
-<path d="M15 18.5h10M15 21.5h6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Aetrix Foundry">
+  <!--
+    The studio's mark, worn by this page until it knows which product sent the visitor — and by the two states that
+    never find out: no site storage at all, and a link whose request this page cannot honour.
+
+    It is the asterisk the home page already uses as the studio's own device (a coral tile, the glyph knocked out of
+    it), drawn here as four bars rather than set as type, so it needs no font and survives 16 px. The colours are the
+    home page's own coral (#f0503c) and cream (#efece5). Named without the custom properties' leading hyphens on
+    purpose: two of them inside an XML comment are illegal, and make the whole file fail to parse — which is exactly
+    how the first draft of this mark shipped as a broken image.
+
+    What it is NOT is either product's mark. The file at this name used to be Threadprint's violet speech bubbles,
+    which meant every Annexure buyer was shown Instagram-DM iconography next to the word "Annexure". Threadprint's
+    glyph is unchanged and now sits at `mark-threadprint.svg`; Annexure's own is `mark-annexure.svg`.
+  -->
+  <rect width="48" height="48" rx="11" fill="#f0503c" />
+  <g fill="#efece5">
+    <rect x="21.5" y="11" width="5" height="26" rx="2.5" />
+    <rect x="21.5" y="11" width="5" height="26" rx="2.5" transform="rotate(45 24 24)" />
+    <rect x="21.5" y="11" width="5" height="26" rx="2.5" transform="rotate(90 24 24)" />
+    <rect x="21.5" y="11" width="5" height="26" rx="2.5" transform="rotate(135 24 24)" />
+  </g>
+</svg>

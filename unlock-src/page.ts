@@ -75,8 +75,17 @@ export function start(doc: Document, deps: PageDeps): void {
   const req = id ? readRequest(deps.storage, id, deps.now()) : null;
   if (!req) return void root.replaceChildren(notice('no-request'));
   const product = PRODUCTS[req.product];
+  // The name, and with it the clothes. `theme.js` has usually set the attribute already, before the first paint; this
+  // is the one that decides, because it runs on the request this page has actually validated and accepted. Until here
+  // the page wears the studio's own, which is the truth: it did not yet know whose page it was.
+  doc.documentElement.setAttribute('data-product', req.product);
   const brand = doc.querySelector('header span');
   if (brand) brand.textContent = product.name;
+  const mark = `mark-${req.product}.svg`;
+  const glyph = doc.querySelector('header img');
+  if (glyph) glyph.setAttribute('src', mark);
+  const favicon = doc.querySelector('link[rel=icon]');
+  if (favicon) favicon.setAttribute('href', mark);
   const what = h('p', { class: 'what' }, `Unlocking: ${req.title} in ${product.name}`);
   if (isUnlocked(deps.storage, req)) return void root.replaceChildren(what, message({ kind: 'already' }, product));
   if (!product.usable(req)) return void root.replaceChildren(what, message({ kind: 'too-short' }, product));

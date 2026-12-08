@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Annexure">
+  <!--
+    The mark: a conversation set into a sheet, the sheet's ruled gutter in the accent.
+
+    An annexure is a document attached to a pleading — paginated, tabbed, bound into a bundle. The one feature that
+    is unmistakably THIS document and not any other is the ruled margin down the left of every page, the one a
+    passage is cited from ("p. 14, l. 17"). So the sheet and its gutter are the mark: the thing the product is for.
+
+    The top line of text is a speech bubble, because the sheet alone said what comes out and nothing about what goes
+    in. It is a plain bubble and it is deliberately NOT anyone's: WhatsApp's brand rules forbid combining their
+    logo, or any portion of it, with another mark, and forbid anything confusingly similar to it — and this product,
+    whose whole value is that it never claims more than it can support, is the last one that should imply an
+    endorsement it does not have. Which chat application the exports come from is said in words, where it can be
+    said accurately and disclaimed in the same breath.
+
+    The first draft drew the margin as three separate numerals beside three lines of text. It read well at 128 px
+    and was a blob at 16: too many parts, none of them large. This draws the margin as ONE bar, which is the whole
+    idea at any size, and spends the room saved on a bubble big enough to survive being small. The silhouette that
+    does the work at 16 px — sheet, gutter, two lines — is unchanged.
+
+    Two flat colours and a knockout — no gradient, no shadow — because it has to survive being printed in one ink,
+    like everything else here. `annexure-mark-bare.svg` is the same glyph without its tile, for dark grounds where
+    a dark tile would disappear.
+  -->
+  <rect width="48" height="48" rx="11" fill="#1b2f28" />
+  <rect x="11" y="9" width="26" height="30" rx="2.5" fill="#eef2ef" />
+  <!-- the ruled gutter: the margin a line is cited from -->
+  <rect x="15" y="13" width="3" height="22" rx="1.5" fill="#c3e86a" />
+  <g fill="#1b2f28">
+    <!-- the conversation that went in -->
+    <rect x="21" y="13" width="12" height="7" rx="2.5" />
+    <path d="M24 19 L24 23 L28 19.5 Z" />
+    <!-- and the lines it is set as -->
+    <rect x="21" y="26" width="12" height="3" rx="1.5" />
+    <rect x="21" y="32" width="9" height="3" rx="1.5" />
+  </g>
+</svg>
