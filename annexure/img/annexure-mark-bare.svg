@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Annexure">
+  <!--
+    The same glyph without its tile, for dark grounds.
+
+    The tiled mark puts a deep green square behind the sheet. On a deep green band that square disappears and the
+    sheet is left floating with no edge, which is how the first draft failed. Here the sheet is the mark and the
+    tile is gone, so it sits on any dark surface; `annexure-mark.svg` is the one to use on light grounds and
+    wherever a square is expected, such as a tab icon or an app tile. That file carries the reasoning for the
+    bubble, including why it is nobody else's bubble.
+  -->
+  <rect x="7" y="6" width="34" height="36" rx="3" fill="#eef2ef" />
+  <rect x="12" y="11" width="4" height="26" rx="2" fill="#c3e86a" />
+  <g fill="#1b2f28">
+    <rect x="20" y="11" width="15" height="9" rx="3" />
+    <path d="M23.5 19 L23.5 24 L28.5 19.5 Z" />
+    <rect x="20" y="27.5" width="15" height="3.5" rx="1.75" />
+    <rect x="20" y="33.5" width="11" height="3.5" rx="1.75" />
+  </g>
+</svg>

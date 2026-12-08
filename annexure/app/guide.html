@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Annexure — how to read this document</title>
+    <!--
+      A page for the person who made the document and the person who will read it.
+
+      Deliberately one static file with no script: it is a document about a document, and it should open from a
+      memory stick, print cleanly, and keep working long after anything here stops being maintained. The styles are
+      inline because the Content-Security-Policy permits inline style and permits no other origin at all — the same
+      rule the application lives under, and the reason there is no web font, no analytics and no image here.
+
+      The structure is full-bleed bands — light, white, dark, white — because rhythm is what makes a long page
+      readable, and because the two bands that matter most (how to cite, and what has not been checked) earn the
+      weight of being reversed out.
+
+      This page once said here that it refused the capitalised chip above every heading as decoration pretending to
+      be structure. It carries one now, for a reason that holds on this page and not on the one it was borrowed
+      from: this is eight sections of reference that a lawyer reads out of order and prints. A label naming the part
+      you are in is a finding aid, and it survives the printer. It is the same pill the site uses, so the two read as
+      one piece of work.
+
+      Still not borrowed, and these are the real limits of the resemblance: no product shot, because this file
+      fetches nothing and has to open from a memory stick; no closing band of buttons, because the reader already
+      has the document and there is nothing to sell them; no logo wall and no testimonial, which would be invented,
+      on a page whose subject is honesty.
+    -->
+    <style>@font-face{font-family:Google Sans;src:url(/annexure/app/fonts/GoogleSans-latin.woff2)format("woff2");font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Google Sans;src:url(/annexure/app/fonts/GoogleSans-latin-ext.woff2)format("woff2");font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Google Sans;src:url(/annexure/app/fonts/GoogleSans-devanagari.woff2)format("woff2");font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+900-97F,U+1CD0-1CF4,U+1CF7-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B0A}:root{--paper:#fff;--ink:#171d1a;--ink-2:#3d4441;--rule:#e0dfd9;--wrap:#1b2f28;--wrap-2:#15241e;--wrap-ink:#eef2ef;--wrap-ink-2:#b2bfb9;--band:#e9e8e3;--mark:#c3e86a;--mark-deep:#24470f;--card:#f3f3f0;--grid-line:#1b2f281a}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{background:var(--paper);color:var(--ink);margin:0;font-family:Google Sans,-apple-system,BlinkMacSystemFont,Segoe UI,system-ui,sans-serif;font-size:17px;line-height:1.65}.ruled-ground{position:relative;overflow:hidden}.ruled-ground:before{content:"";background-image:linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);pointer-events:none;background-size:76px 76px;position:absolute;inset:0;-webkit-mask-image:radial-gradient(72% 62% at 50% 42%,#000 35%,#0000 78%);mask-image:radial-gradient(72% 62% at 50% 42%,#000 35%,#0000 78%)}.ruled-ground>*{position:relative}.band.dark.ruled-ground{--grid-line:#eef2ef16}.eyebrow{border:1px solid var(--rule);background:var(--paper);color:var(--ink-2);letter-spacing:.1em;text-transform:uppercase;border-radius:999px;align-items:center;gap:9px;margin:0 0 18px;padding:7px 16px 7px 12px;font-size:13px;line-height:1;display:inline-flex}.eyebrow:before{content:"";background:var(--mark-deep);border-radius:2px;width:9px;height:9px}.band.dark .eyebrow{background:var(--wrap-2);color:var(--wrap-ink-2);border-color:#32463e}.band.dark .eyebrow:before{background:var(--mark)}.band{padding:72px 24px}.band+.band{padding-top:72px}.band.light{background:var(--band)}.band.tint{background:var(--card)}.band.dark{background:var(--wrap);color:var(--wrap-ink)}.band.dark h2,.band.dark h3{color:var(--wrap-ink)}.band.dark .lede,.band.dark .muted{color:var(--wrap-ink-2)}.inner{max-width:44rem;margin:0 auto}.inner.wide{max-width:56rem}h1{letter-spacing:-.03em;text-wrap:balance;margin:0;font-size:clamp(34px,5vw,54px);font-weight:500;line-height:1.05}h2{letter-spacing:-.025em;text-wrap:balance;margin:0 0 10px;font-size:clamp(25px,3vw,36px);font-weight:500;line-height:1.15}h3{margin:0 0 6px;font-size:18px;font-weight:600}p{margin:0 0 16px}p:last-child{margin-bottom:0}.lede{color:var(--ink-2);font-size:19px}.muted{color:var(--ink-2)}.tagline{color:var(--ink-2);max-width:34rem;margin:10px 0 0;font-size:19px}ul{margin:0 0 16px;padding-left:0;list-style:none}li{margin-bottom:12px;padding-left:26px;position:relative}li:before{content:"";background:var(--mark-deep);border-radius:50%;width:7px;height:7px;position:absolute;top:.72em;left:4px}.band.dark li:before{background:var(--mark)}.card{background:var(--card);border-radius:14px;padding:24px 26px}.band.dark .card{background:var(--wrap-2)}.cards{gap:16px;display:grid}.cards.two{grid-template-columns:1fr 1fr}.cards.three{grid-template-columns:repeat(3,1fr)}@media (width<=760px){.cards.two,.cards.three{grid-template-columns:1fr}.band{padding:48px 20px}}blockquote{background:var(--card);border-left:4px solid var(--mark-deep);border-radius:14px;margin:0;padding:26px 28px;font-size:18px}.cite{background:var(--wrap-2);color:var(--wrap-ink);border-radius:12px;margin:0 0 18px;padding:20px 24px;font-size:21px;display:block}.cite small{color:var(--wrap-ink-2);margin-top:6px;font-size:14px;display:block}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}dl{margin:0}dt{margin-top:18px;font-weight:600}dt:first-child{margin-top:0}dd{color:var(--ink-2);margin:4px 0 0}.note{border:1px solid var(--rule);border-radius:14px;padding:20px 24px}.band.dark .note{border-color:#32463e}footer{background:var(--wrap-2);color:var(--wrap-ink-2);padding:40px 24px 48px}footer a{color:var(--wrap-ink)}footer .inner{flex-wrap:wrap;justify-content:space-between;gap:24px;display:flex}footer p{max-width:34rem;font-size:15px}@media print{body{font-size:10.5pt;line-height:1.5}.band,footer{padding:0 0 18pt;color:#000!important;background:#fff!important}.inner,.inner.wide{max-width:none}.card,blockquote,.cite,.note{border:1px solid #999;border-radius:0;padding:10pt 12pt;color:#000!important;background:#fff!important}.cite{font-size:12pt}.cards.two,.cards.three{grid-template-columns:1fr 1fr}h1{font-size:20pt}h2{page-break-after:avoid;font-size:14pt}li:before{background:#000!important}.band.dark,.band.dark h2,.band.dark h3,.band.dark p,.band.dark li,.band.dark strong,.band.dark .lede,.band.dark .muted,.band.dark a,.cite,.cite small,footer a{color:#000!important}.card,blockquote,.cite,.note,li{page-break-inside:avoid}.screen-only{display:none}.eyebrow{margin-bottom:8pt;padding:3pt 8pt;font-size:8pt;color:#000!important;background:#fff!important;border-color:#999!important}.eyebrow:before,.ruled-ground:before{display:none}}</style>
+  </head>
+  <body>
+    <header class="band light ruled-ground">
+      <div class="inner">
+        <!-- The mark, drawn inline. This file fetches nothing, and an image element would be the first thing it
+             ever fetched; the test that holds that line reads this file as text, so it is not written here either.
+             Kept in step with site/img/annexure-mark.svg by hand, which is why the geometry is a copy and not a
+             reference. The bubble is a plain bubble and deliberately nobody's: the reasoning is in that file. -->
+        <svg width="46" height="46" viewBox="0 0 48 48" role="img" aria-label="Annexure" style="margin-bottom: 18px">
+          <rect width="48" height="48" rx="11" fill="#1b2f28" />
+          <rect x="11" y="9" width="26" height="30" rx="2.5" fill="#eef2ef" />
+          <rect x="15" y="13" width="3" height="22" rx="1.5" fill="#c3e86a" />
+          <g fill="#1b2f28">
+            <rect x="21" y="13" width="12" height="7" rx="2.5" />
+            <path d="M24 19 L24 23 L28 19.5 Z" />
+            <rect x="21" y="26" width="12" height="3" rx="1.5" />
+            <rect x="21" y="32" width="9" height="3" rx="1.5" />
+          </g>
+        </svg>
+        <h1>Annexure</h1>
+        <p class="tagline">How to read a document this tool produced — what it claims, what it refuses to claim, and
+          how to cite a passage from it.</p>
+      </div>
+    </header>
+
+    <section class="band">
+      <div class="inner">
+        <p class="lede">
+          Annexure turns a WhatsApp chat export into one printable PDF: a cover page recording what was done, the
+          conversation set out in full, and an appendix reproducing the photographs. It runs entirely inside a
+          browser tab. The chat is never uploaded and is not stored. What is kept is a record of an unlock, and
+          a note while one is pending, described under <a href="#privacy">Where the chat goes</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="band tint">
+      <div class="inner">
+        <p class="eyebrow">The claim</p>
+        <h2>What the document claims, and what it does not</h2>
+        <p class="muted">The last paragraph of the cover page is the one that matters, and it is printed on every document.</p>
+        <blockquote>
+          This document reproduces every message present in the source export for the range stated above. Messages,
+          attachments and system notices that could not be reproduced are marked in place at the position they occupy
+          in the source. No message has been removed, reordered or reworded. Participant labels have been substituted
+          as recorded above. This document is a formatted reproduction of an export; it is not a forensic extraction
+          and makes no claim as to authenticity or admissibility.
+        </blockquote>
+        <p style="margin-top:20px">Read the last sentence carefully, because it is the honest limit of the thing:</p>
+        <ul>
+          <li>It reproduces an <strong>export</strong>, not a phone. WhatsApp wrote the export; this tool only set it
+            in type. If the export is wrong or incomplete, so is this.</li>
+          <li>It is <strong>not a forensic extraction</strong>. Nothing here recovers deleted messages, verifies that
+            a message was really sent, or establishes who held the phone.</li>
+          <li>It makes <strong>no claim as to admissibility</strong>. Whether a court will accept it is a question
+            for the lawyer reading this, not for the software.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band dark">
+      <div class="inner">
+        <p class="eyebrow">Citation</p>
+        <h2>How to cite a passage</h2>
+        <p class="muted">Cover pages are unnumbered, so page 1 is the first page of the conversation.</p>
+        <p class="cite">
+          <code>p. 14, l. 17</code>
+          <small>Page 14, the seventeenth line on it.</small>
+        </p>
+        <p>
+          In the <strong>transcript</strong> and <strong>ledger</strong> styles a narrow column of numbers runs down
+          the left of each page, restarting at 1 on every page, in the manner of a deposition transcript. Those
+          numbers count <strong>lines, not messages</strong>: a message that runs to three lines occupies three of
+          them, so cite the number beside its first line. The <strong>bubble</strong> style carries no line numbers
+          and is cited by page alone.
+        </p>
+        <p>
+          A document remade with a newer version of this tool can break across pages differently from one made with an
+          older version, because the size at which some characters are set may have changed in between, so a page
+          number taken from an older copy should be checked against the new one.
+        </p>
+        <h3 style="margin-top:26px">Photographs</h3>
+        <p>
+          Photographs are reproduced in an appendix, one to a page, and cited as <code>Fig. P.N</code> — the Nth
+          photograph referred to on page P, where <strong>P is the page of the message that refers to it</strong>, not
+          the page the photograph is printed on. A locator table at the start of the appendix gives each figure's
+          file name, its SHA-256 and the appendix page it appears on.
+        </p>
+        <p>
+          In the <strong>bubble</strong> style each photograph is <strong>also shown in place</strong>, inside the
+          bubble that refers to it, with its figure number printed beneath it. That picture is a reduced view and
+          nothing more: <strong>the appendix page is the reproduction to cite</strong>, because it carries the
+          photograph at full size and the SHA-256 that identifies it. Showing it in place costs about a third of a
+          page per photograph, on top of the paper the text itself takes; the Bubbles card below says what that
+          comes to.
+        </p>
+        <div class="note" style="margin-top:20px">
+          <p><strong>Getting from a message to its photograph.</strong> In the <strong>bubble</strong> style there is
+            nothing to look up: the figure number is printed beneath the picture, beside the message. In the
+            <strong>transcript</strong> and <strong>ledger</strong> styles the message names only the file, and the
+            figure number appears in the appendix and in the locator table alone — so match the file name in the
+            locator table to find the figure.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="inner wide">
+        <p class="eyebrow">The cover page</p>
+        <h2>How to read the cover page</h2>
+        <p class="muted" style="max-width:40rem">
+          The cover is not a title page. It is the record of what the software did, what it could not do, and every
+          choice a person made along the way. It is part of the document and should not be separated from it.
+        </p>
+        <div class="cards two" style="margin-top:26px">
+          <div class="card">
+            <h3>The source</h3>
+            <p class="muted">The name and size of the export file, and its <strong>SHA-256</strong> — a fingerprint of
+              the exact file that was read. Anyone holding the same export can recompute it and see whether it is the
+              same bytes. Printed in two halves of 32 characters so it can be checked without losing your place.</p>
+          </div>
+          <div class="card">
+            <h3>Which file was read</h3>
+            <p class="muted">An export archive can hold more than one text file. The cover names the one that was
+              read, and says plainly when the software had to <em>guess</em>, listing every other file that could have
+              been the chat.</p>
+          </div>
+          <div class="card">
+            <h3>What it contains</h3>
+            <p class="muted">Messages reproduced against messages in the export, broken down by kind, and the
+              attachments referred to. These counts are reconciled against the pages themselves before the cover is
+              printed: if they disagreed, no document would be produced at all.</p>
+          </div>
+          <div class="card">
+            <h3>The date range</h3>
+            <p class="muted">Whether any range was applied and how many messages fall outside it. A document that
+              leaves messages out says so, in numbers.</p>
+          </div>
+          <div class="card">
+            <h3>Participants and names</h3>
+            <p class="muted">Everyone named in the transcript, as the document prints them. <strong>If a name was
+              replaced</strong> — with a phone number, or a description such as “The Respondent” — the cover states the
+              original and the replacement in a sentence of its own. A substitution can never be silent.</p>
+          </div>
+          <div class="card">
+            <h3>What could not be read</h3>
+            <p class="muted">Lines the software could not classify, printed in place exactly as exported, and counted
+              here. Usually system notices in a language it has no wording table for — a limit of the software, not a
+              fault in the export, and the cover says which.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band tint">
+      <div class="inner wide">
+        <p class="eyebrow">Page styles</p>
+        <h2>The three page styles</h2>
+        <p class="muted">Every style names the speaker on every message, without exception, so a page quoted or
+          photocopied on its own still says who said what.</p>
+        <div class="cards three" style="margin-top:26px">
+          <div class="card">
+            <h3>Transcript</h3>
+            <p class="muted"><strong>Cited by page and line.</strong> The default, and the one for anything that will
+              be quoted or argued from. A numbered record, one speaker per message, the timestamp exactly as the
+              export wrote it. Emoji are printed as monochrome outlines, set like the words around them.</p>
+          </div>
+          <div class="card">
+            <h3>Ledger</h3>
+            <p class="muted"><strong>Cited by page and line.</strong> A column for each person with the times down the
+              middle. The most compact of the three — useful when the shape of a back-and-forth matters, or when there
+              is a great deal of it. Emoji are printed as monochrome outlines, set like the words around them.</p>
+          </div>
+          <div class="card">
+            <h3>Bubbles</h3>
+            <p class="muted"><strong>Cited by page.</strong> The conversation as the phone showed it. Roughly three
+              times the paper for the text, and no line numbers; each photograph is shown in place as well, about a
+              third of a page apiece. Optionally in the chat application's own colours, which needs a colour printer;
+              the cover records which was used. Only in the coloured style are emoji printed as small pictures, drawn
+              from this computer's own emoji font, because the text of a PDF cannot carry a coloured character; the
+              same chat made into a document on another computer is drawn in that computer's font, so the drawing
+              can differ from one computer to the next, though the characters in the chat are the same. If the font offers no colour emoji, or cannot draw one, those emoji
+              are printed as monochrome outlines instead, and the cover says so. Emoji pictures are typography, not
+              evidence: they get no figure number, no appendix row and no hash, and they are not counted among the
+              photographs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="inner">
+        <p class="eyebrow">Limits of the export</p>
+        <h2>What the export itself cannot tell you</h2>
+        <p class="muted">These are limits of WhatsApp's export, not of this tool, and the cover states each one when
+          it applies. They matter because an absence in this document is not evidence of an absence in the
+          conversation.</p>
+        <ul style="margin-top:20px">
+          <li><strong>Replies and forwards are not recorded.</strong> Both appear in an export as ordinary messages
+            with nothing marking them, so which message a reply answered cannot be recovered.</li>
+          <li><strong>View-once media leaves no trace at all</strong> — no marker and no file. Its absence here does
+            not show that none was sent.</li>
+          <li><strong>Edited messages</strong> appear in their edited form; the earlier text is not in the export.</li>
+          <li><strong>Timestamps are the exporting device's local time</strong>, reproduced exactly as written and not
+            converted to any other zone.</li>
+        </ul>
+        <div class="cards two" style="margin-top:26px">
+          <div class="card">
+            <h3>Do not copy text out of the PDF</h3>
+            <p class="muted">The document is made to be read on paper. It carries no correct text layer, so text
+              copied from an electronic copy may differ from what is printed — particularly in Devanagari, where it
+              will look plausible and be wrong. Quote from the printed page.</p>
+          </div>
+          <div class="card">
+            <h3>What the browser keeps</h3>
+            <p class="muted">Not the chat: reloading the tab loses the import and the work starts again, so save the
+              PDF when it is made. What the browser does keep is a record of an unlock, and a note while one is pending, described under
+              <a href="#privacy">Where the chat goes</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band dark ruled-ground">
+      <div class="inner">
+        <p class="eyebrow">Not yet checked</p>
+        <h2>What has not been checked</h2>
+        <p class="muted">
+          This is here because a reader is entitled to know the limits of the thing, not only its claims. None of
+          what follows is a defect; each is a check that has not yet been made.
+        </p>
+        <ul style="margin-top:20px">
+          <li><strong>No page has been through a printer.</strong> The margins, the binding allowance that alternates
+            for double-sided printing, the line numbering and the grey of the figures were all judged on a screen. So
+            were the photographs shown in place in the bubble style: they have been looked at as a rasterised page,
+            which says nothing about how a photograph reduced to a third of a page comes off a printer.</li>
+          <li><strong>The colour emoji have not been checked on a colour printer.</strong> They were judged on a
+            screen, as small pictures drawn from one computer's own emoji font. How they come off a colour printer, at
+            the size they are printed, has not been seen, and neither has the same chat made into a document on a
+            computer with a different emoji font. An emoji made of several joined characters, such as a family or a flag with a
+            colour, can be drawn as its separate parts, side by side, on a computer whose font does not join them; that
+            has not been seen, and it is a limit of the approach, not something the cover reports.</li>
+          <li><strong>No one who reads Hindi has read the output.</strong> The Devanagari was checked against the
+            browser's own rendering of the same font, which is the right objective reference, and it is not the same
+            as a reader saying the page is right.</li>
+          <li><strong>The offline mode has had little use in the wild.</strong> It is implemented and tested, and it
+            has been through exactly one real fault, which was found and fixed.</li>
+          <li><strong>The parser has met few real exports.</strong> It was built against a format reference compiled
+            from public sources and a corpus of constructed fixtures, and has been run against real exports only in
+            small numbers. An export in a language or locale it has not seen is the likeliest place for it to be
+            wrong — and when it is unsure, it says so on the cover rather than guessing quietly.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" id="privacy">
+      <div class="inner">
+        <p class="eyebrow">Privacy</p>
+        <h2>Where the chat goes</h2>
+        <p>
+          Nowhere. The export is read inside the browser tab and never leaves the machine. There is no upload, no
+          analytics, no error reporting, no font or script fetched from anywhere else; the page's security policy
+          names no other host. The chat itself is never stored: reloading the tab loses the
+          import, no copy of the chat is cached, and no cookie is set. The only thing cached is the application's own
+          files, so that it can open offline.
+        </p>
+        <h3 style="margin-top:26px">What the browser does keep, and why</h3>
+        <p>
+          Once you unlock a chat, this browser keeps a small record of the unlock in its local storage, under this
+          site's address. It is there so that the chat stays unlocked when you come back, and so that a later export of
+          the same chat is recognised as the same one. The record holds:
+        </p>
+        <ul>
+          <li>the licence key, the id of the activation, and the date;</li>
+          <li>the chat's fingerprint: up to 512 short codes, each worked out from one message's timestamp and text.</li>
+        </ul>
+        <p>
+          The fingerprint is kept up to date rather than written once. Every time Annexure recognises a later export of
+          that chat &mdash; which it does whenever you open the chat again, and again whenever you come back to the tab,
+          not only when you export &mdash; its codes are merged into the stored ones, so the record becomes the chat's
+          accumulated history instead of the snapshot you bought. It has to work this way: WhatsApp caps an export and
+          drops the oldest messages, so a fingerprint frozen on the day you paid would eventually share nothing with a
+          new export of the same chat. The licence key, the id of the activation and the date are not touched by this,
+          and the record never grows past the 512 codes above.
+        </p>
+        <p>
+          The fingerprint cannot be read as text, and it cannot be used to find your chat anywhere else. That is not the same as
+          impossible to reverse: a very short message, such as &ldquo;ok&rdquo;, can be guessed by someone who already
+          holds the codes, and anyone holding them could test whether some other export is the same chat, so treat the
+          record as private to this browser. Unlocking also leaves a note in the same place, saying which
+chat is being unlocked: its file name and the same fingerprint, so that the unlock page can show you. That note is good
+for an hour. Annexure deletes it, once its hour is up, the next time you open the application, and the unlock page does
+the same when it opens; a note still inside its hour is left alone, so an unlock being finished in another tab is not
+disturbed. So an unlock you abandon leaves its note behind only until you next open either one.
+        </p>
+        <p>
+          Before you remove it, save your unlock codes. A code belongs to one chat, not to you. When a chat is unlocked, its
+          own code is what Show unlock code displays beside Export PDF. To see every code this browser holds at once, import
+          an export that Annexure does not recognise as unlocked, and that is long enough to be offered an unlock at all
+          &mdash; a chat too short for that has no Unlock to export button. Press Unlock to export, open
+          &ldquo;If Annexure no longer recognises a chat you paid for&rdquo;, then press Show stored unlock codes: the prompt lists them all,
+          newest first, labelled by the day each unlock was made. If every export you have is already unlocked there is no
+          such list, so take each chat's code from beside Export PDF in turn. The code is your licence key and the
+          activation's id joined by a full stop. The id is kept only in the record you are about to clear, and it is what
+          lets an unlock be moved.
+        </p>
+        <p>
+          To remove the record, clear this site's data in your browser's settings. That also removes any Threadprint unlock,
+          which is kept in the same place. Each chat is then locked again. Paste its whole code into the unlock page to unlock
+          it: that moves the unlock. The licence key alone does not move anything: it activates afresh. A key for one chat has
+          a single activation, so it is refused as already activated, and only support can reset it (dev@aetrixfoundry.com).
+          A key for five chats activates again, which uses up one of its five and leaves the old activation stranded. Once all
+          five are used, it is refused too.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="inner">
+        <p>
+          This page describes how to read the document. It is not legal advice, and it makes no claim about whether
+          any document will be accepted by any court.
+        </p>
+        <p class="screen-only"><a href="./">← Back to Annexure</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

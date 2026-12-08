@@ -738,10 +738,7 @@ describe('where the shipped pages link', () => {
   };
 
   /** Links knowingly broken, with the reason and the task that removes the entry. Asserted absent AND linked, below. */
-  const PENDING: Record<string, string> = {
-    '/annexure/':
-      'Task 13 copies the built Annexure site into annexure/ and adds its sitemap entry. Until then the home page, the privacy policy and the terms all link a directory this repository does not contain.',
-  };
+  const PENDING: Record<string, string> = {};
 
   it('finds links on the pages it is meant to be reading, in the shapes it is meant to be reading them', () => {
     // A scan of nothing proves nothing: the real tree has over a hundred internal hrefs and over fifty external ones.

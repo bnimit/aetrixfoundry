@@ -1,0 +1,336 @@
+/*
+ * One stylesheet for the whole site. Shared the moment there was a second page, rather than copied into it.
+ *
+ * Nothing here is fetched from anywhere: the faces are the same files the tools ship, served from this folder. A
+ * site whose subject is "your chat never leaves your device" should not be loading a web font while it says so.
+ */
+@font-face {
+  font-family: 'Google Sans';
+  src: url('/annexure/fonts/GoogleSans-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Google Sans';
+  src: url('/annexure/fonts/GoogleSans-latin-ext.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --paper: #ffffff;
+  --band: #e9e8e3;
+  --card: #f3f3f0;
+  --ink: #171d1a;
+  --ink-2: #3d4441;
+  --rule: #dcdbd4;
+  --edge: #c6c5bc;
+  --deep: #1b2f28;
+  --deep-2: #15241e;
+  --deep-ink: #eef2ef;
+  --deep-ink-2: #b2bfb9;
+  --mark: #c3e86a;
+  --mark-deep: #24470f;
+  --grid-line: rgba(27, 47, 40, 0.1);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--mark-deep); outline-offset: 3px; }
+
+/* ---- the ruled ground ---- */
+/*
+ * The ruling is not decoration for its own sake: a page of this document IS a ruled grid, so the texture behind
+ * the words is the thing the tool makes, very faint and masked away at the edges. Two places use it — the hero
+ * each page opens on and the one dark band each page closes on — and the dark one redraws the line in light.
+ */
+.hero, .band.grid { position: relative; overflow: hidden; }
+.hero::before, .band.grid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 76px 76px;
+  mask-image: radial-gradient(ellipse 72% 62% at 50% 42%, #000 35%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 62% at 50% 42%, #000 35%, transparent 78%);
+  pointer-events: none;
+}
+.hero > *, .band.grid > * { position: relative; }
+.band.deep.grid { --grid-line: rgba(238, 242, 239, 0.085); }
+
+/* ---- the hero ---- */
+.hero .inner { text-align: center; }
+.hero h1 {
+  text-wrap: balance;
+  font-size: clamp(38px, 8.4vw, 104px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  max-width: 16ch;
+  margin: 0 auto 26px;
+}
+/*
+ * The mark is set in the headline's terms, not in pixels. Fixed at 52px it was 0.9x the headline at an 800px
+ * window and 0.6x at 1600px — a fixed mark beside fluid type is in proportion at exactly one width, and wrong
+ * either side of it. The width/height attributes stay on the tag so the page reserves the right box before this
+ * file arrives.
+ */
+.heromark { display: block; width: clamp(52px, 6vw, 82px); height: auto; margin: 0 auto 24px; }
+/* The lede and the buttons follow the headline up on a wide screen, or a 104px headline would be shouting
+   over a 17px button. Both hold their old size until about 1400px, so nothing below that moves. */
+.hero .lede { margin: 0 auto; max-width: 34rem; font-size: clamp(21px, 1.5vw, 25px); }
+.hero .actions { justify-content: center; margin-top: 38px; }
+.hero .btn { padding: 15px 28px; font-size: clamp(17px, 1.2vw, 19px); }
+.hero figure { margin-top: 64px; }
+/*
+ * One word of the headline, underlined in the accent. It is on every list of things a generated page does, and it
+ * is here because the brief asked for this page's look by name, more than once. A brief beats a checklist.
+ *
+ * Drawn as a band behind the baseline rather than as text-decoration, so it keeps its weight as the type scales
+ * and sits under the descenders instead of through them.
+ */
+.ruled { position: relative; white-space: nowrap; }
+.ruled::after {
+  content: '';
+  position: absolute;
+  left: -0.04em;
+  right: -0.04em;
+  bottom: 0.03em;
+  height: 0.1em;
+  border-radius: 0.05em;
+  background: var(--mark);
+}
+
+/* ---- section openers ---- */
+/*
+ * The pill says which part of the page you are in, which is the one job a label of this kind can honestly do. The
+ * square in it is the mark's own ruled gutter, shrunk to a dot.
+ */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 20px;
+  padding: 7px 16px 7px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.eyebrow::before { content: ''; width: 9px; height: 9px; border-radius: 2px; background: var(--mark-deep); }
+.band.deep .eyebrow { background: var(--deep-2); border-color: #33463f; color: var(--deep-ink-2); }
+.band.deep .eyebrow::before { background: var(--mark); }
+.opener h2, h2.opener { font-size: clamp(28px, 3.7vw, 44px); letter-spacing: -0.025em; line-height: 1.12; text-wrap: balance; }
+
+/* ---- the feature panel ---- */
+/*
+ * One claim with the page that proves it beside it. The panel is the largest object on the page after the hero,
+ * so only the things the document actually carries get one.
+ */
+.feature {
+  margin-top: 34px;
+  padding: 40px;
+  border-radius: 22px;
+  background: var(--card);
+  display: grid;
+  grid-template-columns: 0.88fr 1.12fr;
+  gap: 44px;
+  align-items: center;
+}
+.band.soft .feature, .band.tint .feature { background: var(--paper); }
+.feature h3 { font-size: clamp(24px, 2.6vw, 32px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 12px; }
+.feature .actions { margin-top: 26px; }
+
+/* ---- the paired panel ---- */
+/* A header that states the claim and a white body holding the evidence, so the two halves cannot be confused. */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 34px; align-items: stretch; }
+.panel { background: var(--card); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+.band.soft .panel, .band.tint .panel { background: var(--band); }
+.panel .head { padding: 28px 30px 24px; text-align: center; min-height: 148px; display: flex; flex-direction: column; justify-content: center; }
+.panel .head h3 { font-size: 23px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; }
+.panel .head p { max-width: 30ch; margin: 0 auto; }
+.panel .body { flex: 1; background: var(--paper); border-top: 1px solid var(--rule); padding: 26px 28px; }
+.panel .body :last-child { margin-bottom: 0; }
+/* The page is shown from the top down, cropped where the panel ends, so the two bodies carry the same weight. */
+.panel .body .shot { width: 100%; height: auto; max-height: 300px; object-fit: cover; object-position: top; }
+
+/* ---- the closing band ---- */
+.cta-split { display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+.cta-split h2 { text-wrap: balance; font-size: clamp(27px, 3.4vw, 42px); letter-spacing: -0.025em; line-height: 1.1; max-width: 15ch; margin: 0; }
+.cta-split .actions { margin-top: 0; flex-wrap: nowrap; }
+.cta-split .btn { padding: 15px 26px; }
+
+/* ---- bands and measure ---- */
+.band { padding: 80px 24px; }
+.band.tint { background: var(--band); }
+.band.soft { background: var(--card); }
+.band.deep { background: var(--deep); color: var(--deep-ink); }
+.band.deep .muted { color: var(--deep-ink-2); }
+.inner { max-width: 60rem; margin: 0 auto; }
+.narrow { max-width: 40rem; }
+.opener { text-align: center; max-width: 38rem; margin: 0 auto 10px; }
+.opener .lede { margin-left: auto; margin-right: auto; }
+.cta { text-align: center; }
+.cta .actions { justify-content: center; }
+
+/* ---- navigation ---- */
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; max-width: 60rem; margin: 0 auto 60px; }
+.nav ul { display: flex; align-items: center; gap: 26px; margin: 0; padding: 0; list-style: none; }
+.nav li { margin: 0; padding: 0; }
+.nav li::before { content: none; }
+.nav a { font-size: 15px; color: var(--ink-2); text-decoration: none; }
+.nav a:hover, .nav a[aria-current='page'] { color: var(--ink); }
+/* The bar's button is a nav link too, so the rule above turned its text ink-on-deep (#171d1a on #15241e) when hovered. */
+.nav a.btn.primary, .nav a.btn.primary:hover { color: var(--deep-ink); }
+/*
+ * The bar sits INSIDE the hero section, so two rules written for other things were landing on it and winning:
+ * `.nav a` (one class, one type) outranked `.wordmark`, so the name rendered at 15px in grey rather than the
+ * 19px ink it declared; and `.hero .btn` outranked `.navbtn`, so a bar button wore hero padding and stood 60px
+ * tall. Neither was a decision anyone made. Both selectors below are scoped to win on purpose, and both are
+ * written at the size they are meant to be.
+ */
+.nav a.navbtn { padding: 10px 18px; font-size: 15px; }
+/* The wordmark is a lockup: the mark and the name are one link, so the mark is decorative and the name carries it. */
+.nav .wordmark {
+  display: inline-flex; align-items: center; gap: 10px;
+  white-space: nowrap; font-size: 21px; font-weight: 600; letter-spacing: -0.01em;
+  color: var(--ink); text-decoration: none;
+}
+.nav .wordmark .wt span { font-weight: 400; color: var(--ink-2); }
+
+/* ---- type ---- */
+h1 { font-size: 46px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.08; margin: 0 0 18px; max-width: 18ch; }
+h2 { font-size: 29px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.2; margin: 0 0 12px; }
+h3 { font-size: 18px; font-weight: 600; margin: 0 0 6px; }
+p { margin: 0 0 16px; }
+p:last-child { margin-bottom: 0; }
+.lede { font-size: 20px; color: var(--ink-2); max-width: 36rem; }
+.muted { color: var(--ink-2); }
+.kicker { font-size: 17px; color: var(--ink-2); margin: -4px 0 14px; }
+
+/* ---- actions ---- */
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.btn { display: inline-block; padding: 13px 22px; border-radius: 8px; font-size: 16px; text-decoration: none; border: 1px solid transparent; }
+.btn.primary { background: var(--deep); color: var(--deep-ink); }
+.btn.primary:hover { background: var(--deep-2); }
+.btn.quiet { border-color: var(--edge); }
+.btn.quiet:hover { border-color: var(--ink-2); }
+/*
+ * The accent is the primary action, and only on a dark ground — which is how the register this came from uses it.
+ * It is not used to underline a word in a heading: that decorates rather than informs.
+ */
+.btn.mark { background: var(--mark); color: var(--deep); }
+.btn.mark:hover { background: #d2f084; }
+.btn.lime { background: var(--deep); color: var(--mark); }
+.btn.lime:hover { background: var(--deep-2); }
+.btn.white { background: var(--deep-ink); color: var(--deep); }
+.btn.white:hover { background: var(--paper); }
+.btn.ghost { border-color: var(--deep-ink-2); color: var(--deep-ink); }
+.btn.ghost:hover { border-color: var(--deep-ink); }
+
+/* ---- lists ---- */
+ul { margin: 0 0 16px; padding-left: 0; list-style: none; }
+li { position: relative; padding-left: 26px; margin-bottom: 12px; }
+li::before { content: ''; position: absolute; left: 4px; top: 0.72em; width: 7px; height: 7px; border-radius: 50%; background: var(--mark-deep); }
+.band.deep li::before { background: var(--mark); }
+.steps { counter-reset: s; margin-top: 30px; }
+.steps li { padding-left: 46px; margin-bottom: 22px; }
+.steps li::before {
+  counter-increment: s;
+  content: counter(s);
+  width: 30px; height: 30px; top: 0.1em; left: 0;
+  border-radius: 50%;
+  background: var(--deep); color: var(--deep-ink);
+  font-size: 14px; font-weight: 600;
+  display: grid; place-items: center;
+}
+
+/* ---- cards ---- */
+.cards { display: grid; gap: 16px; margin-top: 30px; }
+.cards.two { grid-template-columns: 1fr 1fr; }
+.cards.three { grid-template-columns: repeat(3, 1fr); }
+.card { background: var(--card); border-radius: 14px; padding: 24px 26px; }
+.band.soft .card { background: var(--paper); }
+.band.deep .card { background: var(--deep-2); }
+a.card { text-decoration: none; display: block; }
+a.card:hover { background: #ebebe6; }
+.band.soft a.card:hover { background: var(--card); }
+.card .go { margin-top: 12px; font-size: 15px; color: var(--mark-deep); font-weight: 600; }
+
+/*
+ * The one object on this site: a page of the document, because that is what the tools make. It is a real render of
+ * a real export — of an invented conversation, never anyone's own — and it is shown as a sheet lying on a surface
+ * rather than as a screenshot in a frame: a hairline edge, a tight contact shadow, and one hard offset with no
+ * blur. A sheet of paper casts a sharp edge, not a halo.
+ */
+.shot { display: block; max-width: 100%; height: auto; background: var(--paper); border: 1px solid var(--edge); box-shadow: 0 1px 0 #d6d5cd, 7px 7px 0 -1px #cfcec5; }
+figure { margin: 0; }
+figcaption { margin-top: 14px; font-size: 15px; color: var(--ink-2); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 46px; align-items: center; }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 34px; }
+
+/* ---- footer ---- */
+footer { background: var(--deep-2); color: var(--deep-ink-2); padding: 48px 24px; font-size: 15px; }
+footer a { color: var(--deep-ink); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+footer .inner { display: grid; grid-template-columns: 1.7fr 1fr 1fr; gap: 40px; }
+footer h3 { color: var(--deep-ink); font-size: 15px; margin-bottom: 10px; }
+footer ul { margin: 0; }
+footer li { padding-left: 0; margin-bottom: 7px; }
+footer li::before { content: none; }
+footer p { max-width: 30rem; }
+/* The same lockup as the bar, a size down: it names the parent here too, so it is not set as body copy. */
+.footmark { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.footmark strong { color: var(--deep-ink); font-size: 17px; letter-spacing: -0.01em; }
+.fineprint { margin-top: 18px; font-size: 13.5px; }
+
+@media (max-width: 860px) {
+  .band { padding: 56px 20px; }
+  h1 { font-size: 34px; }
+  h2 { font-size: 24px; }
+  .split, .cards.two, .cards.three, .gallery, .duo, .feature, footer .inner { grid-template-columns: 1fr; }
+  .split, .gallery { gap: 32px; }
+  .feature { padding: 28px; gap: 28px; }
+  .cta-split { display: block; }
+  .cta-split .actions { margin-top: 26px; flex-wrap: wrap; }
+  .nav { margin-bottom: 40px; flex-wrap: wrap; row-gap: 14px; }
+  .nav ul { flex-wrap: wrap; gap: 14px 18px; justify-content: flex-end; }
+}
+
+@media (max-width: 560px) {
+  /* The nav's button would be the fourth thing in a row that no longer fits. The same action is the hero's first
+     button, a thumb's length below it, so this drops the duplicate rather than wrapping the bar onto three lines. */
+  .navbtn { display: none; }
+}
+
+/* The raw export, shown as the thing it is: a text file. Monospaced because that is what it looks like opened. */
+.raw {
+  margin: 0;
+  padding: 18px 20px;
+  background: var(--deep);
+  color: var(--deep-ink-2);
+  border-radius: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
