@@ -667,20 +667,22 @@ describe('what the pages claim about when an unlock code can be seen', () => {
  *
  * This repository IS the deploy artefact: GitHub Pages serves it as it stands, so a link that does not resolve here is
  * a 404 on the live site the moment it is pushed. On 2026-12-05 four live links pointed at `/annexure/` — the product
- * tile and the footer on the home page, and the nav on the privacy policy and on the terms — and `git log --all -- annexure`
- * is empty: that directory has never existed in this repository. Pushing would have published a home page, a privacy
- * policy and a terms document advertising a product whose every page 404s, with the suite green, because nothing in
- * `tests/` had ever resolved a link.
+ * tile and the footer on the home page, and the nav on the privacy policy and on the terms — while
+ * `git log --all -- annexure` was empty: that directory had never existed in this repository. Pushing would have
+ * published a home page, a privacy policy and a terms document advertising a product whose every page 404s, with the
+ * suite green, because nothing in `tests/` had ever resolved a link.
  *
  * The pages are enumerated the way the storage scan enumerates them — by looking at the directory, so a page added
  * later is covered without being listed here.
  *
- * `PENDING` below is the part worth reading twice. `/annexure/` is knowingly broken until the task that copies the
- * built Annexure site in, so it is excused — and the excuse carries two assertions that retire it. An entry must still
- * be ABSENT from the tree, so the day the directory arrives this test goes red and the entry has to be deleted; and an
- * entry must still be LINKED from some page, so if the links go instead, it goes red the same way. An allowlist that
- * outlives its reason is how `unlock/` went stale for a month, and the only allowlist that cannot do that is one that
- * fails when its reason ends.
+ * `PENDING` below is the part worth reading twice, and it is empty deliberately. `/annexure/` was knowingly broken
+ * until the task that copied the built Annexure site in, so it was excused — and the excuse carried two assertions
+ * that retire it. An entry must still be ABSENT from the tree, so the day the directory arrives this test goes red and
+ * the entry has to be deleted; and an entry must still be LINKED from some page, so if the links go instead, it goes
+ * red the same way. That is how this one ended: the directory arrived on 2026-12-08, and `eb89534` deleted the entry
+ * in the same commit. An allowlist that outlives its reason is how `unlock/` went stale for a month, and the only
+ * allowlist that cannot do that is one that fails when its reason ends. An entry added here later is excused on those
+ * terms or not at all.
  */
 describe('where the shipped pages link', () => {
   const isFile = (p: string): boolean => {
