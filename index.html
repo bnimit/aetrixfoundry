@@ -4,12 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aetrix Foundry: independent software studio</title>
-<meta name="description" content="Aetrix Foundry is an independent software studio. Small, sharp tools that keep your data on your own device, built one at a time. Home of Duplex, Orlo, Threadprint and Annexure.">
+<meta name="description" content="Aetrix Foundry is an independent software studio. Small, sharp tools that keep your data on your own device. Home of Duplex, Orlo, Threadprint and Annexure.">
 <link rel="canonical" href="https://aetrixfoundry.com/">
 <meta property="og:title" content="Aetrix Foundry">
-<meta property="og:description" content="Independent software studio. Makers of Duplex, a second copy of any Mac app; Orlo, a native mail client with no AI; Threadprint, Instagram DMs to a PDF you can keep or share; and Annexure, WhatsApp chats to a PDF you can print or file.">
+<meta property="og:description" content="Independent software studio. Makers of Duplex, a second copy of any Electron app; Orlo, a native mail client with no AI; Threadprint, Instagram DMs to a PDF you can keep or share; and Annexure, WhatsApp chats to a PDF you can print or file.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://aetrixfoundry.com">
+<meta property="og:url" content="https://aetrixfoundry.com/">
+<meta property="og:image" content="https://aetrixfoundry.com/assets/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aetrix Foundry: small, sharp tools that keep your data where it belongs. Above the name, the icons of Duplex, Orlo, Threadprint and Annexure.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aetrixfoundry.com/#organization", "name": "Aetrix Foundry", "url": "https://aetrixfoundry.com/", "description": "Aetrix Foundry is an independent software studio. Small, sharp tools that keep your data on your own device. Home of Duplex, Orlo, Threadprint and Annexure.", "contactPoint": {"@type": "ContactPoint", "email": "dev@aetrixfoundry.com", "contactType": "customer support"}, "founder": {"@type": "Person", "name": "Nimit Bhandari", "sameAs": "https://github.com/bnimit"}}, {"@type": "WebSite", "@id": "https://aetrixfoundry.com/#website", "url": "https://aetrixfoundry.com/", "name": "Aetrix Foundry", "publisher": {"@id": "https://aetrixfoundry.com/#organization"}}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='14' fill='%23F0503C'/%3E%3Crect x='20' y='20' width='24' height='24' rx='7' fill='%23EFECE5'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -111,6 +117,11 @@
     line-height: 1.35; font-weight: 500; letter-spacing: -0.01em;
     margin-bottom: 28px;
   }
+  .hero-products {
+    display: flex; flex-wrap: wrap; gap: 6px 22px;
+    margin-top: 26px; font-size: 13.5px; color: #B9B5AB;
+  }
+  .hero-products a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
   .hero-bottom { margin-top: auto; padding: 0 20px; }
   .hero-bottom .giant {
     font-size: clamp(58px, 11.4vw, 152px);
@@ -136,6 +147,8 @@
     font-weight: 550; letter-spacing: -0.025em; line-height: 1.22;
     max-width: 24ch;
   }
+  .about-grid .who { font-size: 16px; color: var(--gray); max-width: 52ch; margin-top: 22px; }
+  .about-grid .who a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
   /* spacing handled by the actions wrapper below; keep the pill flush so it centers with the PH badge */
 
   /* ================= feature cards ================= */
@@ -183,7 +196,7 @@
       radial-gradient(420px 320px at 30% 110%, rgba(240, 80, 60, 0.22), transparent 70%),
       linear-gradient(180deg, #1C1A16, #131210);
   }
-  .tile.dark img { width: 42%; filter: drop-shadow(0 24px 40px rgba(0,0,0,0.5)); }
+  .tile.dark img { width: 42%; height: auto; filter: drop-shadow(0 24px 40px rgba(0,0,0,0.5)); }
   .tile.dark.indigo {
     background:
       radial-gradient(420px 320px at 30% 110%, rgba(110, 91, 255, 0.30), transparent 70%),
@@ -224,6 +237,8 @@
   .shot .datepill.green { background: #2F7D4A; }
   .shot h3 { font-size: 16.5px; font-weight: 600; margin-top: 14px; }
   .shot .micro { margin-top: 3px; }
+  /* --gray is 4.36:1 on --cream-deep; this is 4.63:1 */
+  .work .micro { color: #67635A; }
 
   /* ================= principles ================= */
   .principles { padding: 90px 0 100px; display: grid; grid-template-columns: 1fr 420px; gap: 70px; align-items: start; }
@@ -244,7 +259,7 @@
     display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 40px; padding: 74px 0 30px; font-size: 14px;
   }
-  .foot-grid .label { color: #7E7A70; font-size: 12px; margin-bottom: 14px; }
+  .foot-grid .label { color: #848076; font-size: 12px; margin-bottom: 14px; }
   .foot-grid a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
   .foot-grid .bigmail { font-size: clamp(20px, 2.4vw, 30px); font-weight: 550; color: var(--cream); letter-spacing: -0.01em; }
   .foot-giant {
@@ -255,7 +270,7 @@
   }
   .foot-legal {
     display: flex; justify-content: space-between; gap: 20px;
-    padding: 18px 0 30px; font-size: 12.5px; color: #7E7A70;
+    padding: 18px 0 30px; font-size: 12.5px; color: #848076;
   }
   .foot-legal a { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -285,9 +300,15 @@
     <p>We build small, sharp tools for people who expect their software to keep up
     with how they actually work, and to keep their data where it belongs.</p>
     <a class="pill on-dark" href="#work">See the work <span class="circ">&rarr;</span></a>
+    <nav class="hero-products" aria-label="Products">
+      <a href="/duplex/">Duplex</a>
+      <a href="/orlo/">Orlo</a>
+      <a href="/threadprint/">Threadprint</a>
+      <a href="/annexure/">Annexure</a>
+    </nav>
   </div>
   <div class="hero-bottom" aria-hidden="false">
-    <div class="giant">Aetrix Foundry</div>
+    <h1 class="giant">Aetrix Foundry</h1>
   </div>
   <div class="hero-foot">
     <span class="micro" style="color:#B9B5AB">&copy; 2026 All rights reserved.</span>
@@ -307,9 +328,11 @@
     <div>
       <h2>One person. A short bench of tools. Each one built to do a specific
       job well, and then get out of your way.</h2>
+      <p class="who">That person is Nimit Bhandari, who runs Aetrix Foundry from India.
+      Nimit is on <a href="https://github.com/bnimit">GitHub</a>.</p>
       <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:30px">
         <a class="pill" href="https://github.com/bnimit">More on GitHub <span class="circ">&rarr;</span></a>
-        <a href="https://www.producthunt.com/products/duplex-2?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-duplex-2" target="_blank" rel="noopener noreferrer" style="display:inline-flex;height:44px"><img alt="Duplex - Run a second copy of any Mac app, with its own login | Product Hunt" style="height:44px;width:auto;display:block" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1217939&amp;theme=light&amp;t=1786258984575"></a>
+        <a href="https://www.producthunt.com/products/duplex-2?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-duplex-2" target="_blank" rel="noopener noreferrer" style="display:inline-flex;height:44px"><img alt="Duplex - Run a second copy of any Electron app, with its own login | Product Hunt" width="250" height="54" loading="lazy" style="height:44px;width:auto;display:block" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1217939&amp;theme=light&amp;t=1786258984575"></a>
       </div>
     </div>
   </div>
@@ -348,26 +371,26 @@
       <span class="dim">starting with running two of everything.</span></h2>
     </div>
     <div class="work-grid">
-      <a class="shot" href="/duplex">
-        <div class="tile dark"><img src="assets/duplex-icon.png" alt="Duplex app icon"></div>
+      <a class="shot" href="/duplex/">
+        <div class="tile dark"><img src="assets/duplex-icon.webp" alt="Duplex app icon" width="256" height="256" loading="lazy" decoding="async"></div>
         <span class="datepill">macOS &#183; $9</span>
         <h3>Duplex</h3>
         <p class="micro">Run a second copy of any Electron app, with its own login.</p>
       </a>
-      <a class="shot" href="https://www.orlo.email">
-        <div class="tile dark indigo"><img src="assets/orlo-icon.png" alt="Orlo app icon"></div>
+      <a class="shot" href="/orlo/">
+        <div class="tile dark indigo"><img src="assets/orlo-icon.webp" alt="Orlo app icon" width="256" height="256" loading="lazy" decoding="async"></div>
         <span class="datepill indigo">macOS &#183; early access</span>
         <h3>Orlo</h3>
         <p class="micro">A native Mac mail client, no AI, for the accounts you already have.</p>
       </a>
       <a class="shot" href="/threadprint/">
-        <div class="tile dark violet"><img src="assets/threadprint-icon.png" alt="Threadprint mark"></div>
+        <div class="tile dark violet"><img src="assets/threadprint-icon.png" alt="Threadprint mark" width="256" height="256" loading="lazy" decoding="async"></div>
         <span class="datepill violet">Web &#183; $19</span>
         <h3>Threadprint</h3>
         <p class="micro">Instagram DMs to a PDF you can keep or share.</p>
       </a>
       <a class="shot" href="/annexure/">
-        <div class="tile dark green"><img src="assets/annexure-icon.png" alt="Annexure mark"></div>
+        <div class="tile dark green"><img src="assets/annexure-icon.png" alt="Annexure mark" width="256" height="256" loading="lazy" decoding="async"></div>
         <span class="datepill green">Web &#183; $15</span>
         <h3>Annexure</h3>
         <p class="micro">WhatsApp chats to a PDF you can print or file.</p>
@@ -440,8 +463,8 @@
       </div>
       <div>
         <div class="label">(Navigation)</div>
-        <a href="/duplex">Duplex</a><br>
-        <a href="https://www.orlo.email">Orlo</a><br>
+        <a href="/duplex/">Duplex</a><br>
+        <a href="/orlo/">Orlo</a><br>
         <a href="/threadprint/">Threadprint</a><br>
         <a href="/annexure/">Annexure</a><br>
         <a href="#principles">Principles</a><br>
@@ -456,8 +479,8 @@
     <div class="foot-legal">
       <span>Copyright &copy; Aetrix Foundry 2026</span>
       <span style="display:flex;gap:20px;flex-wrap:wrap">
-        <a href="/privacy">Privacy</a>
-        <a href="/terms">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
         <a href="https://github.com/bnimit/duplex/blob/main/LICENSE">Source-available license</a>
       </span>
     </div>

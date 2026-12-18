@@ -4,16 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Use Two Discord Accounts on a Mac at the Same Time | Duplex</title>
-<meta name="description" content="Discord's account switcher shows one account at a time. Run a second Discord app on your Mac so two accounts are online at once, each with its own window. First instance free.">
+<meta name="description" content="Discord's account switcher shows one account at a time. Run a second Discord app on your Mac so two accounts are online at once. First instance free.">
 <link rel="canonical" href="https://aetrixfoundry.com/duplex/two-discord-accounts-mac/">
 <meta property="og:title" content="Use two Discord accounts on a Mac at the same time">
-<meta property="og:description" content="Discord's account switcher shows one account at a time. Run a second Discord app on your Mac so two accounts are online at once, each with its own window. First instance free.">
+<meta property="og:description" content="Discord's account switcher shows one account at a time. Run a second Discord app on your Mac so two accounts are online at once. First instance free.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://aetrixfoundry.com/duplex/two-discord-accounts-mac/">
-<meta property="og:image" content="https://aetrixfoundry.com/assets/duplex-icon.png">
+<meta property="og:image" content="https://aetrixfoundry.com/assets/og-duplex.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Duplex for macOS: run a second copy of any Electron app. Beside it, a drawing of one app open in two windows, marked Personal and Work.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/duplex-icon.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Aetrix Foundry", "item": "https://aetrixfoundry.com/"}, {"@type": "ListItem", "position": 2, "name": "Duplex", "item": "https://aetrixfoundry.com/duplex/"}, {"@type": "ListItem", "position": 3, "name": "Two Discord accounts", "item": "https://aetrixfoundry.com/duplex/two-discord-accounts-mac/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I be online on two Discord accounts at once on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Run the normal Discord app for one account and a Duplex instance of Discord for the other. Both stay online, each in its own window."}}, {"@type": "Question", "name": "Do I need Discord PTB or Canary?", "acceptedAnswer": {"@type": "Answer", "text": "No. A Duplex instance runs the same stable Discord build you already have, so you don't have to use a test build for your second account."}}, {"@type": "Question", "name": "Does a second copy take up double the disk space?", "acceptedAnswer": {"@type": "Answer", "text": "No. Duplex makes a copy-on-write clone, which shares its disk blocks with the original. Finder shows the full app size, but a Claude instance costs about 6 MB of real disk."}}, {"@type": "Question", "name": "Does Duplex change the original app?", "acceptedAnswer": {"@type": "Answer", "text": "No. The original is never modified and keeps updating itself. Each instance follows its updates automatically the next time you launch it."}}, {"@type": "Question", "name": "Is Duplex free?", "acceptedAnswer": {"@type": "Answer", "text": "Your first instance is free, forever, which is all you need for a second account. A $9 one-time license unlocks unlimited instances on up to 2 Macs. There is no subscription."}}, {"@type": "Question", "name": "Is it safe?", "acceptedAnswer": {"@type": "Answer", "text": "Duplex is native Swift, notarized by Apple, and collects no analytics. The source is public on GitHub, so you can read exactly what it does."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Use two Discord accounts on a Mac at the same time", "description": "Discord's account switcher shows one account at a time. Run a second Discord app on your Mac so two accounts are online at once. First instance free.", "dateModified": "2026-10-12", "author": {"@type": "Organization", "@id": "https://aetrixfoundry.com/#organization", "name": "Aetrix Foundry", "url": "https://aetrixfoundry.com/"}, "publisher": {"@type": "Organization", "@id": "https://aetrixfoundry.com/#organization", "name": "Aetrix Foundry", "url": "https://aetrixfoundry.com/"}, "mainEntityOfPage": "https://aetrixfoundry.com/duplex/two-discord-accounts-mac/", "image": "https://aetrixfoundry.com/assets/duplex-icon.png"}</script>
 <style>
   :root {
     --cream: #EFECE5; --cream-deep: #E6E2D8; --ink: #141310; --gray: #6B675E;
@@ -148,8 +153,8 @@ brew install --cask duplex</pre>
   <footer>
     <div>&copy; 2026 <a href="/">Aetrix Foundry</a></div>
     <div style="display:flex;gap:20px;flex-wrap:wrap">
-      <a href="/privacy">Privacy</a>
-      <a href="/terms">Terms</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
       <a href="mailto:dev@aetrixfoundry.com">dev@aetrixfoundry.com</a>
     </div>
   </footer>

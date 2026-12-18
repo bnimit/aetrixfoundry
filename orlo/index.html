@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orlo: a native Mac mail client with no AI | Aetrix Foundry</title>
+<meta name="description" content="Orlo is a native Mac mail client for the IMAP accounts you already have. Two layouts, four themes, a Rust sync engine, mail kept on your Mac, and no AI.">
+<link rel="canonical" href="https://aetrixfoundry.com/orlo/">
+<meta property="og:title" content="Orlo: a native Mac mail client with no AI">
+<meta property="og:description" content="Orlo is a native Mac mail client for the IMAP accounts you already have. Two layouts, four themes, a Rust sync engine, mail kept on your Mac, and no AI.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aetrixfoundry.com/orlo/">
+<meta property="og:image" content="https://aetrixfoundry.com/assets/og-orlo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Orlo for macOS: a native Mac mail client with no AI. Beside it, the broken ring from the Orlo icon.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/orlo-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Aetrix Foundry", "item": "https://aetrixfoundry.com/"}, {"@type": "ListItem", "position": 2, "name": "Orlo", "item": "https://aetrixfoundry.com/orlo/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": "https://aetrixfoundry.com/orlo/#app", "name": "Orlo", "operatingSystem": "macOS 14 or later", "applicationCategory": "BusinessApplication", "description": "A native Mac mail client with two layouts, four themes, a Rust sync engine, and no AI.", "url": "https://aetrixfoundry.com/orlo/", "sameAs": "https://www.orlo.email/", "publisher": {"@type": "Organization", "@id": "https://aetrixfoundry.com/#organization", "name": "Aetrix Foundry", "url": "https://aetrixfoundry.com/"}}</script>
+<style>
+  :root {
+    --cream: #EFECE5; --cream-deep: #E6E2D8; --ink: #141310; --gray: #6B675E;
+    --coral: #F0503C; --hairline: #D8D4C9; --dark: #131210;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--cream); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+  .shell { max-width: 760px; margin: 0 auto; padding: 0 28px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 26px 0 0; font-size: 13.5px; }
+  header .wordmark { font-weight: 600; }
+  header nav { display: flex; gap: 22px; color: var(--gray); }
+  header nav a:hover { color: var(--ink); }
+  .crumbs { font-size: 13px; color: var(--gray); margin: 44px 0 0; }
+  .crumbs a:hover { color: var(--ink); }
+  .eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--coral); margin-top: 22px; }
+  h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 650; letter-spacing: -0.025em; line-height: 1.1; margin: 12px 0 16px; }
+  .lead { font-size: 18px; color: var(--gray); }
+  .updated { font-size: 13px; color: var(--gray); margin-top: 14px; }
+  article h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.015em; margin: 44px 0 12px; }
+  article h3 { font-size: 17px; font-weight: 600; margin: 24px 0 8px; }
+  article p, article li { color: #2C2A26; margin-bottom: 12px; }
+  article ol, article ul { padding-left: 22px; }
+  article a { color: var(--coral); }
+  article a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  article code { font-family: var(--mono); font-size: 0.88em; background: var(--cream-deep); border-radius: 5px; padding: 1px 6px; }
+  article pre { background: var(--dark); color: var(--cream); border-radius: 10px; padding: 16px 18px; font-family: var(--mono); font-size: 13.5px; line-height: 1.8; overflow-x: auto; margin: 4px 0 16px; }
+  .cta { background: var(--dark); color: #CFCBC2; border-radius: 18px; padding: 30px; margin: 40px 0; }
+  .cta h2 { color: var(--cream); font-size: 21px; font-weight: 600; letter-spacing: -0.015em; margin: 0 0 8px; }
+  .cta p { color: #CFCBC2; margin: 0 0 16px; }
+  .cta pre { background: #1D1B17; border: 1px solid #2A2822; margin: 0 0 18px; }
+  .cta .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .pill { display: inline-flex; align-items: center; gap: 10px; background: var(--cream); color: var(--ink); font-size: 14px; font-weight: 500; padding: 9px 9px 9px 20px; border-radius: 999px; }
+  .pill .circ { width: 26px; height: 26px; border-radius: 50%; background: var(--coral); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
+  .pill.ghost { background: none; border: 1px solid #3A372F; color: var(--cream); padding: 8px 19px; }
+  .faq h3 { margin-top: 22px; }
+  .related { border-top: 1px solid var(--hairline); margin-top: 48px; padding-top: 24px; }
+  .related h2 { font-size: 15px; font-weight: 600; margin: 0 0 12px; }
+  .related ul { list-style: none; padding: 0; display: grid; gap: 8px; }
+  .related a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 4px; }
+  .related a:hover { text-decoration-color: var(--coral); }
+  footer { border-top: 1px solid var(--hairline); margin-top: 48px; padding: 26px 0 40px; display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; font-size: 13.5px; color: var(--gray); }
+  footer a:hover { color: var(--ink); }
+  .updated a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 4px; }
+  .updated a:hover { text-decoration-color: var(--coral); }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header>
+    <a class="wordmark" href="/">Aetrix Foundry</a>
+    <nav>
+      <a href="/#work">Products</a>
+      <a href="https://www.orlo.email">orlo.email</a>
+    </nav>
+  </header>
+
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Aetrix Foundry</a> / Orlo</nav>
+  <div class="eyebrow">Orlo for macOS &#183; early access</div>
+  <h1>Orlo: a native Mac mail client with no AI</h1>
+  <p class="lead">A native Mac client for the IMAP accounts you already have. It ranks your mail by who is waiting on you, keeps it on your own disk, and has no AI in it.</p>
+  <p class="updated">Orlo has its own site, where early access is open: <a href="https://www.orlo.email">www.orlo.email</a></p>
+
+  <article>
+
+    <h2>What Orlo does</h2>
+    <ul>
+      <li><strong>Two layouts.</strong> Immersive puts the message list and the reader side by side. Correspondents, a Pro layout, ranks the people waiting on you, longest first, and groups the broadcasts at the bottom.</li>
+      <li><strong>Keyboard triage.</strong> J and K to move, E to archive, H to snooze, and &#8984;K for the command palette.</li>
+      <li><strong>Snooze and to-dos.</strong> Put a thread away until Monday at 09:00 and it returns by itself. Keep a short list of to-dos next to your mail.</li>
+      <li><strong>A Rust sync engine.</strong> Accounts sync in parallel, so one slow server never holds up the rest.</li>
+      <li><strong>Four themes.</strong> Daylight is free. Dusk and Night are dark, Overcast is a cool light, and all three are Pro.</li>
+    </ul>
+
+    <h2>Where your mail lives</h2>
+    <p>In a SQLite file inside your Mac's Application Support folder, and in your provider's mailbox. Orlo has no server of its own, so there is no third copy. Account passwords and tokens are stored in the macOS Keychain. Remote images are blocked and tracking pixels are stripped.</p>
+
+    <h2>No AI</h2>
+    <p>Not for summaries, not for sorting, and not for writing replies. The Correspondents ranking is worked out from who sent the last message and when it arrived. No model reads your mail.</p>
+
+    <h2>The accounts it works with</h2>
+    <p>Orlo speaks IMAP and SMTP, so Gmail, iCloud, Fastmail or your own server will work. Gmail accounts need an App Password with two-factor authentication turned on.</p>
+
+    <h2>Price and availability</h2>
+    <p>Orlo is in early access, and it is free while it is. You ask for early access with your email address on Orlo's own site.</p>
+    <p>The free plan keeps one account active, with the Immersive layout, the Daylight theme, search, snooze, to-dos and keyboard triage. Orlo Pro is $5.99 a month, or $47.99 a year, and adds unlimited accounts, a unified inbox, the Correspondents layout and the other three themes. A lifetime license is $99, paid once. Every paid plan has a 14-day money-back guarantee.</p>
+    <p>Orlo needs macOS 14 or later, on Apple silicon or Intel.</p>
+
+
+  <section class="cta">
+    <h2>Get early access</h2>
+    <p>Orlo's site has the full feature list, an interactive preview of both layouts, and the early access form.</p>
+    <div class="actions">
+      <a class="pill" href="https://www.orlo.email">Go to orlo.email <span class="circ">&rarr;</span></a>
+    </div>
+  </section>
+  </article>
+
+  <section class="related">
+    <h2>More from Aetrix Foundry</h2>
+    <ul>
+      <li><a href="/duplex/">Duplex: run a second copy of any Electron app, with its own login</a></li>
+      <li><a href="/threadprint/">Threadprint: Instagram DMs to a PDF you can keep or share</a></li>
+      <li><a href="/annexure/">Annexure: WhatsApp chats to a PDF you can print or file</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <div>&copy; 2026 <a href="/">Aetrix Foundry</a></div>
+    <div style="display:flex;gap:20px;flex-wrap:wrap">
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="mailto:dev@aetrixfoundry.com">dev@aetrixfoundry.com</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

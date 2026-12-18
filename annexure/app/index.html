@@ -5,6 +5,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Annexure</title>
+    <!-- The application, not a page about it: /annexure/ is the page a search should land on. Said in the markup
+         because the origin is GitHub Pages, which sends no headers of ours. Not blocked in robots.txt, where a
+         crawler would never get far enough to read this. -->
+    <meta name="robots" content="noindex" />
     <!-- Served from our own origin, like everything else: img-src is 'self', and the build's offline listing picks
          it up from public/ along with the faces. The same file as site/img/annexure-mark.svg, kept byte-identical
          by a test rather than by memory. -->

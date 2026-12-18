@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ways to Run Two Copies of a Mac App, Compared | Duplex</title>
+<meta name="description" content="Five ways to use two accounts of one app on a Mac: Terminal, a second macOS user, a browser profile, built-in switching and Duplex. What each costs you.">
+<link rel="canonical" href="https://aetrixfoundry.com/duplex/alternatives/">
+<meta property="og:title" content="Ways to run two copies of an app on a Mac, compared">
+<meta property="og:description" content="Five ways to use two accounts of one app on a Mac: Terminal, a second macOS user, a browser profile, built-in switching and Duplex. What each costs you.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://aetrixfoundry.com/duplex/alternatives/">
+<meta property="og:image" content="https://aetrixfoundry.com/assets/og-duplex.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Duplex for macOS: run a second copy of any Electron app. Beside it, a drawing of one app open in two windows, marked Personal and Work.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/duplex-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Aetrix Foundry", "item": "https://aetrixfoundry.com/"}, {"@type": "ListItem", "position": 2, "name": "Duplex", "item": "https://aetrixfoundry.com/duplex/"}, {"@type": "ListItem", "position": 3, "name": "Ways to run two copies, compared", "item": "https://aetrixfoundry.com/duplex/alternatives/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Ways to run two copies of an app on a Mac, compared", "description": "Five ways to use two accounts of one app on a Mac: Terminal, a second macOS user, a browser profile, built-in switching and Duplex. What each costs you.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "@id": "https://aetrixfoundry.com/#organization", "name": "Aetrix Foundry", "url": "https://aetrixfoundry.com/"}, "publisher": {"@type": "Organization", "@id": "https://aetrixfoundry.com/#organization", "name": "Aetrix Foundry", "url": "https://aetrixfoundry.com/"}, "mainEntityOfPage": "https://aetrixfoundry.com/duplex/alternatives/", "image": "https://aetrixfoundry.com/assets/duplex-icon.png"}</script>
+<style>
+  :root {
+    --cream: #EFECE5; --cream-deep: #E6E2D8; --ink: #141310; --gray: #6B675E;
+    --coral: #F0503C; --hairline: #D8D4C9; --dark: #131210;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--cream); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+  .shell { max-width: 760px; margin: 0 auto; padding: 0 28px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 26px 0 0; font-size: 13.5px; }
+  header .wordmark { font-weight: 600; }
+  header nav { display: flex; gap: 22px; color: var(--gray); }
+  header nav a:hover { color: var(--ink); }
+  .crumbs { font-size: 13px; color: var(--gray); margin: 44px 0 0; }
+  .crumbs a:hover { color: var(--ink); }
+  .eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--coral); margin-top: 22px; }
+  h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 650; letter-spacing: -0.025em; line-height: 1.1; margin: 12px 0 16px; }
+  .lead { font-size: 18px; color: var(--gray); }
+  .updated { font-size: 13px; color: var(--gray); margin-top: 14px; }
+  article h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.015em; margin: 44px 0 12px; }
+  article h3 { font-size: 17px; font-weight: 600; margin: 24px 0 8px; }
+  article p, article li { color: #2C2A26; margin-bottom: 12px; }
+  article ol, article ul { padding-left: 22px; }
+  article a { color: var(--coral); }
+  article a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  article code { font-family: var(--mono); font-size: 0.88em; background: var(--cream-deep); border-radius: 5px; padding: 1px 6px; }
+  article pre { background: var(--dark); color: var(--cream); border-radius: 10px; padding: 16px 18px; font-family: var(--mono); font-size: 13.5px; line-height: 1.8; overflow-x: auto; margin: 4px 0 16px; }
+  .cta { background: var(--dark); color: #CFCBC2; border-radius: 18px; padding: 30px; margin: 40px 0; }
+  .cta h2 { color: var(--cream); font-size: 21px; font-weight: 600; letter-spacing: -0.015em; margin: 0 0 8px; }
+  .cta p { color: #CFCBC2; margin: 0 0 16px; }
+  .cta pre { background: #1D1B17; border: 1px solid #2A2822; margin: 0 0 18px; }
+  .cta .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .pill { display: inline-flex; align-items: center; gap: 10px; background: var(--cream); color: var(--ink); font-size: 14px; font-weight: 500; padding: 9px 9px 9px 20px; border-radius: 999px; }
+  .pill .circ { width: 26px; height: 26px; border-radius: 50%; background: var(--coral); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
+  .pill.ghost { background: none; border: 1px solid #3A372F; color: var(--cream); padding: 8px 19px; }
+  .faq h3 { margin-top: 22px; }
+  .related { border-top: 1px solid var(--hairline); margin-top: 48px; padding-top: 24px; }
+  .related h2 { font-size: 15px; font-weight: 600; margin: 0 0 12px; }
+  .related ul { list-style: none; padding: 0; display: grid; gap: 8px; }
+  .related a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 4px; }
+  .related a:hover { text-decoration-color: var(--coral); }
+  footer { border-top: 1px solid var(--hairline); margin-top: 48px; padding: 26px 0 40px; display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; font-size: 13.5px; color: var(--gray); }
+  footer a:hover { color: var(--ink); }
+  .tablewrap { overflow-x: auto; margin: 4px 0 16px; }
+  article table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14.5px; }
+  article th, article td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--hairline); color: #2C2A26; }
+  article thead th { font-size: 12.5px; font-weight: 600; color: var(--gray); }
+  article tbody th { font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header>
+    <a class="wordmark" href="/">Aetrix Foundry</a>
+    <nav>
+      <a href="/duplex/">Duplex</a>
+      <a href="/duplex/#install">Install</a>
+      <a href="https://github.com/bnimit/duplex">GitHub</a>
+    </nav>
+  </header>
+
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/duplex/">Duplex</a> / Guides</nav>
+  <div class="eyebrow">Comparison</div>
+  <h1>Ways to run two copies of an app on a Mac, compared</h1>
+  <p class="lead">There are five common ways to be signed in to two accounts of the same app on one Mac. We make one of them, so this page says plainly where each of the others is the better choice.</p>
+  <p class="updated">Updated December 2026</p>
+
+  <article>
+
+    <h2>The short version</h2>
+    <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th scope="col">Method</th><th scope="col">Cost</th><th scope="col">Both accounts on screen at once</th><th scope="col">Main catch</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">The app's own account switching</th><td>Free</td><td>No, one at a time</td><td>Only where the app offers it</td></tr>
+        <tr><th scope="row">The web version in a browser profile</th><td>Free</td><td>Yes</td><td>One account gives up the desktop app</td></tr>
+        <tr><th scope="row">A second macOS user account</th><td>Free</td><td>No, you switch users</td><td>The two accounts are never side by side</td></tr>
+        <tr><th scope="row">Terminal, with <code>open -n</code></th><td>Free</td><td>Yes</td><td>A command every time, and sign-in can fail</td></tr>
+        <tr><th scope="row">Duplex</th><td>First instance free, then $9 once</td><td>Yes</td><td>Electron apps only</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>1. The app's own account switching</h2>
+    <p>Start here, because it costs nothing and needs nothing installed. Some apps already hold more than one account. Slack lets you add several workspaces, and Discord has a built-in account switcher.</p>
+    <p>The limit is that you see one at a time. Slack's workspaces live in one window and you switch between them, so you can't put two on separate screens or be signed in to the same workspace with two different accounts. In Discord only one account is active at a time: the other stays offline and you don't see its messages arrive. Discord also publishes test builds, Discord PTB and Discord Canary, that install as separate apps, but those builds get unfinished features and more bugs.</p>
+    <p><strong>Choose this if</strong> switching back and forth is enough and you never need both accounts live at the same moment. Our <a href="/duplex/two-slack-accounts-mac/">Slack</a> and <a href="/duplex/two-discord-accounts-mac/">Discord</a> guides go into the detail.</p>
+
+    <h2>2. The web version in a browser profile</h2>
+    <p>If the service also runs in a browser, you can keep one account in the desktop app and sign in to the other on the web. A separate browser profile keeps its own cookies, so the two logins stay apart.</p>
+    <p>The cost is that the second account is a browser tab and not the app: you give up the desktop app's features for that account. Whether that matters depends on the app and on what you use it for.</p>
+    <p><strong>Choose this if</strong> the web version does everything you need for your second account.</p>
+
+    <h2>3. A second macOS user account</h2>
+    <p>You can add another user to your Mac in System Settings. Each user has a separate home folder, so an app opened there starts fresh with its own login. It doesn't depend on how the app is built, so it also covers native apps.</p>
+    <p>The catch is that you switch users to get to the other account, so the two are never in front of you together.</p>
+    <p><strong>Choose this if</strong> you want a hard wall between work and personal across the whole Mac, not just in one app, or if the app is a native one.</p>
+
+    <h2>4. Terminal, with <code>open -n</code></h2>
+    <p>For Electron apps you can start a second copy by hand and point it at a separate profile folder. For Slack:</p>
+    <pre>open -n -a "Slack" --args --user-data-dir="$HOME/Library/Application Support/Slack-2"</pre>
+    <p>This is free and works for many apps, with some catches:</p>
+    <ul>
+      <li>You have to run the command every time you want the second copy.</li>
+      <li>Both copies have the same name and icon in the Dock, so it's hard to tell them apart.</li>
+      <li>Sign-in links that come back from your browser (for example "Sign in with Google") go to whichever copy macOS picks, often the wrong one, so logging in can fail.</li>
+      <li>Both copies share notification and permission settings, because macOS sees them as the same app.</li>
+    </ul>
+    <p><strong>Choose this if</strong> you are comfortable in Terminal and need a second copy now and then. <a href="/duplex/run-multiple-instances-mac/">The full guide</a> explains why <code>open -n</code> alone isn't enough.</p>
+
+    <h2>5. Duplex</h2>
+    <p><a href="/duplex/">Duplex</a> is our Mac app for this. It makes a lightweight clone of the app with its own identity, so macOS treats it as a separate app. Each copy keeps its own login, cookies, and settings, has its own name and Dock icon, and asks for its own notification and other permissions. Sign-in links from your browser come back to the copy you are signing in to. The original app is never modified and keeps updating itself, and instances follow its updates.</p>
+    <p>Your first instance is free, forever, which is all you need for a second account. A $9 one-time license unlocks unlimited instances on up to 2 Macs. There is no subscription. It requires macOS 13 or later.</p>
+
+    <h3>When Duplex is not the right choice</h3>
+    <ul>
+      <li><strong>The app isn't an Electron app.</strong> Duplex works with Electron apps such as Claude, Slack, Discord, Codex, Signal, Notion, Obsidian, and VS Code. Native Mac apps such as Safari, Messages, or WhatsApp can't be duplicated this way. Duplex checks the app when you pick it and tells you if it isn't supported. For those, look at the web version or a second macOS user.</li>
+      <li><strong>You only have the Mac App Store version.</strong> Mac App Store versions of apps aren't supported, so you would need to download the app from its developer's website instead.</li>
+      <li><strong>You sign in with a passkey.</strong> Passkeys aren't supported inside an instance. If your company signs you in to Slack through Microsoft or with a passkey, that sign-in may not work inside the second copy.</li>
+      <li><strong>Switching is enough.</strong> If you never need both accounts live at once, the app's own switcher does the job with nothing to install.</li>
+    </ul>
+
+
+  <section class="cta">
+    <h2>Get Duplex</h2>
+    <p>Your first instance is free, forever. A $9 one-time license unlocks unlimited instances on up to 2 Macs. Requires macOS 13 or later.</p>
+    <pre>brew tap bnimit/tap
+brew trust bnimit/tap
+brew install --cask duplex</pre>
+    <div class="actions">
+      <a class="pill" href="/duplex/#install">Install free <span class="circ">&rarr;</span></a>
+      <a class="pill ghost" href="https://github.com/bnimit/duplex/releases/latest">Download the notarized zip</a>
+    </div>
+  </section>
+  </article>
+
+  <section class="related">
+    <h2>More guides</h2>
+    <ul>
+      <li><a href="/duplex/run-multiple-instances-mac/">How to run two copies of the same app on a Mac</a></li>
+      <li><a href="/duplex/two-claude-accounts-mac/">Use two Claude accounts on a Mac at the same time</a></li>
+      <li><a href="/duplex/two-slack-accounts-mac/">Run two Slack accounts side by side on a Mac</a></li>
+      <li><a href="/duplex/two-discord-accounts-mac/">Use two Discord accounts on a Mac at the same time</a></li>
+      <li><a href="/duplex/two-codex-accounts-mac/">Use two Codex accounts on a Mac at the same time</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <div>&copy; 2026 <a href="/">Aetrix Foundry</a></div>
+    <div style="display:flex;gap:20px;flex-wrap:wrap">
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="mailto:dev@aetrixfoundry.com">dev@aetrixfoundry.com</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

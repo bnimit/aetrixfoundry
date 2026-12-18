@@ -319,7 +319,29 @@ footer p { max-width: 30rem; }
   /* The nav's button would be the fourth thing in a row that no longer fits. The same action is the hero's first
      button, a thumb's length below it, so this drops the duplicate rather than wrapping the bar onto three lines. */
   .navbtn { display: none; }
+  /* "A thumb's length below" has to stay true on a phone, where the lede alone runs past the first screen: the
+     buttons go above it, and the lede comes down a size so it reads as the paragraph under them. */
+  .hero .inner { display: flex; flex-direction: column; align-items: center; }
+  .hero .actions { order: 1; margin-top: 8px; }
+  .hero .lede { order: 2; margin-top: 30px; font-size: 18px; }
+  .hero figure { order: 3; }
 }
+
+/* ---- guide pages ---- */
+/*
+ * A guide is read, not scanned: one narrow column, headings with air above them, and links that look like links
+ * because in running text nothing else says so. The hero is the landing page's with less of it, since a guide's
+ * first screen should already be showing the first step.
+ */
+.guidehero { padding-bottom: 56px; }
+.guidehero h1 { font-size: clamp(32px, 4.6vw, 52px); max-width: 20ch; margin-left: auto; margin-right: auto; }
+/* The order keeps the date under the lede on a phone, where the hero's buttons rule numbers the lede. */
+.guidehero .kicker { margin: 18px 0 0; font-size: 15px; order: 3; }
+.prose h2 { margin-top: 46px; }
+.prose > :first-child { margin-top: 0; }
+.prose a { color: var(--mark-deep); text-underline-offset: 3px; }
+.prose .steps h3 { margin-bottom: 2px; }
+.prose .cards { margin: 22px 0 0; }
 
 /* The raw export, shown as the thing it is: a text file. Monospaced because that is what it looks like opened. */
 .raw {

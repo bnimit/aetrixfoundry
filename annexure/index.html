@@ -3,11 +3,55 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Annexure — WhatsApp chat export to PDF</title>
+    <title>Annexure: turn a WhatsApp chat export into a printable PDF</title>
     <meta
       name="description"
-      content="Turn a WhatsApp chat export into one printable PDF: a cover page recording what was done, the conversation in full, and the photographs in an appendix. Runs in your browser; nothing is uploaded."
+      content="Turn a WhatsApp chat export into one printable PDF: a cover page recording what was done, the whole chat, and photographs in an appendix. Runs in your browser."
     />
+    <link rel="canonical" href="https://aetrixfoundry.com/annexure/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Aetrix Foundry" />
+    <meta property="og:url" content="https://aetrixfoundry.com/annexure/" />
+    <meta property="og:image" content="https://aetrixfoundry.com/annexure/img/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Annexure: turn a WhatsApp chat export into a printable PDF. Beside it, two pages of a document made from an invented chat: numbered lines, and the cover behind them." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:title" content="Annexure: turn a WhatsApp chat export into a printable PDF" />
+    <meta
+      property="og:description"
+      content="Turn a WhatsApp chat export into one printable PDF: a cover page recording what was done, the whole chat, and photographs in an appendix. Runs in your browser."
+    />
+    <!-- Structured data, not script: nothing here runs. The prices are the same placeholders the pricing section
+         fills, so the two cannot disagree; tests/site.test.ts reads them back out of the built page. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://aetrixfoundry.com/annexure/#app",
+            "name": "Annexure",
+            "url": "https://aetrixfoundry.com/annexure/",
+            "description": "Turns a WhatsApp chat export into one printable PDF: a cover page recording what was done, the conversation in full, and the photographs in an appendix. It runs in the browser and the chat is not uploaded.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any (web browser)",
+            "publisher": { "@id": "https://aetrixfoundry.com/#organization" },
+            "offers": [
+              { "@type": "Offer", "name": "One chat", "price": "15", "priceCurrency": "USD", "url": "https://aetrixfoundry.com/annexure/#pricing" },
+              { "@type": "Offer", "name": "Five chats", "price": "40", "priceCurrency": "USD", "url": "https://aetrixfoundry.com/annexure/#pricing" }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Aetrix Foundry", "item": "https://aetrixfoundry.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Annexure", "item": "https://aetrixfoundry.com/annexure/" }
+            ]
+          }
+        ]
+      }
+    </script>
     <link rel="icon" href="/annexure/img/annexure-mark.svg" />
     <link rel="stylesheet" href="/annexure/style.css" />
     <!-- Every page shown here is a real render of a real export, of an INVENTED conversation between two
@@ -39,8 +83,8 @@
           and the chat is not uploaded.
         </p>
         <div class="actions">
-          <a class="btn primary" href="#how">How it works</a>
-          <a class="btn quiet" href="#privacy">How the privacy works</a>
+          <a class="btn primary" href="/annexure/app/">Open Annexure</a>
+          <a class="btn quiet" href="#how">How it works</a>
         </div>
         <figure style="max-width: 46rem; margin-left: auto; margin-right: auto">
           <img
@@ -171,7 +215,7 @@ amount is short by the agreed deposit though.</pre>
           <div class="card">
             <h3>Photographs, with their hashes</h3>
             <p class="muted">
-              Reproduced one to a page in an appendix, each with the SHA-256 of the bytes actually embedded, and a
+              Reproduced one to a page in an appendix, each with the SHA-256 of its original file, and a
               locator table tying each back to the message that refers to it. In the bubble style each photograph is
               also shown beside the message that refers to it, with its figure number beneath. That picture is a
               reduced view; the appendix page is the one to cite, because it carries the full size and the hash.
@@ -380,6 +424,37 @@ disturbed. So an unlock you abandon leaves its note behind only until you next o
       </div>
     </section>
 
+    <section class="band soft" id="guides">
+      <div class="inner">
+        <div class="opener">
+          <p class="eyebrow">Guides</p>
+          <h2>Getting the export right, and what to do with it</h2>
+        </div>
+        <div class="cards two">
+          <a class="card" href="/annexure/export-whatsapp-chat/">
+            <h3>Export a chat with photos and timestamps</h3>
+            <p class="muted">The menu path on iPhone and Android, what to choose about media, and what the export leaves out.</p>
+            <p class="go">Read the guide</p>
+          </a>
+          <a class="card" href="/annexure/print-whatsapp-chat/">
+            <h3>Print a WhatsApp chat</h3>
+            <p class="muted">From the export to numbered pages someone else can read, cite and file.</p>
+            <p class="go">Read the guide</p>
+          </a>
+          <a class="card" href="/annexure/whatsapp-export-checklist/">
+            <h3>A checklist before you rely on an export</h3>
+            <p class="muted">Seven things to check, including why a long chat can come out missing its oldest messages.</p>
+            <p class="go">Read the guide</p>
+          </a>
+          <a class="card" href="/annexure/whatsapp-chat-section-63/">
+            <h3>WhatsApp chats and section 63 in India</h3>
+            <p class="muted">Where to read the official text, and what an Annexure document does and does not record.</p>
+            <p class="go">Read the guide</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section class="band deep grid">
       <div class="inner cta-split">
         <h2>Try it with a chat of your own</h2>
@@ -415,6 +490,7 @@ disturbed. So an unlock you abandon leaves its note behind only until you next o
             <li><a href="/annexure/#how">How it works</a></li>
             <li><a href="/annexure/#pricing">Pricing</a></li>
             <li><a href="/annexure/#claims">What it does not claim</a></li>
+            <li><a href="/annexure/#guides">Guides</a></li>
           </ul>
         </div>
         <div>
@@ -423,6 +499,7 @@ disturbed. So an unlock you abandon leaves its note behind only until you next o
             <li><a href="/#work">Our other work</a></li>
             <li><a href="/privacy/">Privacy</a></li>
             <li><a href="/terms/">Terms</a></li>
+            <li><a href="mailto:dev@aetrixfoundry.com">Contact</a></li>
           </ul>
         </div>
       </div>
