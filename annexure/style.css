@@ -297,6 +297,8 @@ footer ul { margin: 0; }
 footer li { padding-left: 0; margin-bottom: 7px; }
 footer li::before { content: none; }
 footer p { max-width: 30rem; }
+/* A link inside a sentence has nothing but its line to say it is one; the lists and the name above it do not need it. */
+footer p:not(.footmark) a { text-decoration: underline; text-underline-offset: 3px; }
 /* The same lockup as the bar, a size down: it names the parent here too, so it is not set as body copy. */
 .footmark { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .footmark strong { color: var(--deep-ink); font-size: 17px; letter-spacing: -0.01em; }
