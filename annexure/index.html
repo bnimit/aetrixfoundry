@@ -36,10 +36,10 @@
             "description": "Turns a WhatsApp chat export into one printable PDF: a cover page recording what was done, the conversation in full, and the photographs in an appendix. It runs in the browser and the chat is not uploaded.",
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "Any (web browser)",
-            "publisher": { "@id": "https://aetrixfoundry.com/#organization" },
+            "publisher": { "@type": "Organization", "@id": "https://aetrixfoundry.com/#organization", "name": "Aetrix Foundry", "url": "https://aetrixfoundry.com/" },
             "offers": [
-              { "@type": "Offer", "name": "One chat", "price": "15", "priceCurrency": "USD", "url": "https://aetrixfoundry.com/annexure/#pricing" },
-              { "@type": "Offer", "name": "Five chats", "price": "40", "priceCurrency": "USD", "url": "https://aetrixfoundry.com/annexure/#pricing" }
+              { "@type": "Offer", "name": "One chat", "price": "15", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://aetrixfoundry.com/annexure/#pricing" },
+              { "@type": "Offer", "name": "Five chats", "price": "40", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://aetrixfoundry.com/annexure/#pricing" }
             ]
           },
           {
@@ -134,7 +134,7 @@ amount is short by the agreed deposit though.</pre>
             </div>
             <div class="body">
               <img
-                class="shot"
+                class="shot" loading="lazy"
                 src="/annexure/img/transcript.webp"
                 width="760"
                 height="650"
@@ -155,14 +155,14 @@ amount is short by the agreed deposit though.</pre>
         </div>
         <div class="gallery">
           <figure>
-            <img class="shot" src="/annexure/img/transcript.webp" width="760" height="650" alt="The transcript style: a numbered record, one speaker named at the start of each message." />
+            <img class="shot" loading="lazy" src="/annexure/img/transcript.webp" width="760" height="650" alt="The transcript style: a numbered record, one speaker named at the start of each message." />
             <figcaption>
               <strong>Transcript.</strong> A numbered record. Cited as “p. 14, l. 17”, which is what makes it the one
               to use for anything that will be quoted or argued from.
             </figcaption>
           </figure>
           <figure>
-            <img class="shot" src="/annexure/img/bubbles.webp" width="760" height="650" alt="The bubble style: each message in a rounded box on the side of the page the phone put it on, with a day rule above." />
+            <img class="shot" loading="lazy" src="/annexure/img/bubbles.webp" width="760" height="650" alt="The bubble style: each message in a rounded box on the side of the page the phone put it on, with a day rule above." />
             <figcaption>
               <strong>Bubbles.</strong> The conversation as the phone showed it, optionally in the chat
               application's own colours, in which case emoji are drawn as small pictures from the computer's own emoji font.
@@ -171,7 +171,7 @@ amount is short by the agreed deposit though.</pre>
             </figcaption>
           </figure>
           <figure>
-            <img class="shot" src="/annexure/img/ledger.webp" width="760" height="650" alt="The ledger style: a column for each person with the times running down the middle." />
+            <img class="shot" loading="lazy" src="/annexure/img/ledger.webp" width="760" height="650" alt="The ledger style: a column for each person with the times running down the middle." />
             <figcaption>
               <strong>Ledger.</strong> A column for each person with the times down the middle. The most compact of
               the three.
@@ -203,7 +203,7 @@ amount is short by the agreed deposit though.</pre>
           </div>
           <figure>
             <img
-              class="shot"
+              class="shot" loading="lazy"
               src="/annexure/img/cover.webp"
               width="760"
               height="650"
@@ -367,7 +367,7 @@ amount is short by the agreed deposit though.</pre>
             of the same chat &mdash; which it does whenever you open that chat again, and again whenever you come back
             to the tab, not only when you export &mdash; its codes are merged into the stored ones, so the record
             becomes the chat's accumulated history instead of the snapshot you bought. It has to work this way:
-            WhatsApp caps an export and drops the oldest
+            a long chat can be exported without its oldest
             messages, so a fingerprint frozen on the day you paid would eventually share nothing with a new
             export of the same chat and you would lose what you paid for. The licence key, the activation's id and the
             date are not touched by this, and the record never grows past the 512 codes described above.

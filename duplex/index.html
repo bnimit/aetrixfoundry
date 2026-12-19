@@ -24,7 +24,7 @@
     --cream-deep: #E6E2D8;
     --ink: #141310;
     --gray: #6B675E;
-    --coral: #F0503C;
+    --coral: #F0503C; --coral-text: #B8321F;
     --hairline: #D8D4C9;
     --dark: #131210;
     --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -41,7 +41,7 @@
 
   .eyebrow {
     font-size: 11.5px; font-weight: 600; letter-spacing: 0.18em;
-    text-transform: uppercase; color: var(--coral);
+    text-transform: uppercase; color: var(--coral-text);
   }
   .pill {
     display: inline-flex; align-items: center; gap: 10px;
@@ -125,7 +125,7 @@
   .disk-fig .num { font-family: var(--mono); font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
   .disk-fig .cap { font-size: 12px; color: var(--gray); margin-top: 6px; text-transform: uppercase; letter-spacing: 0.08em; }
   .disk-fig.ghosted .num { color: var(--gray); text-decoration: line-through; text-decoration-thickness: 2px; }
-  .disk-fig.real .num { color: var(--coral); }
+  .disk-fig.real .num { color: var(--coral-text); }
   .disk-arrow { font-size: 22px; color: var(--gray); }
   .disk .foot { font-size: 12px; color: var(--gray); margin-top: 12px; }
   .faq { margin-top: 22px; border-top: 1px solid var(--hairline); }
@@ -135,9 +135,9 @@
     list-style: none; display: flex; justify-content: space-between; gap: 16px;
   }
   .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: "+"; color: var(--coral); font-weight: 400; font-size: 20px; line-height: 1; }
+  .faq summary::after { content: "+"; color: var(--coral-text); font-weight: 400; font-size: 20px; line-height: 1; }
   .faq details[open] summary::after { content: "\2212"; }
-  .faq summary:hover { color: var(--coral); }
+  .faq summary:hover { color: var(--coral-text); }
   .faq p { font-size: 14px; color: var(--gray); padding: 0 0 16px; max-width: 70ch; }
   .faq code { font-family: var(--mono); font-size: 12px; }
   .faq strong { color: var(--ink); font-weight: 600; }
@@ -154,7 +154,7 @@
     background: #fff; border: 1px solid var(--hairline); border-radius: 12px;
     padding: 16px 20px; font-size: 15px; font-weight: 500;
   }
-  .guides a span { color: var(--coral); }
+  .guides a span { color: var(--coral-text); }
   .guides li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .guides a:hover { border-color: var(--ink); }
 
@@ -324,7 +324,7 @@ brew install --cask duplex</pre>
 
   <section class="pricing" id="pricing">
     <h2>First instance free, forever.
-      <small>A $9 license unlocks unlimited instances on up to 2 Macs. Pay
+      <small style="color:#5F5B53">A $9 license unlocks unlimited instances on up to 2 Macs. Pay
       once, own it, no subscription.</small>
     </h2>
     <a class="pill" href="https://checkout.dodopayments.com/buy/pdt_0NoINwY9AdV4LZ5RIX0dH?quantity=1">Buy for $9 <span class="circ">&rarr;</span></a>

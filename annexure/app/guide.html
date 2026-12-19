@@ -4,7 +4,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Annexure — how to read this document</title>
+    <title>Annexure — how to read this document</title><meta name="robots" content="noindex" />
     <!--
       A page for the person who made the document and the person who will read it.
 
@@ -322,8 +322,8 @@
           The fingerprint is kept up to date rather than written once. Every time Annexure recognises a later export of
           that chat &mdash; which it does whenever you open the chat again, and again whenever you come back to the tab,
           not only when you export &mdash; its codes are merged into the stored ones, so the record becomes the chat's
-          accumulated history instead of the snapshot you bought. It has to work this way: WhatsApp caps an export and
-          drops the oldest messages, so a fingerprint frozen on the day you paid would eventually share nothing with a
+          accumulated history instead of the snapshot you bought. It has to work this way: a long chat can be
+          exported without its oldest messages, so a fingerprint frozen on the day you paid would eventually share nothing with a
           new export of the same chat. The licence key, the id of the activation and the date are not touched by this,
           and the record never grows past the 512 codes above.
         </p>
