@@ -1,143 +1,319 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="daylight">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orlo: a native Mac mail client with no AI | Aetrix Foundry</title>
-<meta name="description" content="Orlo is a native Mac mail client for the IMAP accounts you already have. Two layouts, four themes, a Rust sync engine, mail kept on your Mac, and no AI.">
+<meta name="description" content="Orlo is a native Mac mail client with no AI in it. See the app, the whole rule it ranks mail by, and how it compares with Apple Mail, Spark, Outlook and others.">
 <link rel="canonical" href="https://aetrixfoundry.com/orlo/">
 <meta property="og:title" content="Orlo: a native Mac mail client with no AI">
-<meta property="og:description" content="Orlo is a native Mac mail client for the IMAP accounts you already have. Two layouts, four themes, a Rust sync engine, mail kept on your Mac, and no AI.">
+<meta property="og:description" content="Orlo is a native Mac mail client with no AI in it. See the app, the whole rule it ranks mail by, and how it compares with Apple Mail, Spark, Outlook and others.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aetrixfoundry.com/orlo/">
 <meta property="og:image" content="https://aetrixfoundry.com/assets/og-orlo.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Orlo for macOS: a native Mac mail client with no AI. Beside it, the broken ring from the Orlo icon.">
+<meta property="og:image:alt" content="A Mac mail client with no AI in it. Beside the words, the Orlo icon: a blue letter O resting in an open white envelope, against a morning sky.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/orlo-icon.png">
+<link rel="preload" href="img/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Aetrix Foundry", "item": "https://aetrixfoundry.com/"}, {"@type": "ListItem", "position": 2, "name": "Orlo", "item": "https://aetrixfoundry.com/orlo/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": "https://aetrixfoundry.com/orlo/#app", "name": "Orlo", "operatingSystem": "macOS 14 or later", "applicationCategory": "BusinessApplication", "description": "A native Mac mail client with two layouts, four themes, a Rust sync engine, and no AI.", "url": "https://aetrixfoundry.com/orlo/", "sameAs": "https://www.orlo.email/", "offers": {"@type": "Offer", "name": "Early access", "description": "Free while Orlo is in early access. Ask for access on Orlo's own site.", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/LimitedAvailability", "url": "https://www.orlo.email/"}, "publisher": {"@type": "Organization", "@id": "https://aetrixfoundry.com/#organization", "name": "Aetrix Foundry", "url": "https://aetrixfoundry.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": "https://aetrixfoundry.com/orlo/#app", "name": "Orlo", "operatingSystem": "macOS 14 or later", "applicationCategory": "BusinessApplication", "description": "A native Mac mail client with two layouts, four themes, a Rust sync engine, and no AI.", "url": "https://aetrixfoundry.com/orlo/", "image": "https://aetrixfoundry.com/assets/orlo-icon.png", "screenshot": "https://aetrixfoundry.com/orlo/img/daylight-immersive.webp", "sameAs": "https://www.orlo.email/", "offers": {"@type": "Offer", "name": "Early access", "description": "Free while Orlo is in early access. Ask for access on Orlo's own site.", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/LimitedAvailability", "url": "https://www.orlo.email/"}, "publisher": {"@type": "Organization", "@id": "https://aetrixfoundry.com/#organization", "name": "Aetrix Foundry", "url": "https://aetrixfoundry.com/"}}</script>
 <style>
-  :root {
-    --cream: #EFECE5; --cream-deep: #E6E2D8; --ink: #141310; --gray: #6B675E;
-    --coral: #F0503C; --coral-text: #B8321F; --hairline: #D8D4C9; --dark: #131210;
-    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    --mono: ui-monospace, "SF Mono", Menlo, monospace;
-  }
+  /* The page wears Orlo's own four themes. The values are the app's (DesignSystem.swift), so the page and the screenshot match. */
+  @font-face { font-family: "Hanken Grotesk"; font-weight: 400 700; font-display: swap; src: url(img/hanken-grotesk.woff2) format("woff2"); }
+  [data-theme="daylight"] { --ground: #EDEEF0; --panel: #FFFFFF; --ink: #15171A; --muted: #565D68; --line: #D5D9DF; --accent: #1565D8; --on-accent: #FFFFFF; --shade: 22 41 94; color-scheme: light; }
+  [data-theme="dusk"] { --ground: #0E1512; --panel: #13201A; --ink: #E8F0EA; --muted: #8AA396; --line: #264034; --accent: #FFB454; --on-accent: #1A1306; --shade: 0 0 0; color-scheme: dark; }
+  [data-theme="night"] { --ground: #141416; --panel: #232427; --ink: #F2F3F5; --muted: #A3A8B1; --line: #36383D; --accent: #64A6FF; --on-accent: #06101F; --shade: 0 0 0; color-scheme: dark; }
+  [data-theme="overcast"] { --ground: #E4E8ED; --panel: #F4F6F9; --ink: #171B21; --muted: #4F5A66; --line: #C7CFD8; --accent: #0F5F73; --on-accent: #FFFFFF; --shade: 27 51 64; color-scheme: light; }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: var(--cream); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-  a { color: inherit; text-decoration: none; }
-  :focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
-  .shell { max-width: 760px; margin: 0 auto; padding: 0 28px; }
-  header { display: flex; align-items: center; justify-content: space-between; padding: 26px 0 0; font-size: 13.5px; }
-  header .wordmark { font-weight: 600; }
-  header nav { display: flex; gap: 22px; color: var(--gray); }
-  header nav a:hover { color: var(--ink); }
-  .crumbs { font-size: 13px; color: var(--gray); margin: 44px 0 0; }
-  .crumbs a:hover { color: var(--ink); }
-  .eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--coral-text); margin-top: 22px; }
-  h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 650; letter-spacing: -0.025em; line-height: 1.1; margin: 12px 0 16px; }
-  .lead { font-size: 18px; color: var(--gray); }
-  .updated { font-size: 13px; color: var(--gray); margin-top: 14px; }
-  article h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.015em; margin: 44px 0 12px; }
-  article h3 { font-size: 17px; font-weight: 600; margin: 24px 0 8px; }
-  article p, article li { color: #2C2A26; margin-bottom: 12px; }
-  article ol, article ul { padding-left: 22px; }
-  article a { color: var(--coral-text); }
-  article a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  article code { font-family: var(--mono); font-size: 0.88em; background: var(--cream-deep); border-radius: 5px; padding: 1px 6px; }
-  article pre { background: var(--dark); color: var(--cream); border-radius: 10px; padding: 16px 18px; font-family: var(--mono); font-size: 13.5px; line-height: 1.8; overflow-x: auto; margin: 4px 0 16px; }
-  .cta { background: var(--dark); color: #CFCBC2; border-radius: 18px; padding: 30px; margin: 40px 0; }
-  .cta h2 { color: var(--cream); font-size: 21px; font-weight: 600; letter-spacing: -0.015em; margin: 0 0 8px; }
-  .cta p { color: #CFCBC2; margin: 0 0 16px; }
-  .cta pre { background: #1D1B17; border: 1px solid #2A2822; margin: 0 0 18px; }
-  .cta .actions { display: flex; gap: 12px; flex-wrap: wrap; }
-  .pill { display: inline-flex; align-items: center; gap: 10px; background: var(--cream); color: var(--ink); font-size: 14px; font-weight: 500; padding: 9px 9px 9px 20px; border-radius: 999px; }
-  .pill .circ { width: 26px; height: 26px; border-radius: 50%; background: var(--coral); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
-  .pill.ghost { background: none; border: 1px solid #3A372F; color: var(--cream); padding: 8px 19px; }
-  .faq h3 { margin-top: 22px; }
-  .related { border-top: 1px solid var(--hairline); margin-top: 48px; padding-top: 24px; }
-  .related h2 { font-size: 15px; font-weight: 600; margin: 0 0 12px; }
-  .related ul { list-style: none; padding: 0; display: grid; gap: 8px; }
-  .related a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 4px; }
-  .related a:hover { text-decoration-color: var(--coral); }
-  footer { border-top: 1px solid var(--hairline); margin-top: 48px; padding: 26px 0 40px; display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; font-size: 13.5px; color: var(--gray); }
-  footer a:hover { color: var(--ink); }
-  .updated a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 4px; }
-  .updated a:hover { text-decoration-color: var(--coral); }
+  html { scroll-padding-top: 24px; }
+  body { background: var(--ground); color: var(--ink); font: 400 17px/1.55 "Hanken Grotesk", -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+  a:hover { text-decoration-color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .shell { max-width: 1176px; margin: 0 auto; padding: 0 28px; }
+
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 26px; font-size: 15px; }
+  .top a { text-decoration: none; }
+  .top a:hover { text-decoration: underline; }
+  .crumbs { color: var(--muted); }
+  .crumbs b { color: var(--ink); font-weight: 600; }
+  .top .links { display: flex; gap: 24px; color: var(--muted); }
+
+  h1, h2 { font-weight: 600; letter-spacing: -0.035em; line-height: 1.04; text-wrap: balance; }
+  h1 { font-size: clamp(42px, 6.6vw, 80px); }
+  h2 { font-size: clamp(32px, 4.4vw, 52px); }
+  h1 span, h2 span { display: block; }
+  h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+  p, li, dd, figcaption { text-wrap: pretty; }
+  .quiet { color: var(--muted); }
+  .lead { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.5; color: var(--muted); max-width: 33em; }
+
+  .hero { display: grid; grid-template-columns: 1fr auto; gap: 24px 56px; align-items: center; padding: 76px 0 60px; }
+  .hero .lead { margin-top: 26px; }
+  .seal { width: clamp(180px, 23vw, 272px); filter: drop-shadow(0 22px 34px rgb(var(--shade) / .26)) drop-shadow(0 3px 5px rgb(var(--shade) / .18)); }
+  .seal.press { animation: press .42s cubic-bezier(.2, .9, .3, 1); }
+  @keyframes press { 0% { transform: scale(.94); } 60% { transform: scale(1.015); } 100% { transform: none; } }
+  .act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 32px; }
+  .btn { display: inline-block; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; padding: 14px 26px; border-radius: 12px; }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+
+  .picker { border: 0; display: flex; flex-wrap: wrap; gap: 10px 12px; margin-bottom: 22px; }
+  .picker legend { float: left; align-self: center; margin-right: 14px; color: var(--muted); }
+  .picker label { display: flex; align-items: center; gap: 11px; padding: 7px 16px 7px 8px; border-radius: 14px; cursor: pointer; border: 2px solid transparent; }
+  .picker label:hover { background: var(--panel); }
+  .picker label:has(:checked) { background: var(--panel); border-color: var(--accent); }
+  .picker label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .picker input { position: absolute; opacity: 0; pointer-events: none; }
+  .picker img { width: 40px; height: 40px; }
+  .picker span { font-weight: 600; line-height: 1.2; }
+  .picker small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
+
+  .window { border-radius: 11px; box-shadow: 0 0 0 1px rgb(var(--shade) / .12), 0 40px 80px -20px rgb(var(--shade) / .38), 0 12px 28px rgb(var(--shade) / .12); background: var(--panel); transition: opacity .18s; }
+  .swap { opacity: .35; }
+  figcaption { margin-top: 20px; font-size: 15px; color: var(--muted); max-width: 44em; }
+
+  section { padding-top: clamp(96px, 12vw, 152px); }
+  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 72px; align-items: start; margin-top: 44px; }
+  .rules { list-style: none; counter-reset: r; display: grid; gap: 24px; margin-top: 30px; }
+  .rules li { counter-increment: r; display: grid; grid-template-columns: 34px 1fr; font-size: 19px; line-height: 1.42; }
+  .rules li::before { content: counter(r); font-weight: 600; color: var(--accent); }
+  .after { margin-top: 30px; }
+
+  .tablewrap { overflow-x: auto; margin-top: 44px; border-radius: 16px; background: var(--panel); }
+  table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 1060px; font-size: 15.5px; line-height: 1.42; text-align: left; }
+  th, td { padding: 18px 16px; vertical-align: top; border-top: 1px solid var(--line); }
+  tbody th { font-weight: 600; width: 156px; }
+  tbody th, thead td { position: sticky; left: 0; z-index: 1; background: var(--panel); padding-left: 24px; }
+  td { color: var(--muted); }
+  .us { background: color-mix(in srgb, var(--accent) 11%, var(--panel)); color: var(--ink); font-weight: 500; }
+  thead th, thead td { border-top: 0; font-size: 17px; font-weight: 600; }
+  sup { line-height: 0; font-size: 12px; margin-left: 2px; }
+  .notes { margin-top: 22px; font-size: 15px; color: var(--muted); max-width: 52em; }
+  .notes p + p, .notes details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--ink); font-weight: 600; width: max-content; }
+  .notes ul { margin: 12px 0 0 20px; display: grid; gap: 6px; }
+  .others { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 56px; margin-top: 68px; }
+  .others h3 { font-size: 26px; letter-spacing: -0.025em; line-height: 1.15; }
+  .others ul { list-style: none; display: grid; gap: 16px; }
+  .others b { font-weight: 600; color: var(--ink); }
+  .others li { color: var(--muted); max-width: 40em; }
+
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 48px; margin-top: 44px; }
+  .facts p { color: var(--muted); margin-top: 8px; }
+  .bar { margin-top: 52px; }
+  .bar img { border-radius: 12px; width: 100%; max-width: 820px; }
+
+  .keys { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 28px 24px; margin-top: 48px; }
+  .keys dt { height: 92px; min-width: 92px; width: max-content; padding: 0 24px; display: grid; place-items: center; font-size: 34px; font-weight: 500; background: var(--panel); border-radius: 18px; box-shadow: inset 0 -5px 0 rgb(var(--shade) / .1), 0 0 0 1px rgb(var(--shade) / .12), 0 10px 18px -8px rgb(var(--shade) / .28); }
+  .keys dd { margin-top: 16px; color: var(--muted); max-width: 11em; }
+
+  .plans { margin-top: 36px; }
+  .plans div { display: grid; grid-template-columns: 130px 240px 1fr; gap: 6px 32px; padding: 24px 0; border-top: 1px solid var(--line); align-items: baseline; }
+  .plans dt { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+  .plans .cost { font-weight: 600; }
+  .plans dd + dd { color: var(--muted); }
+
+  .end { display: flex; align-items: center; gap: 44px; }
+  .end .seal { width: 148px; flex: none; }
+  .end .act { margin-top: 26px; }
+  .related { margin-top: clamp(96px, 12vw, 152px); padding-top: 28px; border-top: 1px solid var(--line); }
+  .related h2 { font-size: 19px; letter-spacing: -0.01em; }
+  .related ul { list-style: none; margin-top: 14px; display: grid; gap: 10px; }
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px; margin-top: 44px; padding: 26px 0 44px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+  footer div { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+
+  @media (max-width: 860px) {
+    .shell { padding: 0 20px; }
+    .hero { grid-template-columns: 1fr; padding: 44px 0 44px; }
+    .hero .seal { order: -1; width: 112px; }
+    .picker { display: grid; grid-template-columns: 1fr 1fr; }
+    .picker legend { margin-bottom: 10px; float: none; }
+    .split, .others, .facts { grid-template-columns: minmax(0, 1fr); }
+    .keys { grid-template-columns: repeat(2, auto); justify-content: start; gap: 28px 44px; }
+    .plans div { grid-template-columns: 1fr; }
+    .end { display: block; }
+    .end .seal { width: 104px; margin-bottom: 24px; }
+    tbody th { width: 124px; }
+    tbody th, thead td { padding-left: 16px; border-right: 1px solid var(--line); }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 <div class="shell">
 
-  <header>
-    <a class="wordmark" href="/">Aetrix Foundry</a>
-    <nav>
-      <a href="/#work">Products</a>
-      <a href="https://www.orlo.email">orlo.email</a>
-    </nav>
+  <header class="top">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Aetrix Foundry</a> / <b>Orlo</b></nav>
+    <nav class="links" aria-label="Site"><a href="/#work">Products</a><a href="https://www.orlo.email">orlo.email</a></nav>
   </header>
 
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Aetrix Foundry</a> / Orlo</nav>
-  <div class="eyebrow">Orlo for macOS &#183; early access</div>
-  <h1>Orlo: a native Mac mail client with no AI</h1>
-  <p class="lead">A native Mac client for the IMAP accounts you already have. It ranks your mail by who is waiting on you, keeps it on your own disk, and has no AI in it.</p>
-  <p class="updated">Orlo has its own site, where early access is open: <a href="https://www.orlo.email">www.orlo.email</a></p>
+  <main>
+  <div class="hero">
+    <div>
+      <h1><span>A Mac mail client</span><span>with no AI in it.</span></h1>
+      <p class="lead">Orlo is a native app for the IMAP accounts you already have. It shows you who is waiting for an answer, keeps your mail on your own disk, and leaves the reading and writing to you.</p>
+      <div class="act">
+        <a class="btn" href="https://www.orlo.email">Get early access</a>
+        <span class="quiet">Free during early access. Needs macOS 14 or later.</span>
+      </div>
+    </div>
+    <img class="seal" data-swap="img/icon-*.webp" src="img/icon-daylight.webp" alt="The Orlo icon: a glossy letter O resting in an open envelope" width="544" height="544" fetchpriority="high">
+  </div>
 
-  <article>
+  <figure>
+    <fieldset class="picker" hidden>
+      <legend>Four themes</legend>
+      <label><input type="radio" name="theme" value="daylight" checked><img src="img/icon-daylight-128.webp" alt="" width="128" height="128"><span>Daylight<small>Free</small></span></label>
+      <label><input type="radio" name="theme" value="dusk"><img src="img/icon-dusk-128.webp" alt="" width="128" height="128"><span>Dusk<small>Pro</small></span></label>
+      <label><input type="radio" name="theme" value="night"><img src="img/icon-night-128.webp" alt="" width="128" height="128"><span>Night<small>Pro</small></span></label>
+      <label><input type="radio" name="theme" value="overcast"><img src="img/icon-overcast-128.webp" alt="" width="128" height="128"><span>Overcast<small>Pro</small></span></label>
+    </fieldset>
+    <img class="window" data-swap="img/*-immersive.webp" data-swap-small="img/*-immersive-1100.webp" src="img/daylight-immersive.webp" srcset="img/daylight-immersive-1100.webp 1100w, img/daylight-immersive.webp 2000w" sizes="(max-width: 1176px) 94vw, 1120px" width="2000" height="1258" alt="Orlo’s main window: mailboxes on the left, the message list in the middle, and an open message from Priya Nair on the right.">
+    <figcaption>Orlo itself, showing an invented mailbox. This is the Immersive layout with two accounts in one inbox. One account is free, and a second needs Pro.</figcaption>
+  </figure>
 
-    <h2>What Orlo does</h2>
-    <ul>
-      <li><strong>Two layouts.</strong> Immersive puts the message list and the reader side by side. Correspondents, a Pro layout, ranks the people waiting on you, longest first, and groups the broadcasts at the bottom.</li>
-      <li><strong>Keyboard triage.</strong> J and K to move, E to archive, H to snooze, and &#8984;K for the command palette.</li>
-      <li><strong>Snooze and to-dos.</strong> Put a thread away until Monday at 09:00 and it returns by itself. Keep a short list of to-dos next to your mail.</li>
-      <li><strong>A Rust sync engine.</strong> Accounts sync in parallel, so one slow server never holds up the rest.</li>
-      <li><strong>Four themes.</strong> Daylight is free. Dusk and Night are dark, Overcast is a cool light, and all three are Pro.</li>
-    </ul>
-
-    <h2>Where your mail lives</h2>
-    <p>In a SQLite file inside your Mac's Application Support folder, and in your provider's mailbox. Orlo has no server of its own, so there is no third copy. Account passwords and tokens are stored in the macOS Keychain. Remote images are blocked and tracking pixels are stripped.</p>
-
-    <h2>No AI</h2>
-    <p>Not for summaries, not for sorting, and not for writing replies. The Correspondents ranking is worked out from who sent the last message and when it arrived. No model reads your mail.</p>
-
-    <h2>The accounts it works with</h2>
-    <p>Orlo speaks IMAP and SMTP, so Gmail, iCloud, Fastmail or your own server will work. Gmail accounts need an App Password with two-factor authentication turned on.</p>
-
-    <h2>Price and availability</h2>
-    <p>Orlo is in early access, and it is free while it is. You ask for early access with your email address on Orlo's own site.</p>
-    <p>The free plan keeps one account active, with the Immersive layout, the Daylight theme, search, snooze, to-dos and keyboard triage. Orlo Pro is $5.99 a month, or $47.99 a year, and adds unlimited accounts, a unified inbox, the Correspondents layout and the other three themes. A lifetime license is $99, paid once. Every paid plan has a 14-day money-back guarantee.</p>
-    <p>Orlo needs macOS 14 or later, on Apple silicon or Intel.</p>
-
-
-  <section class="cta">
-    <h2>Get early access</h2>
-    <p>Orlo's site has the full feature list, an interactive preview of both layouts, and the early access form.</p>
-    <div class="actions">
-      <a class="pill" href="https://www.orlo.email">Go to orlo.email <span class="circ">&rarr;</span></a>
+  <section id="no-ai">
+    <h2><span>No AI.</span><span>A rule you can check.</span></h2>
+    <div class="split">
+      <div>
+        <p class="quiet">Orlo doesn’t summarise threads, score your senders or draft your replies. The Correspondents layout puts the people waiting on you in order, and this is all it uses to do it:</p>
+        <ol class="rules">
+          <li>If the last message in a thread is theirs, they’re waiting on you.</li>
+          <li>Whoever has waited longest goes first.</li>
+          <li>A sender with five or more threads and no back-and-forth in any of them is a broadcast, and goes to the bottom.</li>
+        </ol>
+        <p class="after quiet">When someone is at the top of the list, you can see why. Correspondents is part of Orlo Pro.</p>
+      </div>
+      <figure>
+        <img class="window" data-swap="img/*-waiting.webp" src="img/daylight-waiting.webp" width="1325" height="1060" loading="lazy" decoding="async" alt="The Correspondents list. Tomas Keller is first with three unanswered messages, the oldest eight days old. Two senders that never had a reply, Type Weekly and Parcel Desk, are last.">
+      </figure>
     </div>
   </section>
-  </article>
 
-  <section class="related">
+  <section id="compare">
+    <h2><span>How it compares,</span><span>rivals’ good points included.</span></h2>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Orlo compared with five other Mac mail clients">
+      <table><thead><tr><td></td><th scope="col" class="us">Orlo</th><th scope="col">Apple Mail</th><th scope="col">Spark</th><th scope="col">Outlook</th><th scope="col">Mimestream</th><th scope="col">Thunderbird</th></tr></thead><tbody><tr><th scope="row">AI in the app</th><td class="us">None<sup><a href="#writing-tools" aria-label="Note on Writing Tools">1</a></sup></td><td>Built in. Message summaries can be turned off.</td><td>Built in, and off until you turn it on.</td><td>Copilot, with a switch to turn it off.</td><td>None of its own that we found. Works with Apple’s Writing Tools.</td><td>None in the core app.</td></tr><tr><th scope="row">Does mail pass through the maker’s servers?</th><td class="us">No. There is no Orlo server.</td><td>Some Apple Intelligence requests do.</td><td>Yes, for push notifications and send later.</td><td>By default, for accounts that aren’t Microsoft’s. You can opt out.</td><td>No. It talks straight to Gmail.</td><td>No.</td></tr><tr><th scope="row">Accounts</th><td class="us">Any IMAP account</td><td>iCloud, Gmail, Exchange and others</td><td>IMAP accounts</td><td>IMAP, POP, Gmail, iCloud and Microsoft</td><td>Gmail only</td><td>IMAP and Exchange</td></tr><tr><th scope="row">Price</th><td class="us">Free for one account. Pro is $5.99 a month, $47.99 a year or $99 once.</td><td>Comes with macOS</td><td>Free. Plus is $10 a month.</td><td>Free with ads, or with Microsoft 365</td><td>$4.99 a month or $49.99 a year</td><td>Free</td></tr></tbody></table>
+    </div>
+    <div class="notes">
+      <p id="writing-tools">1. Orlo has no AI features. If you’ve turned on Apple Intelligence, macOS can offer Apple’s own Writing Tools in the text fields of any app, and that includes Orlo’s reply box.</p>
+      <p>We checked each company’s own pages on 20 December 2026. Prices are in US dollars. If something here is out of date, <a href="mailto:dev@aetrixfoundry.com?subject=Orlo%20comparison">tell us</a> and we’ll correct it.</p>
+      <details>
+        <summary>Where each claim comes from</summary>
+        <ul>
+          <li>Apple Mail: <a href="https://support.apple.com/guide/mac-help/turn-restrict-access-apple-intelligence-mchlb2e44f94/mac">turning off Apple Intelligence features</a>, <a href="https://support.apple.com/guide/mac-help/apple-intelligence-and-privacy-mchlfc0d4779/mac">Apple Intelligence and privacy</a></li>
+          <li>Spark: <a href="https://sparkmailapp.com/pricing">pricing</a>, <a href="https://sparkmailapp.com/legal/privacy-app">privacy policy</a></li>
+          <li>Outlook: <a href="https://support.microsoft.com/en-us/privacy/turn-off-copilot-in-microsoft-365-apps">turning off Copilot</a>, <a href="https://support.microsoft.com/en-us/outlook/sync-account-in-outlook-for-mac-to-microsoft-cloud">syncing accounts to the Microsoft Cloud</a></li>
+          <li>Mimestream: <a href="https://mimestream.com/privacy">privacy policy</a>, <a href="https://mimestream.com/help/user-guide/supported-accounts">supported accounts</a>, <a href="https://mimestream.com/pricing">pricing</a></li>
+          <li>Thunderbird: <a href="https://www.mozilla.org/en-US/privacy/thunderbird/">privacy notice</a>, <a href="https://blog.thunderbird.net/2025/12/thunderbird-2025-review-building-stronger-for-the-future/">a team reply on AI and add-ons</a></li>
+          <li>MailMate: <a href="https://freron.com/pricing/">pricing</a></li>
+        </ul>
+      </details>
+    </div>
+    <div class="others">
+      <h3>When to pick something else</h3>
+      <ul>
+        <li><b>Thunderbird</b>, if you want every account for free, or you also use Windows or Linux. It keeps mail on your computer too.</li>
+        <li><b>Mimestream</b>, if all your accounts are Gmail.</li>
+        <li><b>MailMate</b>, if you live on the keyboard and want an IMAP client for the Mac that has been around much longer than Orlo.</li>
+        <li><b>Almost anything else here</b>, if you want the same app on your phone. Orlo is only on the Mac.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <h2><span>Your mail comes to your Mac.</span><span>It never comes to us.</span></h2>
+    <div class="facts">
+      <div><h3>Straight to your provider</h3><p>Orlo connects to your mail provider and to nothing in between. Your provider still has its own copy, as it always did.</p></div>
+      <div><h3>Encrypted on your disk</h3><p>Mail is stored in an encrypted SQLite file on your Mac. The key and your account passwords are in the macOS Keychain.</p></div>
+      <div><h3>No signal to senders</h3><p>Remote images are blocked and tracking pixels are stripped, so opening a message doesn’t tell anyone you did.</p></div>
+    </div>
+    <figure class="bar">
+      <img data-swap="img/*-checks.webp" src="img/daylight-checks.webp" width="1074" height="72" loading="lazy" decoding="async" alt="A strip from an open message: DKIM pass, SPF pass, DMARC pass, remote images off.">
+      <figcaption>Every open message shows which sender checks it passed, and that its remote images are off.</figcaption>
+    </figure>
+  </section>
+
+  <section id="keyboard">
+    <h2><span>Clear the inbox</span><span>without the mouse.</span></h2>
+    <dl class="keys">
+      <div><dt>J</dt><dd>Next message</dd></div>
+      <div><dt>K</dt><dd>Previous message</dd></div>
+      <div><dt>E</dt><dd>Archive</dd></div>
+      <div><dt>H</dt><dd>Snooze, until Monday at 9 if you like</dd></div>
+      <div><dt>&#8984; K</dt><dd>Every command, by name</dd></div>
+    </dl>
+  </section>
+
+  <section id="price">
+    <h2><span>What it costs.</span></h2>
+    <p class="lead" style="margin-top:22px">Orlo is in early access, and it is free while it is. These are the plans for afterwards. Every paid plan has a 14-day money-back guarantee.</p>
+    <dl class="plans">
+      <div><dt>Free</dt><dd class="cost">$0</dd><dd>One active account, the Immersive layout, the Daylight theme, search, snooze, to-dos and keyboard triage.</dd></div>
+      <div><dt>Pro</dt><dd class="cost">$5.99 a month, or $47.99 a year</dd><dd>Everything in Free, with unlimited accounts in one inbox, the Correspondents layout and the other three themes.</dd></div>
+      <div><dt>Lifetime</dt><dd class="cost">$99 once</dd><dd>Everything in Pro, with nothing to renew.</dd></div>
+    </dl>
+    <p class="quiet" style="margin-top:20px;max-width:46em">Orlo works with Gmail, iCloud, Fastmail or your own server, over IMAP and SMTP. Gmail needs an app password, which Google offers once two-factor authentication is on. It runs on Apple silicon and Intel Macs.</p>
+  </section>
+
+  <section class="end">
+    <img class="seal" data-swap="img/icon-*.webp" src="img/icon-daylight.webp" alt="" width="544" height="544" loading="lazy" decoding="async">
+    <div>
+      <h2><span>Read your own mail.</span></h2>
+      <div class="act">
+        <a class="btn" href="https://www.orlo.email">Get early access</a>
+        <span class="quiet">You ask with your email address, on orlo.email.</span>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <aside class="related">
     <h2>More from Aetrix Foundry</h2>
     <ul>
       <li><a href="/duplex/">Duplex: run a second copy of any Electron app, with its own login</a></li>
       <li><a href="/threadprint/">Threadprint: Instagram DMs to a PDF you can keep or share</a></li>
       <li><a href="/annexure/">Annexure: WhatsApp chats to a PDF you can print or file</a></li>
     </ul>
-  </section>
+  </aside>
 
   <footer>
     <div>&copy; 2026 <a href="/">Aetrix Foundry</a></div>
-    <div style="display:flex;gap:20px;flex-wrap:wrap">
-      <a href="/privacy/">Privacy</a>
-      <a href="/terms/">Terms</a>
-      <a href="mailto:dev@aetrixfoundry.com">dev@aetrixfoundry.com</a>
-    </div>
+    <div><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:dev@aetrixfoundry.com">dev@aetrixfoundry.com</a></div>
   </footer>
 
 </div>
+<script>
+  // The theme picker: the page, the icon and every screenshot change together. Nothing is remembered between visits.
+  (() => {
+    const picker = document.querySelector('.picker');
+    const images = [...document.querySelectorAll('[data-swap]')];
+    let wanted = 'daylight';
+    picker.hidden = false;
+    picker.querySelector('[value=daylight]').checked = true;
+    const load = (src) => { const i = new Image(); i.src = src; return i.decode().catch(() => {}); };
+    const put = (img, theme) => {
+      const src = img.dataset.swap.replace('*', theme), small = img.dataset.swapSmall;
+      if (small) img.srcset = `${small.replace('*', theme)} 1100w, ${src} 2000w`;
+      img.src = src;
+    };
+    picker.addEventListener('change', async (e) => {
+      const theme = wanted = e.target.value;
+      const main = images.filter((i) => i.getBoundingClientRect().top < innerHeight);
+      main.forEach((i) => i.classList.contains('window') && i.classList.add('swap'));
+      const small = innerWidth * devicePixelRatio < 1100;
+      await Promise.all(main.map((i) => load((small && i.dataset.swapSmall || i.dataset.swap).replace('*', theme))));
+      if (theme !== wanted) return; // a later choice overtook this one
+      document.documentElement.dataset.theme = theme;
+      images.forEach((i) => { put(i, theme); i.classList.remove('swap'); });
+      const seal = document.querySelector('.hero .seal');
+      seal.classList.remove('press'); void seal.offsetWidth; seal.classList.add('press');
+    });
+  })();
+</script>
 </body>
 </html>
