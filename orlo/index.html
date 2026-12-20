@@ -111,11 +111,33 @@
   .keys dt { height: 92px; min-width: 92px; width: max-content; padding: 0 24px; display: grid; place-items: center; font-size: 34px; font-weight: 500; background: var(--panel); border-radius: 18px; box-shadow: inset 0 -5px 0 rgb(var(--shade) / .1), 0 0 0 1px rgb(var(--shade) / .12), 0 10px 18px -8px rgb(var(--shade) / .28); }
   .keys dd { margin-top: 16px; color: var(--muted); max-width: 11em; }
 
-  .plans { margin-top: 36px; }
-  .plans div { display: grid; grid-template-columns: 130px 240px 1fr; gap: 6px 32px; padding: 24px 0; border-top: 1px solid var(--line); align-items: baseline; }
-  .plans dt { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
-  .plans .cost { font-weight: 600; }
-  .plans dd + dd { color: var(--muted); }
+  /* The paid plans are a letter in the icon's envelope, under the icon's sky. Colours are from scripts/orlo-icon/generate.py. */
+  .prices { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 48px; margin-top: 48px; }
+  .free { padding-top: 76px; }
+  .prices h3 { font-size: 21px; }
+  .prices ul { list-style: none; display: grid; gap: 10px; }
+  .free ul { margin-top: 26px; padding-top: 26px; border-top: 1px solid var(--line); }
+  .cost { font-size: clamp(76px, 8.4vw, 104px); font-weight: 600; letter-spacing: -0.055em; line-height: 1; margin: 10px 0 14px -0.04em; }
+  .offer { position: relative; isolation: isolate; overflow: hidden; border-radius: 36px; padding: 40px 64px 62px; background: var(--sky); }
+  .offer svg { position: absolute; left: 32px; width: calc(100% - 64px); pointer-events: none; }
+  .flap { bottom: 171px; height: 210px; fill: var(--lining); z-index: -1; }
+  .pocket { bottom: 32px; height: 140px; border-radius: 0 0 24px 24px; filter: drop-shadow(0 -5px 9px rgb(var(--shade) / .2)); }
+  .pocket .edge { fill: none; stroke: #FFF; stroke-opacity: var(--edge); stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .sheet { background: var(--panel); border-radius: 18px 18px 0 0; padding: 36px 40px 140px; box-shadow: 0 18px 40px -10px rgb(var(--shade) / .4), 0 2px 6px rgb(var(--shade) / .16); }
+  .pay { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; }
+  .rate { font-size: 19px; color: var(--muted); line-height: 1.25; }
+  .rate b { color: var(--ink); font-size: 38px; font-weight: 600; letter-spacing: -0.04em; margin-right: 4px; }
+  .rate:first-of-type { margin-top: 14px; }
+  .rate + .quiet { margin-top: 13px; }
+  .both { margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--line); }
+  .both ul { grid-template-columns: 1fr 1fr; gap: 10px 40px; margin-top: 14px; }
+  .looks { display: flex; align-items: center; }
+  .looks img { flex: none; width: 26px; height: 26px; margin-right: 5px; }
+  .looks img:last-of-type { margin-right: 10px; }
+  [data-theme="daylight"] .offer { --sky: linear-gradient(#4E9DF7, #A5D0FF 48%, #FFE3BF 80%, #FFC58A); --lining: #C4D8F2; --side-a: #F3F7FC; --side-b: #CFDCEF; --front-a: #FFF; --front-b: #EDF2FA; --edge: 1; }
+  [data-theme="dusk"] .offer { --sky: linear-gradient(#0C241B, #1D4535 50%, #8A6C35 80%, #E09A45); --lining: #214A39; --side-a: #41806A; --side-b: #22503F; --front-a: #5A9C7E; --front-b: #377058; --edge: .4; }
+  [data-theme="night"] .offer { --sky: linear-gradient(#0A0B10, #171C2B 50%, #3D5690); --lining: #2B2F39; --side-a: #545863; --side-b: #2F323A; --front-a: #6A6F7C; --front-b: #454954; --edge: .36; }
+  [data-theme="overcast"] .offer { --sky: linear-gradient(#75899A, #A4B4C0 55%, #D3DCE3); --lining: #B8C6D0; --side-a: #ECF1F4; --side-b: #C3CFD8; --front-a: #FFF; --front-b: #E3E9EE; --edge: .9; }
 
   .end { display: flex; align-items: center; gap: 44px; }
   .end .seal { width: 148px; flex: none; }
@@ -126,6 +148,10 @@
   footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px; margin-top: 44px; padding: 26px 0 44px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
   footer div { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 
+  @media (max-width: 1080px) {
+    .prices { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+    .free { padding-top: 0; }
+  }
   @media (max-width: 860px) {
     .shell { padding: 0 20px; }
     .hero { grid-template-columns: 1fr; padding: 44px 0 44px; }
@@ -134,12 +160,17 @@
     .picker legend { margin-bottom: 10px; float: none; }
     .split, .others, .facts { grid-template-columns: minmax(0, 1fr); }
     .keys { grid-template-columns: repeat(2, auto); justify-content: start; gap: 28px 44px; }
-    .plans div { grid-template-columns: 1fr; }
+    .offer { padding: 24px 32px 46px; border-radius: 28px; }
+    .offer svg { left: 16px; width: calc(100% - 32px); }
+    .pocket { bottom: 20px; height: 104px; }
+    .flap { bottom: 123px; height: 130px; }
+    .sheet { padding: 28px 24px 108px; }
     .end { display: block; }
     .end .seal { width: 104px; margin-bottom: 24px; }
     tbody th { width: 124px; }
     tbody th, thead td { padding-left: 16px; border-right: 1px solid var(--line); }
   }
+  @media (max-width: 620px) { .pay, .both ul { grid-template-columns: minmax(0, 1fr); } }
   @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -148,7 +179,7 @@
 
   <header class="top">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Aetrix Foundry</a> / <b>Orlo</b></nav>
-    <nav class="links" aria-label="Site"><a href="/#work">Products</a><a href="https://www.orlo.email">orlo.email</a></nav>
+    <nav class="links" aria-label="Site"><a href="/#work">Products</a><a href="#price">Pricing</a><a href="https://www.orlo.email">orlo.email</a></nav>
   </header>
 
   <main>
@@ -158,7 +189,7 @@
       <p class="lead">Orlo is a native app for the IMAP accounts you already have. It shows you who is waiting for an answer, keeps your mail on your own disk, and leaves the reading and writing to you.</p>
       <div class="act">
         <a class="btn" href="https://www.orlo.email">Get early access</a>
-        <span class="quiet">Free during early access. Needs macOS 14 or later.</span>
+        <span class="quiet"><a href="#price">Free for one account, $49 once for everything</a>. macOS 14 or later.</span>
       </div>
     </div>
     <img class="seal" data-swap="img/icon-*.webp" src="img/icon-daylight.webp" alt="The Orlo icon: a glossy letter O resting in an open envelope" width="544" height="544" fetchpriority="high">
@@ -197,7 +228,7 @@
   <section id="compare">
     <h2><span>How it compares,</span><span>rivals’ good points included.</span></h2>
     <div class="tablewrap" tabindex="0" role="region" aria-label="Orlo compared with five other Mac mail clients">
-      <table><thead><tr><td></td><th scope="col" class="us">Orlo</th><th scope="col">Apple Mail</th><th scope="col">Spark</th><th scope="col">Outlook</th><th scope="col">Mimestream</th><th scope="col">Thunderbird</th></tr></thead><tbody><tr><th scope="row">AI in the app</th><td class="us">None<sup><a href="#writing-tools" aria-label="Note on Writing Tools">1</a></sup></td><td>Built in. Message summaries can be turned off.</td><td>Built in, and off until you turn it on.</td><td>Copilot, with a switch to turn it off.</td><td>None of its own that we found. Works with Apple’s Writing Tools.</td><td>None in the core app.</td></tr><tr><th scope="row">Does mail pass through the maker’s servers?</th><td class="us">No. There is no Orlo server.</td><td>Some Apple Intelligence requests do.</td><td>Yes, for push notifications and send later.</td><td>By default, for accounts that aren’t Microsoft’s. You can opt out.</td><td>No. It talks straight to Gmail.</td><td>No.</td></tr><tr><th scope="row">Accounts</th><td class="us">Any IMAP account</td><td>iCloud, Gmail, Exchange and others</td><td>IMAP accounts</td><td>IMAP, POP, Gmail, iCloud and Microsoft</td><td>Gmail only</td><td>IMAP and Exchange</td></tr><tr><th scope="row">Price</th><td class="us">Free for one account. Pro is $5.99 a month, $47.99 a year or $99 once.</td><td>Comes with macOS</td><td>Free. Plus is $10 a month.</td><td>Free with ads, or with Microsoft 365</td><td>$4.99 a month or $49.99 a year</td><td>Free</td></tr></tbody></table>
+      <table><thead><tr><td></td><th scope="col" class="us">Orlo</th><th scope="col">Apple Mail</th><th scope="col">Spark</th><th scope="col">Outlook</th><th scope="col">Mimestream</th><th scope="col">Thunderbird</th></tr></thead><tbody><tr><th scope="row">AI in the app</th><td class="us">None<sup><a href="#writing-tools" aria-label="Note on Writing Tools">1</a></sup></td><td>Built in. Message summaries can be turned off.</td><td>Built in, and off until you turn it on.</td><td>Copilot, with a switch to turn it off.</td><td>None of its own that we found. Works with Apple’s Writing Tools.</td><td>None in the core app.</td></tr><tr><th scope="row">Does mail pass through the maker’s servers?</th><td class="us">No. There is no Orlo server.</td><td>Some Apple Intelligence requests do.</td><td>Yes, for push notifications and send later.</td><td>By default, for accounts that aren’t Microsoft’s. You can opt out.</td><td>No. It talks straight to Gmail.</td><td>No.</td></tr><tr><th scope="row">Accounts</th><td class="us">Any IMAP account</td><td>iCloud, Gmail, Exchange and others</td><td>IMAP accounts</td><td>IMAP, POP, Gmail, iCloud and Microsoft</td><td>Gmail only</td><td>IMAP and Exchange</td></tr><tr><th scope="row">Price</th><td class="us">Free for one account. Pro is $3.99 a month, $24.99 a year or $49 once.</td><td>Comes with macOS</td><td>Free. Plus is $10 a month.</td><td>Free with ads, or with Microsoft 365</td><td>$4.99 a month or $49.99 a year</td><td>Free</td></tr></tbody></table>
     </div>
     <div class="notes">
       <p id="writing-tools">1. Orlo has no AI features. If you’ve turned on Apple Intelligence, macOS can offer Apple’s own Writing Tools in the text fields of any app, and that includes Orlo’s reply box.</p>
@@ -250,14 +281,59 @@
   </section>
 
   <section id="price">
-    <h2><span>What it costs.</span></h2>
-    <p class="lead" style="margin-top:22px">Orlo is in early access, and it is free while it is. These are the plans for afterwards. Every paid plan has a 14-day money-back guarantee.</p>
-    <dl class="plans">
-      <div><dt>Free</dt><dd class="cost">$0</dd><dd>One active account, the Immersive layout, the Daylight theme, search, snooze, to-dos and keyboard triage.</dd></div>
-      <div><dt>Pro</dt><dd class="cost">$5.99 a month, or $47.99 a year</dd><dd>Everything in Free, with unlimited accounts in one inbox, the Correspondents layout and the other three themes.</dd></div>
-      <div><dt>Lifetime</dt><dd class="cost">$99 once</dd><dd>Everything in Pro, with nothing to renew.</dd></div>
-    </dl>
-    <p class="quiet" style="margin-top:20px;max-width:46em">Orlo works with Gmail, iCloud, Fastmail or your own server, over IMAP and SMTP. Gmail needs an app password, which Google offers once two-factor authentication is on. It runs on Apple silicon and Intel Macs.</p>
+    <h2><span>Pay once, or pay as you go.</span></h2>
+    <p class="lead" style="margin-top:22px">Orlo is in early access, and it is free while it is. These prices start after that, and every paid plan has a 14-day money-back guarantee.</p>
+    <div class="prices">
+      <div class="free">
+        <h3>Free</h3>
+        <p class="cost">$0</p>
+        <p class="quiet">One account, for as long as you like.</p>
+        <ul>
+          <li>The Immersive layout</li>
+          <li>The Daylight theme</li>
+          <li>Search, snooze and to-dos</li>
+          <li>Keyboard triage</li>
+        </ul>
+      </div>
+      <div class="offer">
+        <svg class="flap" viewBox="0 0 700 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200 L320 12 Q350 -5 380 12 L700 200 Z"/></svg>
+        <div class="sheet">
+          <div class="pay">
+            <div>
+              <h3>Lifetime</h3>
+              <p class="cost">$49</p>
+              <p class="quiet">Once, with every future update.</p>
+            </div>
+            <div>
+              <h3>Pro</h3>
+              <p class="rate"><b>$3.99</b> a month</p>
+              <p class="rate"><b>$24.99</b> a year</p>
+              <p class="quiet">Yearly saves 47%. Cancel any time.</p>
+            </div>
+          </div>
+          <div class="both">
+            <h3>Both unlock all of Orlo</h3>
+            <ul>
+              <li>Unlimited accounts in one inbox</li>
+              <li>The Correspondents layout</li>
+              <li>Custom shortcuts and VIP senders</li>
+              <li class="looks"><img src="img/icon-dusk-128.webp" alt="" width="128" height="128" loading="lazy"><img src="img/icon-night-128.webp" alt="" width="128" height="128" loading="lazy"><img src="img/icon-overcast-128.webp" alt="" width="128" height="128" loading="lazy">Three more themes</li>
+            </ul>
+          </div>
+        </div>
+        <svg class="pocket" viewBox="0 0 700 140" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="pk-side" x2="0" y2="1"><stop style="stop-color:var(--side-a)"/><stop offset="1" style="stop-color:var(--side-b)"/></linearGradient>
+            <linearGradient id="pk-front" x2="0" y2="1"><stop style="stop-color:var(--front-a)"/><stop offset="1" style="stop-color:var(--front-b)"/></linearGradient>
+          </defs>
+          <path d="M0 0 L318 78 Q350 86 382 78 L700 0 V140 H0 Z" fill="url(#pk-side)"/>
+          <path class="edge" d="M0 0 L318 78 Q350 86 382 78 L700 0"/>
+          <path d="M0 140 L318 58 Q350 50 382 58 L700 140 Z" fill="url(#pk-front)"/>
+          <path class="edge" d="M0 140 L318 58 Q350 50 382 58 L700 140"/>
+        </svg>
+      </div>
+    </div>
+    <p class="quiet" style="margin-top:36px;max-width:46em">Orlo works with Gmail, iCloud, Fastmail or your own server, over IMAP and SMTP. Gmail needs an app password, which Google offers once two-factor authentication is on. It runs on Apple silicon and Intel Macs.</p>
   </section>
 
   <section class="end">
