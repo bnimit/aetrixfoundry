@@ -2,19 +2,17 @@
 <html lang="en"><head><meta charset="utf-8">
 <!-- Social card (1200×630) for aetrixfoundry.com/orlo, rendered by scripts/make-og.mjs into assets/og-orlo.png. -->
 <style>
-* { box-sizing: border-box; margin: 0; } html, body { width: 1200px; height: 630px; overflow: hidden; } body { position: relative; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-body { color: #eef0fb; background: radial-gradient(560px 520px at 84% 50%, #262b55, transparent 72%), #0b0d18; }
-.brand { position: absolute; left: 72px; top: 62px; display: flex; align-items: center; gap: 16px; font-size: 32px; font-weight: 600; letter-spacing: -0.015em; }
-.brand img { width: 56px; height: 56px; }
-h1 { position: absolute; left: 72px; top: 172px; font-size: 80px; line-height: 1.05; letter-spacing: -0.04em; font-weight: 650; white-space: nowrap; }
-.line { position: absolute; left: 72px; top: 474px; width: 560px; font-size: 28px; line-height: 1.35; color: #a6abc9; text-wrap: balance; }
-svg { position: absolute; left: 756px; top: 125px; width: 380px; height: 380px; }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 400 700; src: url(../../orlo/img/hanken-grotesk.woff2) format("woff2"); }
+* { box-sizing: border-box; margin: 0; } html, body { width: 1200px; height: 630px; overflow: hidden; } body { position: relative; font-family: "Hanken Grotesk", sans-serif; -webkit-font-smoothing: antialiased; }
+body { color: #15171A; background: #EDEEF0; }
+.name { position: absolute; left: 72px; top: 66px; font-size: 32px; font-weight: 600; letter-spacing: -0.02em; }
+h1 { position: absolute; left: 68px; top: 196px; font-size: 86px; line-height: 1.04; letter-spacing: -0.04em; font-weight: 600; white-space: nowrap; }
+.line { position: absolute; left: 72px; top: 418px; width: 600px; font-size: 30px; line-height: 1.38; color: #565D68; }
+.icon { position: absolute; left: 800px; top: 151px; width: 328px; height: 328px; filter: drop-shadow(0 26px 40px rgb(22 41 94 / .28)) drop-shadow(0 4px 6px rgb(22 41 94 / .18)); }
 </style></head>
 <body>
-  <div class="brand"><img src="../../assets/orlo-icon.png" alt="">Orlo for macOS</div>
-  <h1>A native Mac<br>mail client<br>with no AI.</h1>
-  <p class="line">For the IMAP accounts you already have. Mail stays on your Mac.</p>
-  <!-- The icon's broken ring, redrawn large because the icon file is 256px. -->
-  <svg viewBox="0 0 256 256" fill="none"><defs><linearGradient id="g" x1="60" y1="50" x2="180" y2="210" gradientUnits="userSpaceOnUse"><stop stop-color="#8f99ff"/><stop offset="1" stop-color="#4f63dc"/></linearGradient></defs>
-  <path d="M 194 154 A 70 70 0 1 0 183 171" stroke="url(#g)" stroke-width="29"/></svg>
+  <p class="name">Orlo for macOS</p>
+  <h1>A Mac mail client<br>with no AI in it.</h1>
+  <p class="line">For the IMAP accounts you already have. Your mail stays on your Mac.</p>
+  <img class="icon" src="../orlo-icon/orlo-daylight.svg" alt="">
 </body></html>
